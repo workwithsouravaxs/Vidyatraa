@@ -1,10 +1,19 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { Divider } from 'antd';
+import { createPageMetadata } from '@/lib/seo';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'Terms of Service',
+  description:
+    'Review Vidyatraa’s Terms of Service for students, partner organizations, and free scholarship and board exam resources.',
+  path: '/terms',
+});
 
 export default function TermsOfServicePage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
-      <main className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+      <div className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
         <div className="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-[#dbe5df]">
           <h1 className="text-3xl md:text-4xl font-extrabold font-poppins text-[#173321] mb-6">Terms of Service</h1>
           <p className="text-gray-500 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
@@ -47,7 +56,7 @@ export default function TermsOfServicePage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

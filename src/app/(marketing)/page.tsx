@@ -134,6 +134,7 @@ const PLATFORM_FACILITIES = [
     title: 'Study Notes & Formulas',
     desc: 'Structured chapter summaries & quick revision cards.',
     img: '/images/vidyatraa/school_corridor_students.jpg',
+    imgAlt: 'Students seated in school corridor for Vidyatraa study session',
     href: '/resources',
     icon: BookOpen,
   },
@@ -141,6 +142,7 @@ const PLATFORM_FACILITIES = [
     title: 'AI Doubt Solver',
     desc: 'Instant step-by-step explanations whenever you get stuck.',
     img: '/images/vidyatraa/akhila_students.jpg',
+    imgAlt: 'Akhila interacting with school students with a microphone',
     href: '/doubt-solver',
     icon: Sparkles,
   },
@@ -148,6 +150,7 @@ const PLATFORM_FACILITIES = [
     title: 'Board Mock Tests',
     desc: 'Real-time timed exam simulation with instant scoring.',
     img: '/images/vidyatraa/zphs_outdoor_activity.jpg',
+    imgAlt: 'Students writing practice activities outdoors at Z.P. High School',
     href: '/mock-tests',
     icon: Award,
   },
@@ -155,6 +158,7 @@ const PLATFORM_FACILITIES = [
     title: 'Scholarship Hub',
     desc: 'Search & filter verified financial aid across every state.',
     img: '/images/vidyatraa/school_awards_group.jpg',
+    imgAlt: 'Teachers and Vidyatraa team recognizing award-winning school students',
     href: '/search',
     icon: Search,
   },
@@ -162,6 +166,7 @@ const PLATFORM_FACILITIES = [
     title: 'Micro-Internships',
     desc: 'Hands-on student gigs with real mentorship & stipends.',
     img: '/images/vidyatraa/akhila_students.jpg',
+    imgAlt: 'Vidyatraa mentor encouraging students in career communication',
     href: '/internships',
     icon: Briefcase,
   },
@@ -169,6 +174,7 @@ const PLATFORM_FACILITIES = [
     title: 'Daily XP Practice',
     desc: '20-question daily challenges to keep your streak alive.',
     img: '/images/vidyatraa/zphs_outdoor_activity.jpg',
+    imgAlt: 'School students completing daily writing challenges outdoors',
     href: '/daily',
     icon: Flame,
   },
@@ -332,8 +338,27 @@ export default function HomePage() {
 
   const currentHero = HERO_SLIDES[heroSlide];
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white text-[#173321] overflow-x-hidden font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       {/* 1. HERO CAROUSEL SECTION (Clean Solid #0f5d3b Background — No image behind hero) */}
       <section
         id="heroSection"
@@ -705,7 +730,7 @@ export default function HomePage() {
                   {member.img ? (
                     <img
                       src={member.img}
-                      alt={member.name}
+                      alt={`${member.name} — Vidyatraa Leadership Team`}
                       className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
                     />
                   ) : (
@@ -782,7 +807,7 @@ export default function HomePage() {
                   >
                     <img
                       src={fac.img}
-                      alt={fac.title}
+                      alt={fac.imgAlt}
                       className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-[#0f5d3b]/95 text-white">

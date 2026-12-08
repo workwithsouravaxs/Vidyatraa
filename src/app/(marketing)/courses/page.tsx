@@ -483,7 +483,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
               <div className="cartoon-card-flat p-4 bg-white">
-                <h4 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">⚡ Smarter Predictors</h4>
+                <h3 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">⚡ Smarter Predictors</h3>
                 <ul className="text-xs font-bold text-[#5c6f61] space-y-1">
                   <li>📊 Performance in Mock Tests</li>
                   <li>📝 Daily Practice Accuracy</li>
@@ -497,7 +497,7 @@ export default function Home() {
               </div>
 
               <div className="cartoon-card-flat p-4 bg-white">
-                <h4 className="font-extrabold text-xs text-[#0f5d3b] uppercase mb-2">👁️ What You'll See</h4>
+                <h3 className="font-extrabold text-xs text-[#0f5d3b] uppercase mb-2">👁️ What You'll See</h3>
                 <ul className="text-xs font-bold text-[#5c6f61] space-y-1">
                   <li>⭐ Predicted Board Percentage</li>
                   <li>📚 Subject-wise Score Prediction</li>
@@ -531,17 +531,17 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
               <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl text-left">
                 <span className="text-xl">🎙️</span>
-                <h5 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Voice Explanation</h5>
+                <h3 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Voice Explanation</h3>
                 <p className="text-[10px] font-bold text-[#5c6f61] leading-tight">Record your voice and build confidence while improving retention.</p>
               </div>
               <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl text-left">
                 <span className="text-xl">✍️</span>
-                <h5 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Written Explanation</h5>
+                <h3 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Written Explanation</h3>
                 <p className="text-[10px] font-bold text-[#5c6f61] leading-tight">Write everything you remember without looking at your notes.</p>
               </div>
               <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl text-left">
                 <span className="text-xl">🎥</span>
-                <h5 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Video Setup</h5>
+                <h3 className="font-extrabold text-[#173321] font-poppins text-xs mt-1 mb-0.5">Video Setup</h3>
                 <p className="text-[10px] font-bold text-[#5c6f61] leading-tight">Coming Soon! Teach using expressions &amp; develop speech skills.</p>
               </div>
             </div>
@@ -594,9 +594,9 @@ export default function Home() {
               viewport={{ once: true }}
               className="cartoon-card p-6 bg-white"
             >
-              <h4 className="font-extrabold text-[#014f8d] font-poppins text-sm border-b border-[#dbe5df] pb-3 mb-4">
+              <h3 className="font-extrabold text-[#014f8d] font-poppins text-sm border-b border-[#dbe5df] pb-3 mb-4">
                 Parent Guidance Centre
-              </h4>
+              </h3>
 
               <div className="space-y-3">
                 <div className="p-3 bg-[#f2fff8] border border-[#0f5d3b]/20 rounded-xl text-left">
@@ -630,7 +630,7 @@ export default function Home() {
             </p>
 
             <div className="p-5 bg-white border border-[#dbe5df] rounded-2xl">
-              <h4 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">🤝 Parents Will Receive Guidance On:</h4>
+              <h3 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">🤝 Parents Will Receive Guidance On:</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-bold text-[#5c6f61]">
                 <p>• How to motivate instead of pressuring</p>
                 <p>• Encouraging confidence during stress</p>
@@ -663,7 +663,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
               <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl">
-                <h4 className="font-extrabold text-xs text-[#0f5d3b] uppercase mb-2">❌ Save Every Mistake:</h4>
+                <h3 className="font-extrabold text-xs text-[#0f5d3b] uppercase mb-2">❌ Save Every Mistake:</h3>
                 <div className="grid grid-cols-2 gap-1 text-[11px] font-bold text-[#5c6f61]">
                   <p>• Wrong Answers</p>
                   <p>• Difficult Questions</p>
@@ -676,7 +676,7 @@ export default function Home() {
               </div>
 
               <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl">
-                <h4 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">💡 Reflect and Improve:</h4>
+                <h3 className="font-extrabold text-xs text-[#014f8d] uppercase mb-2">💡 Reflect and Improve:</h3>
                 <div className="text-[11px] font-bold text-[#5c6f61] space-y-1">
                   <p><strong>1. What happened?</strong> (Calculation slip)</p>
                   <p><strong>2. Why did it happen?</strong> (Hurried near end)</p>
@@ -736,7 +736,7 @@ export default function Home() {
                     {test.initials}
                   </div>
                   <div className="text-left">
-                    <h4 className="font-extrabold text-white font-poppins text-sm md:text-base">{test.author}</h4>
+                    <h3 className="font-extrabold text-white font-poppins text-sm md:text-base">{test.author}</h3>
                     <p className="text-xs font-bold text-[#e4f3ff]">{test.role}</p>
                   </div>
                 </div>

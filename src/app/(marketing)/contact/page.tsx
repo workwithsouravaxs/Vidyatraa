@@ -128,10 +128,10 @@ export default function ContactPage() {
           {/* Left Column: Support Categories & Mascot */}
           <div className="lg:col-span-6 space-y-8 text-left">
             <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
-              <h3 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2 font-poppins">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2 font-poppins">
                 <MessageSquare className="w-6 h-6 text-primary shrink-0" />
                 <span>1. Select Support Category</span>
-              </h3>
+              </h2>
               <p className="text-xs font-semibold text-slate-400 mb-6">
                 Choose the channel that matches your inquiry to route your request to the right team.
               </p>
@@ -160,7 +160,7 @@ export default function ContactPage() {
                         )}
                       </div>
                       <div>
-                        <h4 className={`font-bold text-sm mb-1 ${isActive ? 'text-white' : 'text-slate-900'}`}>{cat.name}</h4>
+                        <h3 className={`font-bold text-sm mb-1 ${isActive ? 'text-white' : 'text-slate-900'}`}>{cat.name}</h3>
                         <p className={`text-[11px] font-medium leading-snug ${isActive ? 'text-white/80' : 'text-slate-500'}`}>{cat.desc}</p>
                       </div>
                     </button>
@@ -184,9 +184,9 @@ export default function ContactPage() {
           <div className="lg:col-span-6">
             <form onSubmit={handleSubmit} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.03)] text-left space-y-6">
               <div>
-                <h3 className="text-2xl font-bold text-slate-900 mb-1 font-poppins">
+                <h2 className="text-2xl font-bold text-slate-900 mb-1 font-poppins">
                   2. Send us a Message
-                </h3>
+                </h2>
                 <p className="text-xs font-semibold text-slate-400">
                   Fill out the form below. We usually reply within 24 hours.
                 </p>

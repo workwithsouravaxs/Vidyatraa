@@ -9,7 +9,7 @@ import Link from 'next/link';
 export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
-      <main className="flex-1">
+      <div className="flex-1">
         {/* Header */}
         <section className="bg-[#0f5d3b] text-white py-20 border-b border-[#0a4229]">
           <div className="max-w-4xl mx-auto px-4 text-center">
@@ -33,7 +33,7 @@ export default function AboutPage() {
                   <div className="rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-[#dbe5df] relative">
                     <Image
                       src="/pose.jpeg"
-                      alt="Sourav Kumar"
+                      alt="Sourav Kumar — Founder of Vidyatraa"
                       width={400}
                       height={500}
                       className="object-cover w-full aspect-[4/5]"
@@ -50,7 +50,7 @@ export default function AboutPage() {
                   <div className="rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-[#dbe5df] relative">
                     <Image
                       src="/akhila_kondamadugu.jpeg"
-                      alt="Akhila Kondamadugu"
+                      alt="Akhila Kondamadugu — Co-Founder of Vidyatraa"
                       width={400}
                       height={500}
                       className="object-cover w-full aspect-[4/5]"
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 <div className="w-20 h-20 bg-[#d4f5e3] text-[#0f5d3b] rounded-3xl flex items-center justify-center mb-8 border border-[#0f5d3b]/20">
                   <Target size={40} />
                 </div>
-                <h3 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Mission</h3>
+                <h2 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Mission</h2>
                 <p className="text-[#5c6f61] text-lg leading-relaxed font-medium">
                   To provide every student with a fair chance at success by delivering verified,
                   accessible, and timely information about educational funding and growth opportunities.
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 <div className="w-20 h-20 bg-[#e4f3ff] text-[#014f8d] rounded-3xl flex items-center justify-center mb-8 border border-[#014f8d]/20">
                   <Eye size={40} />
                 </div>
-                <h3 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Vision</h3>
+                <h2 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Vision</h2>
                 <p className="text-[#5c6f61] text-lg leading-relaxed font-medium">
                   To become the world&apos;s most trusted companion for students on their educational journey,
                   fostering a world where financial barriers no longer define a student&apos;s destiny.
@@ -150,7 +150,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

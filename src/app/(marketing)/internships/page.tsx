@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Briefcase, 
@@ -215,9 +216,9 @@ export default function InternshipsPage() {
                       {/* Top Row: Title, Company, Type */}
                       <div className="flex justify-between items-start gap-4 flex-wrap sm:flex-nowrap">
                         <div>
-                          <h3 className="text-xl font-bold text-[#173321] group-hover:text-[#0f5d3b] transition-colors">
+                          <h2 className="text-xl font-bold text-[#173321] group-hover:text-[#0f5d3b] transition-colors">
                             {intern.title}
-                          </h3>
+                          </h2>
                           <p className="text-sm font-semibold text-[#014f8d] mt-1">{intern.company}</p>
                         </div>
                         <Tag color={
@@ -303,10 +304,10 @@ export default function InternshipsPage() {
           {/* Sidebar / Quick Tips */}
           <aside className="space-y-6">
             <Card className="rounded-3xl border-[#dbe5df] shadow-sm p-2 bg-[#e4f3ff]/60 text-left">
-              <h4 className="text-lg font-bold text-[#173321] mb-3 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#173321] mb-3 flex items-center gap-2">
                 <Sparkles className="text-[#f2780f]" size={18} />
                 Vidyatraa Ecosystem
-              </h4>
+              </h2>
               <p className="text-xs text-[#5c6f61] leading-relaxed mb-4">
                 We believe in learning-by-doing. Our micro-projects let secondary students gain practical experience that bridges class instruction and industrial needs.
               </p>
@@ -314,21 +315,21 @@ export default function InternshipsPage() {
                 <div className="flex gap-3 items-start">
                   <span className="w-6 h-6 bg-[#014f8d] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
                   <div>
-                    <h5 className="font-bold text-xs text-[#173321]">Learn Concept</h5>
+                    <h3 className="font-bold text-xs text-[#173321]">Learn Concept</h3>
                     <p className="text-[10px] text-[#5c6f61] leading-tight">Master Math, Science & Code concepts in Courses.</p>
                   </div>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="w-6 h-6 bg-[#0f5d3b] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
                   <div>
-                    <h5 className="font-bold text-xs text-[#173321]">Build Micro Project</h5>
+                    <h3 className="font-bold text-xs text-[#173321]">Build Micro Project</h3>
                     <p className="text-[10px] text-[#5c6f61] leading-tight">Complete small projects to earn your Vidyatraa completion badge.</p>
                   </div>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="w-6 h-6 bg-[#f2780f] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
                   <div>
-                    <h5 className="font-bold text-xs text-[#173321]">Get Hired</h5>
+                    <h3 className="font-bold text-xs text-[#173321]">Get Hired</h3>
                     <p className="text-[10px] text-[#5c6f61] leading-tight">Match with partner micro-gigs and earn monthly stipends.</p>
                   </div>
                 </div>
@@ -336,17 +337,19 @@ export default function InternshipsPage() {
             </Card>
 
             <Card className="rounded-3xl border-[#dbe5df] shadow-sm p-2 text-left">
-              <h4 className="text-base font-bold text-[#173321] mb-3 flex items-center gap-2">
+              <h2 className="text-base font-bold text-[#173321] mb-3 flex items-center gap-2">
                 <AlertCircle className="text-[#014f8d]" size={16} />
                 Need Guidance?
-              </h4>
+              </h2>
               <p className="text-xs text-slate-500 leading-relaxed mb-4">
                 Not sure which internship matches your skills? Take a look at our AI-guided career roadmaps.
               </p>
-              <Button type="default" className="w-full h-10 font-bold rounded-xl flex items-center justify-center text-xs">
-                View Career Paths
-                <ChevronRight size={14} className="ml-1" />
-              </Button>
+              <Link href="/careers" className="block">
+                <Button type="default" className="w-full h-10 font-bold rounded-xl flex items-center justify-center text-xs cursor-pointer">
+                  View Career Paths
+                  <ChevronRight size={14} className="ml-1" />
+                </Button>
+              </Link>
             </Card>
           </aside>
         </div>

@@ -59,8 +59,7 @@ const SearchPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
-      
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+      <div className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Search & Header */}
         <div className="mb-10 bg-[#0f5d3b] text-white p-8 rounded-3xl shadow-sm">
           <h1 className="text-3xl font-extrabold font-poppins mb-4">Find Your Opportunity</h1>
@@ -168,7 +167,7 @@ const SearchPage = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

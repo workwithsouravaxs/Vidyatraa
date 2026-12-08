@@ -51,8 +51,7 @@ const EligibilityPage = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
-      
-      <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+      <div className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
         <div className="text-center mb-10">
           <span className="inline-block px-4 py-1 rounded-full bg-[#d4f5e3] text-[#0f5d3b] text-xs font-extrabold uppercase tracking-wider mb-3">
             Smart Matcher
@@ -176,7 +175,7 @@ const EligibilityPage = () => {
             </div>
           )}
         </Card>
-      </main>
+      </div>
     </div>
   );
 };
