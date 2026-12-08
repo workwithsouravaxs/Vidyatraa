@@ -129,7 +129,7 @@ export default function ScholarshipHub() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -137,8 +137,8 @@ export default function ScholarshipHub() {
         {/* Left Side Panel: Filters & Mascot */}
         <div className="lg:col-span-4 flex flex-col gap-6">
           
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
+          <div className="cartoon-card p-6 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
               <SlidersHorizontal className="w-5 h-5 text-primary" />
               <span>Filter Hub</span>
             </h3>
@@ -146,7 +146,7 @@ export default function ScholarshipHub() {
             <div className="space-y-4 text-left">
               {/* Search Bar */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Search Scheme</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Search Scheme</label>
                 <div className="relative">
                   <Search className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
                   <input
@@ -154,18 +154,18 @@ export default function ScholarshipHub() {
                     placeholder="Search NMMSS, CBSE single girl child..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                    className="w-full pl-9 pr-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                   />
                 </div>
               </div>
 
               {/* State Filter */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Syllabus / Board State</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Syllabus / Board State</label>
                 <select
                   value={filterState}
                   onChange={(e) => setFilterState(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-bold bg-white text-navy focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-bold bg-white text-[#173321] focus:outline-none"
                 >
                   <option value="All States">All States / National</option>
                   <option value="National">National Level Schemes</option>
@@ -176,11 +176,11 @@ export default function ScholarshipHub() {
 
               {/* Category Filter */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Category</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Category</label>
                 <select
                   value={filterCategory}
                   onChange={(e) => setFilterCategory(e.target.value)}
-                  className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-bold bg-white text-navy focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-bold bg-white text-[#173321] focus:outline-none"
                 >
                   <option value="All Categories">All Categories</option>
                   <option value="SC / ST / OBC">SC / ST / OBC</option>
@@ -191,7 +191,7 @@ export default function ScholarshipHub() {
 
               {/* Income limit */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">
                   Income Limit Cap (₹{filterIncome.toLocaleString()})
                 </label>
                 <input
@@ -212,7 +212,7 @@ export default function ScholarshipHub() {
           </div>
 
           {/* Interactive Mascot Quote */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -225,13 +225,13 @@ export default function ScholarshipHub() {
 
         {/* Right Side Panel: Scholarships Cards List */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] min-h-[460px] flex flex-col">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm min-h-[460px] flex flex-col">
             
-            <div className="border-b-4 border-navy pb-5 mb-6 text-left">
+            <div className="border-b border-[#dbe5df] pb-5 mb-6 text-left">
               <span className="text-xs bg-navy text-white font-extrabold py-1 px-3 rounded-full uppercase tracking-wider">
                 Financial Aid Portal
               </span>
-              <h2 className="text-3xl font-black font-fredoka text-navy mt-2">
+              <h2 className="text-3xl font-black font-poppins text-[#173321] mt-2">
                 Scholarship Schemes Hub
               </h2>
             </div>
@@ -244,31 +244,31 @@ export default function ScholarshipHub() {
                   return (
                     <div
                       key={sch.id}
-                      className="cartoon-card-flat p-5 border-2 border-navy bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left"
+                      className="cartoon-card-flat p-5 border border-[#dbe5df] bg-[#f8fbf9] flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-left"
                     >
                       <div className="space-y-3 flex-1">
                         <div>
                           <p className="text-[10px] font-black text-primary uppercase">{sch.provider}</p>
-                          <h4 className="font-extrabold text-navy text-base font-fredoka mt-0.5">{sch.name}</h4>
+                          <h4 className="font-extrabold text-[#173321] text-base font-poppins mt-0.5">{sch.name}</h4>
                         </div>
 
                         {/* Badges details info */}
                         <div className="flex flex-wrap gap-2 text-[10px] font-bold">
-                          <span className="bg-sky-50 border border-sky-300 px-2 py-0.5 rounded-md text-sky-800">
+                          <span className="bg-[#e4f3ff] border border-[#014f8d]/25 px-2 py-0.5 rounded-md text-[#014f8d]">
                             🌍 State: {sch.state}
                           </span>
-                          <span className="bg-purple-50 border border-purple-300 px-2 py-0.5 rounded-md text-purple-800">
+                          <span className="bg-[#e4f3ff] border border-[#014f8d]/25 px-2 py-0.5 rounded-md text-[#014f8d]">
                             👥 Category: {sch.category}
                           </span>
-                          <span className="bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-md text-amber-800">
+                          <span className="bg-[#fff7ed] border border-[#f2780f]/30 px-2 py-0.5 rounded-md text-[#f2780f]">
                             💰 Income: {sch.incomeLimit}
                           </span>
                         </div>
 
                         <div className="text-xs font-semibold text-slate-500 leading-relaxed">
-                          <p><strong className="text-navy font-bold">Eligibility: </strong>{sch.eligibility}</p>
-                          <p className="mt-1"><strong className="text-navy font-bold">Benefits: </strong>
-                            <span className="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-extrabold">
+                          <p><strong className="text-[#173321] font-bold">Eligibility: </strong>{sch.eligibility}</p>
+                          <p className="mt-1"><strong className="text-[#173321] font-bold">Benefits: </strong>
+                            <span className="text-[#0f5d3b] bg-[#d4f5e3] border border-[#0f5d3b]/25 px-2 py-0.5 rounded-md font-extrabold">
                               {sch.benefits}
                             </span>
                           </p>
@@ -282,12 +282,12 @@ export default function ScholarshipHub() {
                             <Calendar className="w-3.5 h-3.5" />
                             <span>Deadline Date</span>
                           </p>
-                          <p className="text-xs font-extrabold text-rose-500 font-fredoka mt-0.5">{sch.deadline}</p>
+                          <p className="text-xs font-extrabold text-rose-500 font-poppins mt-0.5">{sch.deadline}</p>
                         </div>
 
                         <button
                           onClick={() => handleApply(sch.id)}
-                          className={`cartoon-btn px-4 py-2.5 text-xs font-black shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] ${
+                          className={`cartoon-btn px-4 py-2.5 text-xs font-black shadow-sm ${
                             isApplied
                               ? "bg-slate-300 text-slate-600 border-slate-400 flex items-center gap-1"
                               : "cartoon-btn-yellow"
@@ -295,7 +295,7 @@ export default function ScholarshipHub() {
                         >
                           {isApplied ? (
                             <>
-                              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                              <CheckCircle2 className="w-4 h-4 text-[#0f5d3b]" />
                               <span>Applied</span>
                             </>
                           ) : (
@@ -310,7 +310,7 @@ export default function ScholarshipHub() {
                 // Empty state
                 <div className="flex-1 flex flex-col items-center justify-center text-center py-10">
                   <span className="text-5xl mb-4">🔎</span>
-                  <h4 className="font-extrabold text-navy text-sm font-fredoka">No matching scholarships</h4>
+                  <h4 className="font-extrabold text-[#173321] text-sm font-poppins">No matching scholarships</h4>
                   <p className="text-xs font-bold text-slate-400 max-w-xs mt-1">
                     Try adjusting the income slider caps or choosing General/All states category to explore more schemes.
                   </p>

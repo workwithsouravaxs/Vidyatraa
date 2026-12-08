@@ -306,8 +306,8 @@ export default function AdminDashboard() {
       resourcesDatabase.push({
         name: targetSubject,
         emoji: targetSubject === "Mathematics" ? "📐" : targetSubject === "Science" ? "🧪" : "🌍",
-        color: "bg-indigo-100 border-indigo-400 text-indigo-800",
-        badgeColor: "bg-indigo-400 text-white",
+        color: "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]",
+        badgeColor: "bg-[#014f8d] text-white",
         chapters: [nextChapter]
       });
     }
@@ -481,35 +481,35 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Left Side: System status & Mascot */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] text-left">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
-              <Shield className="w-5 h-5 text-indigo-500" />
+          <div className="cartoon-card p-6 bg-white shadow-sm text-left">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
+              <Shield className="w-5 h-5 text-[#014f8d]" />
               <span>Admin Console</span>
             </h3>
 
             <div className="space-y-4 text-xs font-bold text-slate-500">
               <p>You have full developer access to upload files, generate discount vouchers, and override user accounts in local session state.</p>
               
-              <div className="bg-slate-100 border-2 border-navy rounded-xl p-3.5 flex justify-between items-center text-navy font-extrabold shadow-sm">
+              <div className="bg-slate-100 border border-[#dbe5df] rounded-xl p-3.5 flex justify-between items-center text-[#173321] font-extrabold shadow-sm">
                 <div>
                   <p className="text-[10px] text-slate-400">ACTIVE SESSION</p>
-                  <p className="text-xs font-fredoka text-indigo-600">Dev Mode Active</p>
+                  <p className="text-xs font-poppins text-[#014f8d]">Dev Mode Active</p>
                 </div>
-                <span className="bg-emerald-500 text-white text-[9px] font-black px-2.5 py-1 rounded-full border border-navy animate-pulse">
+                <span className="bg-[#0f5d3b] text-white text-[9px] font-black px-2.5 py-1 rounded-full border border-[#dbe5df] animate-pulse">
                   SYSTEM OK
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -521,19 +521,19 @@ export default function AdminDashboard() {
 
         {/* Right Side: Command tabs */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] min-h-[460px] flex flex-col text-left">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm min-h-[460px] flex flex-col text-left">
             
-            <div className="border-b-4 border-navy pb-5 mb-6">
+            <div className="border-b border-[#dbe5df] pb-5 mb-6">
               <span className="text-xs bg-navy text-white font-extrabold py-1 px-3 rounded-full uppercase tracking-wider">
                 System Command Center
               </span>
-              <h2 className="text-3xl font-black font-fredoka text-navy mt-2">
+              <h2 className="text-3xl font-black font-poppins text-[#173321] mt-2">
                 Administration Panel
               </h2>
             </div>
 
             {/* Menu tab items */}
-            <div className="grid grid-cols-5 border-b-2 border-navy text-center font-extrabold text-[10px] md:text-xs text-navy mb-6 bg-white">
+            <div className="grid grid-cols-5 border-b border-[#dbe5df] text-center font-extrabold text-[10px] md:text-xs text-[#173321] mb-6 bg-white">
               {(["analytics", "students", "notes", "scholarships", "system"] as const).map((tab) => (
                 <button
                   key={tab}
@@ -542,7 +542,7 @@ export default function AdminDashboard() {
                     setBuddyState("idle");
                   }}
                   className={`py-3 capitalize border-r border-slate-200 transition-all ${
-                    activeTab === tab ? "bg-amber-100 text-amber-900 border-b-2 border-b-amber-500 font-black" : "hover:bg-slate-50"
+                    activeTab === tab ? "bg-[#fff7ed] text-[#f2780f] border-b border-b-amber-500 font-black" : "hover:bg-[#f8fbf9]"
                   }`}
                 >
                   {tab === "analytics" ? "📊 Stats" : tab === "students" ? "👥 Users" : tab === "notes" ? "📚 Notes" : tab === "scholarships" ? "💡 Aid" : "⚙️ Alerts"}
@@ -557,33 +557,33 @@ export default function AdminDashboard() {
                 <div className="space-y-6">
                   {/* Stats KPIs row */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-slate-50 border-2 border-navy rounded-2xl flex items-center gap-3">
-                      <DollarSign className="w-6 h-6 text-emerald-500 shrink-0" />
+                    <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-2xl flex items-center gap-3">
+                      <DollarSign className="w-6 h-6 text-[#0f5d3b] shrink-0" />
                       <div>
                         <p className="text-[9px] font-black text-slate-400">TOTAL EARNINGS</p>
-                        <p className="font-extrabold text-sm text-navy">₹{revenue.toLocaleString()}</p>
+                        <p className="font-extrabold text-sm text-[#173321]">₹{revenue.toLocaleString()}</p>
                       </div>
                     </div>
-                    <div className="p-4 bg-slate-50 border-2 border-navy rounded-2xl flex items-center gap-3">
+                    <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-2xl flex items-center gap-3">
                       <Users className="w-6 h-6 text-primary shrink-0" />
                       <div>
                         <p className="text-[9px] font-black text-slate-400">ACTIVE STUDENTS</p>
-                        <p className="font-extrabold text-sm text-navy">{stats.activeStudents} users</p>
+                        <p className="font-extrabold text-sm text-[#173321]">{stats.activeStudents} users</p>
                       </div>
                     </div>
-                    <div className="p-4 bg-slate-50 border-2 border-navy rounded-2xl flex items-center gap-3">
-                      <Sparkles className="w-6 h-6 text-amber-500 shrink-0" />
+                    <div className="p-4 bg-[#f8fbf9] border border-[#dbe5df] rounded-2xl flex items-center gap-3">
+                      <Sparkles className="w-6 h-6 text-[#f2780f] shrink-0" />
                       <div>
                         <p className="text-[9px] font-black text-slate-400">DAILY USERS</p>
-                        <p className="font-extrabold text-sm text-navy">{stats.dailyUsers} active</p>
+                        <p className="font-extrabold text-sm text-[#173321]">{stats.dailyUsers} active</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Recharts graphs */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="border-2 border-navy rounded-2xl p-4 bg-white">
-                      <h4 className="font-extrabold text-xs text-navy uppercase mb-3">Weekly Gross Earnings</h4>
+                    <div className="border border-[#dbe5df] rounded-2xl p-4 bg-white">
+                      <h4 className="font-extrabold text-xs text-[#173321] uppercase mb-3">Weekly Gross Earnings</h4>
                       <div className="h-44 w-full">
                         {mounted && (
                           <ResponsiveContainer width="100%" height="100%">
@@ -599,8 +599,8 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    <div className="border-2 border-navy rounded-2xl p-4 bg-white">
-                      <h4 className="font-extrabold text-xs text-navy uppercase mb-3">Account Conversions</h4>
+                    <div className="border border-[#dbe5df] rounded-2xl p-4 bg-white">
+                      <h4 className="font-extrabold text-xs text-[#173321] uppercase mb-3">Account Conversions</h4>
                       <div className="h-44 w-full">
                         {mounted && (
                           <ResponsiveContainer width="100%" height="100%">
@@ -622,25 +622,25 @@ export default function AdminDashboard() {
               {/* TAB 2: MANAGE STUDENTS */}
               {activeTab === "students" && (
                 <div className="space-y-4">
-                  <h3 className="font-extrabold font-fredoka text-navy text-base mb-2">Student Directory</h3>
+                  <h3 className="font-extrabold font-poppins text-[#173321] text-base mb-2">Student Directory</h3>
                   
                   <div className="space-y-2.5">
                     {students.map((stud) => (
                       <div
                         key={stud.id}
-                        className="cartoon-card-flat p-4 bg-slate-50 border-2 border-navy flex justify-between items-center text-xs font-bold"
+                        className="cartoon-card-flat p-4 bg-[#f8fbf9] border border-[#dbe5df] flex justify-between items-center text-xs font-bold"
                       >
                         <div className="text-left">
-                          <p className="text-navy text-sm font-fredoka">{stud.name}</p>
+                          <p className="text-[#173321] text-sm font-poppins">{stud.name}</p>
                           <p className="text-[10px] text-slate-400 mt-0.5">Joined {stud.joined} | Board: {stud.board}</p>
                         </div>
 
                         <div className="flex items-center gap-3">
                           <span className={`px-2.5 py-1 rounded-full text-[9px] font-black border ${
                             stud.status === "Active"
-                              ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                              ? "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b]"
                               : stud.status === "Trial"
-                              ? "bg-sky-50 border-sky-300 text-sky-800"
+                              ? "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]"
                               : "bg-rose-50 border-rose-300 text-rose-800"
                           }`}>
                             {stud.status}
@@ -648,7 +648,7 @@ export default function AdminDashboard() {
 
                           <button
                             onClick={() => handleToggleStatus(stud.id)}
-                            className="cartoon-btn cartoon-btn-white text-[10px] px-3 py-1.5 shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]"
+                            className="cartoon-btn cartoon-btn-white text-[10px] px-3 py-1.5 shadow-sm"
                           >
                             Toggle Status
                           </button>
@@ -664,19 +664,19 @@ export default function AdminDashboard() {
                 <div className="space-y-6">
                   <form onSubmit={handlePublishChapter} className="space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-                      <h3 className="font-extrabold font-fredoka text-navy text-base">Publish Class 10 Syllabus Notes</h3>
+                      <h3 className="font-extrabold font-poppins text-[#173321] text-base">Publish Class 10 Syllabus Notes</h3>
                       <div className="flex gap-2">
                         <button
                           type="button"
                           onClick={() => loadNotesTemplate("Mathematics")}
-                          className="bg-sky-50 text-sky-700 border border-sky-300 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-sky-100"
+                          className="bg-[#e4f3ff] text-[#014f8d] border border-[#014f8d]/25 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-[#e4f3ff]"
                         >
                           Load Math AP Template
                         </button>
                         <button
                           type="button"
                           onClick={() => loadNotesTemplate("Science")}
-                          className="bg-indigo-50 text-indigo-700 border border-indigo-300 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-indigo-100"
+                          className="bg-[#e4f3ff] text-[#014f8d] border border-[#014f8d]/25 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-[#e4f3ff]"
                         >
                           Load Science Light Template
                         </button>
@@ -685,11 +685,11 @@ export default function AdminDashboard() {
                     
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Subject</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Subject</label>
                         <select
                           value={targetSubject}
                           onChange={(e) => setTargetSubject(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-bold bg-white text-navy focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-bold bg-white text-[#173321] focus:outline-none"
                         >
                           <option value="Mathematics">📐 Mathematics</option>
                           <option value="Science">🧪 Science</option>
@@ -699,77 +699,77 @@ export default function AdminDashboard() {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Chapter Name</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Chapter Name</label>
                         <input
                           type="text"
                           required
                           placeholder="e.g. Coordinate Geometry"
                           value={newChapName}
                           onChange={(e) => setNewChapName(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-black text-navy uppercase mb-1">Brief Description</label>
+                      <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Brief Description</label>
                       <input
                         type="text"
                         placeholder="e.g. Distance formula, section formula, and area calculations."
                         value={newChapDesc}
                         onChange={(e) => setNewChapDesc(e.target.value)}
-                        className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                        className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-black text-navy uppercase mb-1">Syllabus Summary Notes</label>
+                      <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Syllabus Summary Notes</label>
                       <textarea
                         rows={3}
                         required
                         placeholder="Detailed revision points to render in browser PDF preview overlay..."
                         value={newChapSummary}
                         onChange={(e) => setNewChapSummary(e.target.value)}
-                        className="w-full p-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                        className="w-full p-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Key Formula</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Key Formula</label>
                         <input
                           type="text"
                           placeholder="Distance = √((x2-x1)² + (y2-y1)²)"
                           value={newChapFormula}
                           onChange={(e) => setNewChapFormula(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Practice Question</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Practice Question</label>
                         <input
                           type="text"
                           placeholder="Find distance between (2,3) & (4,1)."
                           value={newChapQuestion}
                           onChange={(e) => setNewChapQuestion(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Question Answer</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Question Answer</label>
                         <input
                           type="text"
                           placeholder="Distance is √((4-2)² + (1-3)²) = √8 = 2√2."
                           value={newChapAnswer}
                           onChange={(e) => setNewChapAnswer(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                      className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs flex items-center justify-center gap-1.5 shadow-sm"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Publish Chapter to Resources 🚀</span>
@@ -777,26 +777,26 @@ export default function AdminDashboard() {
                   </form>
 
                   {/* Published Resources Inventory Table */}
-                  <div className="mt-8 pt-6 border-t-2 border-slate-100">
-                    <h4 className="font-extrabold text-navy font-fredoka text-sm mb-3">Published Notes Inventory</h4>
+                  <div className="mt-8 pt-6 border-t border-slate-100">
+                    <h4 className="font-extrabold text-[#173321] font-poppins text-sm mb-3">Published Notes Inventory</h4>
                     <div className="space-y-2">
                       {allChapters.length === 0 ? (
                         <p className="text-xs font-bold text-slate-400 italic">No custom notes uploaded yet.</p>
                       ) : (
                         allChapters.map(({ subjectName, chapter }) => (
-                          <div key={chapter.id} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs font-bold shadow-sm">
+                          <div key={chapter.id} className="p-3.5 bg-[#f8fbf9] border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs font-bold shadow-sm">
                             <div className="text-left">
                               <span className="bg-navy text-white text-[9px] font-black px-2.5 py-0.5 rounded-full mr-2">
                                 {subjectName}
                               </span>
-                              <span className="text-navy font-extrabold">{chapter.name}</span>
+                              <span className="text-[#173321] font-extrabold">{chapter.name}</span>
                               <p className="text-[10px] text-slate-400 mt-1 line-clamp-1">{chapter.desc}</p>
                             </div>
                             <div className="flex gap-2 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => handleEditChapter(subjectName, chapter)}
-                                className="bg-sky-50 text-sky-600 border border-sky-300 px-2.5 py-1 rounded-lg hover:bg-sky-100 font-bold"
+                                className="bg-[#e4f3ff] text-[#014f8d] border border-[#014f8d]/25 px-2.5 py-1 rounded-lg hover:bg-[#e4f3ff] font-bold"
                               >
                                 Edit
                               </button>
@@ -821,11 +821,11 @@ export default function AdminDashboard() {
                 <div className="space-y-6">
                   <form onSubmit={handlePublishScholarship} className="space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-                      <h3 className="font-extrabold font-fredoka text-navy text-base">Publish Scholarship Card</h3>
+                      <h3 className="font-extrabold font-poppins text-[#173321] text-base">Publish Scholarship Card</h3>
                       <button
                         type="button"
                         onClick={loadSchTemplate}
-                        className="bg-sky-50 text-sky-700 border border-sky-300 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-sky-100"
+                        className="bg-[#e4f3ff] text-[#014f8d] border border-[#014f8d]/25 rounded-lg px-2.5 py-1 font-bold text-[10px] hover:bg-[#e4f3ff]"
                       >
                         Load National PMSSS Template
                       </button>
@@ -833,45 +833,45 @@ export default function AdminDashboard() {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Scheme Name</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Scheme Name</label>
                         <input
                           type="text"
                           required
                           placeholder="e.g. National Merit Support"
                           value={schName}
                           onChange={(e) => setSchName(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Provider Agency</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Provider Agency</label>
                         <input
                           type="text"
                           placeholder="e.g. Ministry of HRD, India"
                           value={schProvider}
                           onChange={(e) => setSchProvider(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Deadline Date</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Deadline Date</label>
                         <input
                           type="text"
                           placeholder="e.g. 31st Jan 2027"
                           value={schDeadline}
                           onChange={(e) => setSchDeadline(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Board State</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Board State</label>
                         <select
                           value={schState}
                           onChange={(e) => setSchState(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-bold bg-white text-navy focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-bold bg-white text-[#173321] focus:outline-none"
                         >
                           <option value="National">National Level</option>
                           <option value="Telangana SSC">Telangana SSC</option>
@@ -880,11 +880,11 @@ export default function AdminDashboard() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Category</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Category</label>
                         <select
                           value={schCategory}
                           onChange={(e) => setSchCategory(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-bold bg-white text-navy focus:outline-none"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-bold bg-white text-[#173321] focus:outline-none"
                         >
                           <option value="All Categories">All Categories</option>
                           <option value="SC / ST / OBC">SC / ST / OBC</option>
@@ -893,53 +893,53 @@ export default function AdminDashboard() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Income limits text</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Income limits text</label>
                         <input
                           type="text"
                           placeholder="Below ₹3.0 Lakhs"
                           value={schIncome}
                           onChange={(e) => setSchIncome(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Max Income Cap (Rupees)</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Max Income Cap (Rupees)</label>
                         <input
                           type="number"
                           placeholder="300000"
                           value={schMaxIncome}
                           onChange={(e) => setSchMaxIncome(Number(e.target.value))}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Eligibility Criteria</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Eligibility Criteria</label>
                         <input
                           type="text"
                           placeholder="Class 10 completed with 60%+"
                           value={schEligibility}
                           onChange={(e) => setSchEligibility(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-black text-navy uppercase mb-1">Scholarship Benefits</label>
+                        <label className="block text-[10px] font-black text-[#173321] uppercase mb-1">Scholarship Benefits</label>
                         <input
                           type="text"
                           placeholder="Full tuition cover & ₹2,000 monthly allowance"
                           value={schBenefits}
                           onChange={(e) => setSchBenefits(e.target.value)}
-                          className="w-full px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                          className="w-full px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                         />
                       </div>
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs flex items-center justify-center gap-1.5 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                      className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs flex items-center justify-center gap-1.5 shadow-sm"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Publish Scholarship Scheme 🚀</span>
@@ -947,26 +947,26 @@ export default function AdminDashboard() {
                   </form>
 
                   {/* Published Scholarships Inventory Table */}
-                  <div className="mt-8 pt-6 border-t-2 border-slate-100">
-                    <h4 className="font-extrabold text-navy font-fredoka text-sm mb-3">Published Scholarships Inventory</h4>
+                  <div className="mt-8 pt-6 border-t border-slate-100">
+                    <h4 className="font-extrabold text-[#173321] font-poppins text-sm mb-3">Published Scholarships Inventory</h4>
                     <div className="space-y-2">
                       {allScholarships.length === 0 ? (
                         <p className="text-xs font-bold text-slate-400 italic">No scholarship awards published yet.</p>
                       ) : (
                         allScholarships.map((sch) => (
-                          <div key={sch.id} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs font-bold shadow-sm">
+                          <div key={sch.id} className="p-3.5 bg-[#f8fbf9] border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs font-bold shadow-sm">
                             <div className="text-left">
-                              <span className="bg-indigo-100 text-indigo-700 text-[9px] font-black px-2.5 py-0.5 rounded-full mr-2 border border-indigo-300">
+                              <span className="bg-[#e4f3ff] text-[#014f8d] text-[9px] font-black px-2.5 py-0.5 rounded-full mr-2 border border-[#014f8d]/25">
                                 {sch.state}
                               </span>
-                              <span className="text-navy font-extrabold">{sch.name}</span>
+                              <span className="text-[#173321] font-extrabold">{sch.name}</span>
                               <p className="text-[10px] text-slate-400 mt-1 line-clamp-1">Benefits: {sch.benefits}</p>
                             </div>
                             <div className="flex gap-2 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => handleEditScholarship(sch)}
-                                className="bg-sky-50 text-sky-600 border border-sky-300 px-2.5 py-1 rounded-lg hover:bg-sky-100 font-bold"
+                                className="bg-[#e4f3ff] text-[#014f8d] border border-[#014f8d]/25 px-2.5 py-1 rounded-lg hover:bg-[#e4f3ff] font-bold"
                               >
                                 Edit
                               </button>
@@ -991,7 +991,7 @@ export default function AdminDashboard() {
                 <div className="space-y-8">
                   {/* Alert Broadcast */}
                   <form onSubmit={handleBroadcast} className="space-y-3 border-b border-slate-200 pb-6 text-left">
-                    <h4 className="font-extrabold text-navy font-fredoka text-sm mb-2 flex items-center gap-1.5">
+                    <h4 className="font-extrabold text-[#173321] font-poppins text-sm mb-2 flex items-center gap-1.5">
                       <Bell className="w-4 h-4 text-rose-500" />
                       <span>Dashboard Banner Broadcast Alert</span>
                     </h4>
@@ -1003,11 +1003,11 @@ export default function AdminDashboard() {
                         placeholder="Type banner message (e.g. CBSE Mock exam starts tomorrow!)"
                         value={broadcastText}
                         onChange={(e) => setBroadcastText(e.target.value)}
-                        className="flex-1 px-3 py-2 border-2 border-navy rounded-xl text-xs font-semibold focus:outline-none bg-white text-navy"
+                        className="flex-1 px-3 py-2 border border-[#dbe5df] rounded-xl text-xs font-semibold focus:outline-none bg-white text-[#173321]"
                       />
                       <button
                         type="submit"
-                        className="cartoon-btn cartoon-btn-sky text-xs px-4 py-2.5 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0"
+                        className="cartoon-btn cartoon-btn-sky text-xs px-4 py-2.5 shadow-sm shrink-0"
                       >
                         Push Alert
                       </button>
@@ -1029,8 +1029,8 @@ export default function AdminDashboard() {
 
                   {/* Coupon Codes Panel */}
                   <div className="text-left space-y-4">
-                    <h4 className="font-extrabold text-navy font-fredoka text-sm mb-2 flex items-center gap-1.5">
-                      <Ticket className="w-4 h-4 text-amber-500" />
+                    <h4 className="font-extrabold text-[#173321] font-poppins text-sm mb-2 flex items-center gap-1.5">
+                      <Ticket className="w-4 h-4 text-[#f2780f]" />
                       <span>System Coupon Manager</span>
                     </h4>
 
@@ -1038,7 +1038,7 @@ export default function AdminDashboard() {
                       {coupons.map((code) => (
                         <div
                           key={code}
-                          className="flex items-center gap-1 bg-slate-50 border-2 border-navy rounded-lg px-2.5 py-1 text-xs font-black text-navy"
+                          className="flex items-center gap-1 bg-[#f8fbf9] border border-[#dbe5df] rounded-lg px-2.5 py-1 text-xs font-black text-[#173321]"
                         >
                           <span>{code}</span>
                           <button
@@ -1054,7 +1054,7 @@ export default function AdminDashboard() {
 
                     <button
                       onClick={handleCreateCoupon}
-                      className="cartoon-btn cartoon-btn-yellow text-xs px-4 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                      className="cartoon-btn cartoon-btn-yellow text-xs px-4 py-2 shadow-sm"
                     >
                       Generate New Promo Coupon 🏷️
                     </button>

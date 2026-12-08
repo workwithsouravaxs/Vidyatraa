@@ -166,16 +166,16 @@ export default function DoubtSolver() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Left Side: History logs */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          <div className="cartoon-card p-5 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
+          <div className="cartoon-card p-5 bg-white shadow-sm">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-extrabold font-fredoka text-navy flex items-center gap-1.5">
+              <h3 className="text-lg font-extrabold font-poppins text-[#173321] flex items-center gap-1.5">
                 <History className="w-5 h-5 text-slate-400" />
                 <span>Saved Doubts</span>
               </h3>
@@ -192,7 +192,7 @@ export default function DoubtSolver() {
                 <button
                   key={idx}
                   onClick={() => handleSend(d)}
-                  className="w-full text-left p-3 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-xl font-bold text-xs text-navy leading-tight transition-all"
+                  className="w-full text-left p-3 bg-[#f8fbf9] hover:bg-[#fff7ed] border border-slate-200 hover:border-[#f2780f]/30 rounded-xl font-bold text-xs text-[#173321] leading-tight transition-all"
                 >
                   {d}
                 </button>
@@ -201,7 +201,7 @@ export default function DoubtSolver() {
           </div>
 
           {/* Interactive Mascot widget */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -213,22 +213,22 @@ export default function DoubtSolver() {
 
         {/* Right Side: Conversation Panel */}
         <div className="lg:col-span-8 flex flex-col gap-4">
-          <div className="cartoon-card bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] h-[550px] flex flex-col justify-between overflow-hidden">
+          <div className="cartoon-card bg-white shadow-sm h-[550px] flex flex-col justify-between overflow-hidden">
             
             {/* Header info */}
-            <div className="p-4 bg-slate-50 border-b-4 border-navy flex items-center justify-between">
+            <div className="p-4 bg-[#f8fbf9] border-b border-[#dbe5df] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-primary border-2 border-navy flex items-center justify-center font-bold text-white shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]">
+                <div className="w-8 h-8 rounded-xl bg-primary border border-[#dbe5df] flex items-center justify-center font-bold text-white shadow-sm">
                   🤖
                 </div>
                 <div className="text-left">
-                  <h4 className="font-extrabold text-sm text-navy font-fredoka leading-none">Buddy Doubt Engine</h4>
-                  <span className="text-[10px] text-emerald-600 font-bold">Online & Solving</span>
+                  <h4 className="font-extrabold text-sm text-[#173321] font-poppins leading-none">Buddy Doubt Engine</h4>
+                  <span className="text-[10px] text-[#0f5d3b] font-bold">Online & Solving</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 bg-white border-2 border-navy rounded-xl px-2.5 py-1 text-xs font-black text-navy shadow-sm animate-pulse">
-                <Sparkles className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
+              <div className="flex items-center gap-1 bg-white border border-[#dbe5df] rounded-xl px-2.5 py-1 text-xs font-black text-[#173321] shadow-sm animate-pulse">
+                <Sparkles className="w-3.5 h-3.5 text-[#f2780f] fill-yellow-500" />
                 <span>GPT-4o Synced</span>
               </div>
             </div>
@@ -241,15 +241,15 @@ export default function DoubtSolver() {
                   className={`flex gap-3 ${msg.sender === "user" ? "justify-end text-right" : "justify-start text-left"}`}
                 >
                   {msg.sender === "buddy" && (
-                    <div className="w-8 h-8 rounded-full border border-navy bg-sky-200 flex items-center justify-center text-sm shrink-0">
+                    <div className="w-8 h-8 rounded-full border border-[#dbe5df] bg-[#e4f3ff] flex items-center justify-center text-sm shrink-0">
                       🤖
                     </div>
                   )}
 
                   <div className="max-w-md space-y-3">
                     {/* Speech bubble */}
-                    <div className={`p-4 border-2 border-navy rounded-2xl text-xs md:text-sm font-bold shadow-[2.5px_2.5px_0px_0px_rgba(15,23,42,1)] leading-relaxed text-left ${
-                      msg.sender === "user" ? "bg-amber-100 text-amber-950" : "bg-white text-navy"
+                    <div className={`p-4 border border-[#dbe5df] rounded-2xl text-xs md:text-sm font-bold shadow-sm leading-relaxed text-left ${
+                      msg.sender === "user" ? "bg-[#fff7ed] text-[#f2780f]" : "bg-white text-[#173321]"
                     }`}>
                       {msg.type === "image" && (
                         <div className="mb-2 bg-slate-100 p-2.5 rounded-xl border border-dashed border-slate-300 text-[11px] text-slate-500 flex items-center gap-1.5">
@@ -269,7 +269,7 @@ export default function DoubtSolver() {
                     {/* Render step breakdowns */}
                     {msg.steps && msg.steps.length > 0 && (
                       <div className="space-y-2 border-l-4 border-primary pl-4 py-1 text-left text-xs md:text-sm font-semibold">
-                        <p className="font-extrabold text-navy text-xs uppercase mb-2">Step-by-step analysis:</p>
+                        <p className="font-extrabold text-[#173321] text-xs uppercase mb-2">Step-by-step analysis:</p>
                         {msg.steps.map((st, sIdx) => (
                           <div key={sIdx} className="flex gap-2">
                             <span className="font-black text-primary shrink-0">{sIdx + 1}.</span>
@@ -281,8 +281,8 @@ export default function DoubtSolver() {
 
                     {/* Render similar practice examples */}
                     {msg.example && (
-                      <div className="cartoon-card-flat p-4 bg-yellow/5 border-2 border-navy text-left text-xs md:text-sm font-bold">
-                        <p className="font-extrabold text-yellow-700 font-fredoka flex items-center gap-1">
+                      <div className="cartoon-card-flat p-4 bg-yellow/5 border border-[#dbe5df] text-left text-xs md:text-sm font-bold">
+                        <p className="font-extrabold text-[#f2780f] font-poppins flex items-center gap-1">
                           <span>💡 {msg.example.title}</span>
                         </p>
                         <p className="text-slate-600 mt-1 leading-relaxed">{msg.example.body}</p>
@@ -296,7 +296,7 @@ export default function DoubtSolver() {
                           <button
                             key={rIdx}
                             onClick={() => handleSend(rel)}
-                            className="bg-white hover:bg-slate-50 border border-navy text-[10px] font-black text-navy px-3 py-1.5 rounded-xl shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]"
+                            className="bg-white hover:bg-[#f8fbf9] border border-[#dbe5df] text-[10px] font-black text-[#173321] px-3 py-1.5 rounded-xl shadow-sm"
                           >
                             {rel}
                           </button>
@@ -306,8 +306,8 @@ export default function DoubtSolver() {
                   </div>
 
                   {msg.sender === "user" && (
-                    <div className="w-8 h-8 rounded-full border border-navy bg-amber-200 flex items-center justify-center text-sm shrink-0">
-                      <User className="w-4 h-4 text-amber-800" />
+                    <div className="w-8 h-8 rounded-full border border-[#dbe5df] bg-[#fff7ed] flex items-center justify-center text-sm shrink-0">
+                      <User className="w-4 h-4 text-[#f2780f]" />
                     </div>
                   )}
                 </div>
@@ -316,10 +316,10 @@ export default function DoubtSolver() {
               {isTyping && (
                 // Typing Indicator
                 <div className="flex gap-3 justify-start items-center">
-                  <div className="w-8 h-8 rounded-full border border-navy bg-sky-200 flex items-center justify-center text-sm shrink-0">
+                  <div className="w-8 h-8 rounded-full border border-[#dbe5df] bg-[#e4f3ff] flex items-center justify-center text-sm shrink-0">
                     🤖
                   </div>
-                  <div className="bg-slate-100 border-2 border-navy rounded-xl px-4 py-2.5 text-xs text-slate-400 font-bold flex items-center gap-1 shadow-sm">
+                  <div className="bg-slate-100 border border-[#dbe5df] rounded-xl px-4 py-2.5 text-xs text-slate-400 font-bold flex items-center gap-1 shadow-sm">
                     <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
                     <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></span>
                     <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></span>
@@ -334,7 +334,7 @@ export default function DoubtSolver() {
                     <span className="w-2 h-2 bg-rose-600 rounded-full animate-ping"></span>
                     <span>Recording voice doubt... Speak now!</span>
                   </div>
-                  <div className="w-8 h-8 rounded-full border border-navy bg-rose-200 flex items-center justify-center text-sm shrink-0">
+                  <div className="w-8 h-8 rounded-full border border-[#dbe5df] bg-rose-200 flex items-center justify-center text-sm shrink-0">
                     <Mic className="w-4 h-4 text-rose-700" />
                   </div>
                 </div>
@@ -342,13 +342,13 @@ export default function DoubtSolver() {
             </div>
 
             {/* Inputs Panel Footer */}
-            <div className="p-4 border-t-4 border-navy bg-slate-50 flex gap-2.5 items-center">
+            <div className="p-4 border-t border-[#dbe5df] bg-[#f8fbf9] flex gap-2.5 items-center">
               
               <button
                 type="button"
                 onClick={handleImageUpload}
                 title="Upload screenshot of homework"
-                className="cartoon-btn cartoon-btn-white p-3 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0"
+                className="cartoon-btn cartoon-btn-white p-3 shadow-sm shrink-0"
               >
                 <Image className="w-5 h-5 text-slate-500" />
               </button>
@@ -357,7 +357,7 @@ export default function DoubtSolver() {
                 type="button"
                 onClick={handleVoiceAsk}
                 title="Ask question by voice"
-                className="cartoon-btn cartoon-btn-white p-3 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0"
+                className="cartoon-btn cartoon-btn-white p-3 shadow-sm shrink-0"
               >
                 <Mic className="w-5 h-5 text-slate-500" />
               </button>
@@ -370,12 +370,12 @@ export default function DoubtSolver() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleSend(inputText);
                 }}
-                className="flex-1 px-4 py-3 border-2 border-navy rounded-xl text-xs md:text-sm font-semibold focus:outline-none bg-white text-navy"
+                className="flex-1 px-4 py-3 border border-[#dbe5df] rounded-xl text-xs md:text-sm font-semibold focus:outline-none bg-white text-[#173321]"
               />
 
               <button
                 onClick={() => handleSend(inputText)}
-                className="cartoon-btn cartoon-btn-yellow p-3 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0"
+                className="cartoon-btn cartoon-btn-yellow p-3 shadow-sm shrink-0"
               >
                 <Send className="w-5 h-5" />
               </button>

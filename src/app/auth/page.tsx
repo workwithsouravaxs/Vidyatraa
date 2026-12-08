@@ -333,11 +333,11 @@ function AuthContent() {
     : ["95%+", "90-95%", "85-90%", "80-85%", "75-80%", "70% or below"];
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-b from-sky-50 to-white py-12 px-4 relative font-sans">
+    <div className="min-h-screen flex flex-col justify-center items-center bg-[#f8fbf9] py-12 px-4 relative font-sans">
       {/* Back button */}
       <Link
         href="/"
-        className="absolute top-6 left-6 flex items-center gap-2 font-bold text-navy hover:text-primary transition-colors text-sm"
+        className="absolute top-6 left-6 flex items-center gap-2 font-bold text-[#014f8d] hover:text-[#0f5d3b] transition-colors text-sm"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Home</span>
@@ -356,7 +356,7 @@ function AuthContent() {
 
         {/* Right Side: Forms */}
         <div className="md:col-span-7 w-full max-w-md mx-auto">
-          <div className="cartoon-card p-6 md:p-8 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] bg-white relative">
+          <div className="cartoon-card p-6 md:p-8 bg-white relative">
             <AnimatePresence mode="wait">
               {/* LOGIN MODE */}
               {mode === "login" && (
@@ -366,30 +366,30 @@ function AuthContent() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
                 >
-                  <h2 className="text-2xl font-extrabold font-fredoka text-navy mb-1 text-center">
+                  <h2 className="text-2xl font-extrabold font-poppins text-[#173321] mb-1 text-center">
                     Welcome Back!
                   </h2>
-                  <p className="text-sm font-bold text-slate-400 text-center mb-6">
+                  <p className="text-sm font-semibold text-[#5c6f61] text-center mb-6">
                     Log in to continue your streak! 🔥
                   </p>
 
                   <form onSubmit={handleLoginSubmit} className="space-y-4">
                     {/* Method Selector */}
-                    <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 border-2 border-navy rounded-xl text-xs font-bold text-navy">
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl text-xs font-bold text-[#173321]">
                       <button
                         type="button"
                         onClick={() => {
                           setAuthMethod("email");
                           setOtpSent(false);
                         }}
-                        className={`py-1.5 rounded-lg cursor-pointer ${authMethod === "email" ? "bg-white border border-navy shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" : "text-slate-500"}`}
+                        className={`py-1.5 rounded-lg cursor-pointer transition-all ${authMethod === "email" ? "bg-[#0f5d3b] text-white shadow-sm" : "text-[#5c6f61]"}`}
                       >
                         Email
                       </button>
                       <button
                         type="button"
                         onClick={() => setAuthMethod("otp")}
-                        className={`py-1.5 rounded-lg cursor-pointer ${authMethod === "otp" ? "bg-white border border-navy shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" : "text-slate-500"}`}
+                        className={`py-1.5 rounded-lg cursor-pointer transition-all ${authMethod === "otp" ? "bg-[#0f5d3b] text-white shadow-sm" : "text-[#5c6f61]"}`}
                       >
                         OTP Code
                       </button>
@@ -398,38 +398,38 @@ function AuthContent() {
                     {authMethod === "email" ? (
                       <>
                         <div>
-                          <label className="block text-xs font-extrabold text-navy uppercase mb-1">Email Address</label>
+                          <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Email Address</label>
                           <input
                             type="email"
                             required
                             placeholder="rahul@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-extrabold text-navy uppercase mb-1">Password</label>
+                          <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Password</label>
                           <input
                             type="password"
                             required
                             placeholder="••••••••"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20"
+                            className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                           />
                         </div>
                       </>
                     ) : (
                       <>
                         <div>
-                          <label className="block text-xs font-extrabold text-navy uppercase mb-1">Mobile Number</label>
+                          <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Mobile Number</label>
                           <div className="flex gap-2">
                             <input
                               type="tel"
                               required
                               placeholder="9876543210"
-                              className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none"
+                              className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                             />
                             {!otpSent ? (
                               <button
@@ -453,7 +453,7 @@ function AuthContent() {
 
                         {otpSent && (
                           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
-                            <label className="block text-xs font-extrabold text-navy uppercase mb-1">Enter 4-Digit OTP</label>
+                            <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Enter 4-Digit OTP</label>
                             <input
                               type="text"
                               required
@@ -461,7 +461,7 @@ function AuthContent() {
                               placeholder="1234"
                               value={otp}
                               onChange={(e) => setOtp(e.target.value)}
-                              className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-primary/20"
+                              className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold tracking-widest text-center focus:outline-none focus:border-[#0f5d3b]"
                             />
                           </motion.div>
                         )}
@@ -475,21 +475,21 @@ function AuthContent() {
                           setBuddyState("thinking");
                           setBuddyMsg("No worries! Just enter your email and click the 'Forgot link' we emailed. 😊");
                         }}
-                        className="text-primary hover:underline cursor-pointer"
+                        className="text-[#014f8d] hover:underline cursor-pointer"
                       >
                         Forgot Password?
                       </button>
                     </div>
 
-                    <button type="submit" disabled={loading} className="w-full cartoon-btn cartoon-btn-yellow py-3 text-sm shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+                    <button type="submit" disabled={loading} className="w-full cartoon-btn cartoon-btn-green py-3 text-sm">
                       {loading ? "Logging In..." : "Log In 🚀"}
                     </button>
                   </form>
 
                   {/* Google Login Separator */}
                   <div className="relative my-6 text-center">
-                    <hr className="border-t-2 border-slate-200" />
-                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs font-bold text-slate-400">
+                    <hr className="border-t border-[#dbe5df]" />
+                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs font-bold text-[#5c6f61]">
                       OR
                     </span>
                   </div>
@@ -502,9 +502,9 @@ function AuthContent() {
                     <span>Sign In with Google</span>
                   </button>
 
-                  <p className="text-center font-bold text-xs text-slate-500 mt-6">
+                  <p className="text-center font-bold text-xs text-[#5c6f61] mt-6">
                     New to Vidyatraa?{" "}
-                    <button onClick={() => setMode("signup")} className="text-primary hover:underline font-extrabold cursor-pointer">
+                    <button onClick={() => setMode("signup")} className="text-[#0f5d3b] hover:underline font-extrabold cursor-pointer">
                       Create Account
                     </button>
                   </p>
@@ -519,56 +519,56 @@ function AuthContent() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 20 }}
                 >
-                  <h2 className="text-2xl font-extrabold font-fredoka text-navy mb-1 text-center">
+                  <h2 className="text-2xl font-extrabold font-poppins text-[#173321] mb-1 text-center">
                     Create Study Account
                   </h2>
-                  <p className="text-sm font-bold text-slate-400 text-center mb-6">
+                  <p className="text-sm font-semibold text-[#5c6f61] text-center mb-6">
                     Unlock gamified learning for ₹69/mo! 🎁
                   </p>
 
                   <form onSubmit={handleSignupSubmit} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-extrabold text-navy uppercase mb-1">Email Address</label>
+                      <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Email Address</label>
                       <input
                         type="email"
                         required
                         placeholder="rahul@example.com"
                         value={signupEmail}
                         onChange={(e) => setSignupEmail(e.target.value)}
-                        className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none"
+                        className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-extrabold text-navy uppercase mb-1">Create Password</label>
+                      <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Create Password</label>
                       <input
                         type="password"
                         required
                         placeholder="Min 6 characters"
                         value={signupPassword}
                         onChange={(e) => setSignupPassword(e.target.value)}
-                        className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none"
+                        className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-extrabold text-navy uppercase mb-1">Confirm Password</label>
+                      <label className="block text-xs font-extrabold text-[#173321] uppercase mb-1">Confirm Password</label>
                       <input
                         type="password"
                         required
                         placeholder="Confirm password"
                         value={signupConfirmPassword}
                         onChange={(e) => setSignupConfirmPassword(e.target.value)}
-                        className="w-full px-3 py-2 border-2 border-navy rounded-xl text-sm font-semibold focus:outline-none"
+                        className="w-full px-3.5 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-semibold focus:outline-none focus:border-[#0f5d3b]"
                       />
                     </div>
 
-                    <button type="submit" className="w-full cartoon-btn cartoon-btn-yellow py-3 text-sm shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+                    <button type="submit" className="w-full cartoon-btn cartoon-btn-green py-3 text-sm">
                       Next Step: Customize Profile ➡️
                     </button>
                   </form>
 
                   <div className="relative my-6 text-center">
-                    <hr className="border-t-2 border-slate-200" />
-                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs font-bold text-slate-400">
+                    <hr className="border-t border-[#dbe5df]" />
+                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-xs font-bold text-[#5c6f61]">
                       OR
                     </span>
                   </div>
@@ -581,9 +581,9 @@ function AuthContent() {
                     <span>Sign Up with Google</span>
                   </button>
 
-                  <p className="text-center font-bold text-xs text-slate-500 mt-6">
+                  <p className="text-center font-bold text-xs text-[#5c6f61] mt-6">
                     Already registered?{" "}
-                    <button onClick={() => setMode("login")} className="text-primary hover:underline font-extrabold cursor-pointer">
+                    <button onClick={() => setMode("login")} className="text-[#0f5d3b] hover:underline font-extrabold cursor-pointer">
                       Log In
                     </button>
                   </p>
@@ -604,8 +604,8 @@ function AuthContent() {
                     {[1, 2, 3, 4, 5].map((s) => (
                       <div
                         key={s}
-                        className={`w-3 h-3 rounded-full border border-navy transition-all ${
-                          s <= onboardStep ? "bg-amber-400 scale-110" : "bg-slate-100"
+                        className={`w-3 h-3 rounded-full transition-all ${
+                          s <= onboardStep ? "bg-[#0f5d3b] scale-110" : "bg-[#dbe5df]"
                         }`}
                       ></div>
                     ))}
@@ -614,11 +614,11 @@ function AuthContent() {
                   {/* Step 1: Name */}
                   {onboardStep === 1 && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="flex items-center gap-2 text-amber-500 mb-2">
+                      <div className="flex items-center gap-2 text-[#f2780f] mb-2">
                         <Sparkles className="w-5 h-5" />
                         <span className="font-extrabold text-xs uppercase tracking-wide">Onboarding Wizard</span>
                       </div>
-                      <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">
+                      <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">
                         What should we call you?
                       </h3>
                       <input
@@ -627,7 +627,7 @@ function AuthContent() {
                         placeholder="Enter your name"
                         value={onboardData.name}
                         onChange={(e) => setOnboardData({ ...onboardData, name: e.target.value })}
-                        className="w-full px-4 py-3 border-3 border-navy rounded-xl text-base font-bold focus:outline-none"
+                        className="w-full px-4 py-3 border border-[#dbe5df] rounded-xl text-base font-bold focus:outline-none focus:border-[#0f5d3b]"
                       />
                     </motion.div>
                   )}
@@ -635,11 +635,11 @@ function AuthContent() {
                   {/* Step 2: Board / Course (includes School boards, UG, PG) */}
                   {onboardStep === 2 && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="flex items-center gap-2 text-primary mb-2">
+                      <div className="flex items-center gap-2 text-[#014f8d] mb-2">
                         <BookOpen className="w-5 h-5" />
-                        <span className="font-extrabold text-xs uppercase tracking-wide">Course & Board Exam System</span>
+                        <span className="font-extrabold text-xs uppercase tracking-wide">Course &amp; Board Exam System</span>
                       </div>
-                      <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">
+                      <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">
                         Which exam board are you taking?
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[280px] overflow-y-auto pr-1">
@@ -657,12 +657,9 @@ function AuthContent() {
                             type="button"
                             onClick={() => {
                               const categoryText = board === "UG Courses" ? "UG" : board === "PG Courses" ? "PG" : "School";
-                              
-                              // Clear and reset matching default goals
                               const defaultGoal = categoryText === "School" 
                                 ? "Get into Top Science Stream (IIT / Medical)" 
                                 : "Secure a High-Paying Corporate Job";
-                                
                               const defaultPct = categoryText === "School" ? "95%+" : "9.5+ CGPA / 95%+";
 
                               setOnboardData({ 
@@ -673,14 +670,14 @@ function AuthContent() {
                                 expectedPercentage: defaultPct
                               });
                             }}
-                            className={`w-full text-left px-4 py-3 rounded-xl border-3 border-navy font-bold text-xs md:text-sm transition-all flex items-center justify-between cursor-pointer ${
+                            className={`w-full text-left px-4 py-3 rounded-xl border font-bold text-xs md:text-sm transition-all flex items-center justify-between cursor-pointer ${
                               onboardData.board === board
-                                ? "bg-sky-100 border-sky-600 text-sky-900 shadow-[2px_2px_0px_0px_#0284c7]"
-                                : "bg-white hover:bg-slate-50 text-slate-600"
+                                ? "bg-[#e4f3ff] border-[#014f8d] text-[#014f8d]"
+                                : "bg-white border-[#dbe5df] hover:bg-[#f8fbf9] text-[#5c6f61]"
                             }`}
                           >
                             <span>{board}</span>
-                            {onboardData.board === board && <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />}
+                            {onboardData.board === board && <CheckCircle2 className="w-4 h-4 text-[#014f8d] shrink-0" />}
                           </button>
                         ))}
                       </div>
@@ -690,11 +687,11 @@ function AuthContent() {
                   {/* Step 3: School or Institute Name */}
                   {onboardStep === 3 && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="flex items-center gap-2 text-rose-500 mb-2">
+                      <div className="flex items-center gap-2 text-[#f2780f] mb-2">
                         <Star className="w-5 h-5" />
                         <span className="font-extrabold text-xs uppercase tracking-wide">Affiliation</span>
                       </div>
-                      <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">
+                      <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">
                         What is your School/Institute Name?
                       </h3>
                       <input
@@ -703,7 +700,7 @@ function AuthContent() {
                         placeholder={isHigherEd ? "e.g. Delhi University / IIT" : "e.g. Kendriya Vidyalaya"}
                         value={onboardData.school}
                         onChange={(e) => setOnboardData({ ...onboardData, school: e.target.value })}
-                        className="w-full px-4 py-3 border-3 border-navy rounded-xl text-base font-bold focus:outline-none"
+                        className="w-full px-4 py-3 border border-[#dbe5df] rounded-xl text-base font-bold focus:outline-none focus:border-[#0f5d3b]"
                       />
                     </motion.div>
                   )}
@@ -711,11 +708,11 @@ function AuthContent() {
                   {/* Step 4: Expected Percentage / CGPA */}
                   {onboardStep === 4 && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="flex items-center gap-2 text-emerald-500 mb-2">
+                      <div className="flex items-center gap-2 text-[#0f5d3b] mb-2">
                         <Target className="w-5 h-5" />
                         <span className="font-extrabold text-xs uppercase tracking-wide">Target Objective</span>
                       </div>
-                      <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">
+                      <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">
                         What is your expected percentage?
                       </h3>
                       <div className="grid grid-cols-2 gap-3">
@@ -724,10 +721,10 @@ function AuthContent() {
                             key={pct}
                             type="button"
                             onClick={() => setOnboardData({ ...onboardData, expectedPercentage: pct })}
-                            className={`px-2.5 py-3 rounded-xl border-3 border-navy font-bold text-xs md:text-sm text-center transition-all cursor-pointer ${
+                            className={`px-2.5 py-3 rounded-xl border font-bold text-xs md:text-sm text-center transition-all cursor-pointer ${
                               onboardData.expectedPercentage === pct
-                                ? "bg-emerald-100 border-emerald-600 text-emerald-900 shadow-[2px_2px_0px_0px_#059669]"
-                                : "bg-white hover:bg-slate-50 text-slate-600"
+                                ? "bg-[#d4f5e3] border-[#0f5d3b] text-[#0f5d3b]"
+                                : "bg-white border-[#dbe5df] hover:bg-[#f8fbf9] text-[#5c6f61]"
                             }`}
                           >
                             {pct}
@@ -737,14 +734,14 @@ function AuthContent() {
                     </motion.div>
                   )}
 
-                  {/* Step 5: Goal (Dynamic questions and options based on category) */}
+                  {/* Step 5: Goal */}
                   {onboardStep === 5 && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                      <div className="flex items-center gap-2 text-indigo-500 mb-2">
+                      <div className="flex items-center gap-2 text-[#014f8d] mb-2">
                         <Sparkles className="w-5 h-5" />
                         <span className="font-extrabold text-xs uppercase tracking-wide">Future Path</span>
                       </div>
-                      <h3 className="text-xl font-extrabold font-fredoka text-navy mb-3">
+                      <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-3">
                         {step5Question}
                       </h3>
                       <div className="grid grid-cols-1 gap-2.5">
@@ -753,14 +750,14 @@ function AuthContent() {
                             key={goal}
                             type="button"
                             onClick={() => setOnboardData({ ...onboardData, goal })}
-                            className={`w-full text-left px-4 py-3.5 rounded-xl border-3 border-navy font-bold text-[11px] md:text-xs transition-all flex items-center justify-between cursor-pointer ${
+                            className={`w-full text-left px-4 py-3.5 rounded-xl border font-bold text-[11px] md:text-xs transition-all flex items-center justify-between cursor-pointer ${
                               onboardData.goal === goal
-                                ? "bg-indigo-100 border-indigo-600 text-indigo-900 shadow-[2px_2px_0px_0px_#4f46e5]"
-                                : "bg-white hover:bg-slate-50 text-slate-600"
+                                ? "bg-[#e4f3ff] border-[#014f8d] text-[#014f8d]"
+                                : "bg-white border-[#dbe5df] hover:bg-[#f8fbf9] text-[#5c6f61]"
                             }`}
                           >
                             <span>{goal}</span>
-                            {onboardData.goal === goal && <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />}
+                            {onboardData.goal === goal && <CheckCircle2 className="w-4 h-4 text-[#014f8d] shrink-0" />}
                           </button>
                         ))}
                       </div>
@@ -773,7 +770,7 @@ function AuthContent() {
                       <button
                         type="button"
                         onClick={() => setOnboardStep(onboardStep - 1)}
-                        className="cartoon-btn cartoon-btn-white py-3 text-xs w-1/3 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)]"
+                        className="cartoon-btn cartoon-btn-white py-3 text-xs w-1/3"
                       >
                         ← Back
                       </button>
@@ -782,7 +779,7 @@ function AuthContent() {
                       type="button"
                       disabled={loading || (onboardStep === 1 && !onboardData.name.trim()) || (onboardStep === 3 && !onboardData.school.trim())}
                       onClick={handleOnboardingNext}
-                      className={`cartoon-btn cartoon-btn-yellow py-3 text-xs flex-1 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] ${
+                      className={`cartoon-btn cartoon-btn-green py-3 text-xs flex-1 ${
                         ((onboardStep === 1 && !onboardData.name.trim()) || (onboardStep === 3 && !onboardData.school.trim())) ? "opacity-50 cursor-not-allowed" : ""
                       }`}
                     >
@@ -802,8 +799,8 @@ function AuthContent() {
 export default function AuthPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 font-bold text-navy text-sm">
-        <div className="w-10 h-10 border-4 border-dashed border-primary rounded-full animate-spin mb-4"></div>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f8fbf9] font-bold text-[#173321] text-sm">
+        <div className="w-10 h-10 border-4 border-dashed border-[#0f5d3b] rounded-full animate-spin mb-4"></div>
         <span>Loading Vidyatraa Onboarding... 🚀</span>
       </div>
     }>

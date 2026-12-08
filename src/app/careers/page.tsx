@@ -32,7 +32,7 @@ export default function CareerRoadmaps() {
     {
       name: "Science & Engineering",
       emoji: "🚀",
-      color: "bg-sky-100 border-sky-400 text-sky-800",
+      color: "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]",
       whatIsIt: "A pathway focused on technology, physics, mathematics, chemistry, and building software or infrastructure systems.",
       eligibility: "Class 10 completed with science & math subjects. Score 75% or above recommended.",
       duration: "2 Years Stream (11th & 12th) + 4 Years B.Tech / B.E.",
@@ -51,7 +51,7 @@ export default function CareerRoadmaps() {
     {
       name: "Commerce & Finance",
       emoji: "📊",
-      color: "bg-amber-100 border-amber-400 text-amber-800",
+      color: "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f]",
       whatIsIt: "A career mapping accounting, economics, financial audit, stock markets, banking, and business management operations.",
       eligibility: "Class 10 completed. 60%+ recommended. Strong affinity for simple mathematics.",
       duration: "2 Years Commerce + 3 Years B.Com / BBA + CA training (parallel).",
@@ -70,7 +70,7 @@ export default function CareerRoadmaps() {
     {
       name: "AI & Future Careers",
       emoji: "🤖",
-      color: "bg-purple-100 border-purple-400 text-purple-800",
+      color: "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]",
       whatIsIt: "Cutting-edge technologies including Machine Learning, Robotics, Generative AI models, and Advanced Data Modeling.",
       eligibility: "Class 10 completed. Score 80%+ with Math priority. High curiosity for coding.",
       duration: "2 Years Science + 4 Years B.Tech (AI/ML specialization) or BCA/MCA path.",
@@ -95,24 +95,24 @@ export default function CareerRoadmaps() {
   const buddyMsg = `Hey! Choosing a career is like picking your character class in a roleplaying game. Here's a walkthrough for ${activeCareer.name}! 🚀`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Left Side: Career Selectors & Mascot */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          <div className="cartoon-card p-5 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">Select Stream</h3>
+          <div className="cartoon-card p-5 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">Select Stream</h3>
             <div className="flex flex-col gap-2">
               {careers.map((c, idx) => (
                 <button
                   key={c.name}
                   onClick={() => setActiveIdx(idx)}
-                  className={`w-full text-left px-4 py-3.5 rounded-xl border-2 border-navy font-bold text-sm transition-all flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-3.5 rounded-xl border border-[#dbe5df] font-bold text-sm transition-all flex items-center justify-between ${
                     activeIdx === idx
-                      ? `${c.color} shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]`
-                      : "bg-white hover:bg-slate-50 text-slate-600"
+                      ? `${c.color} shadow-sm`
+                      : "bg-white hover:bg-[#f8fbf9] text-slate-600"
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -125,7 +125,7 @@ export default function CareerRoadmaps() {
             </div>
           </div>
 
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state="thinking"
               message={buddyMsg}
@@ -138,20 +138,20 @@ export default function CareerRoadmaps() {
         {/* Right Side: Detailed Roadmap timeline */}
         <div className="lg:col-span-8 flex flex-col gap-6">
           
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] text-left">
-            <div className="border-b-4 border-navy pb-5 mb-6">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm text-left">
+            <div className="border-b border-[#dbe5df] pb-5 mb-6">
               <span className="text-xs bg-navy text-white font-extrabold py-1 px-3 rounded-full uppercase tracking-wider">
                 Interactive Career Map
               </span>
-              <h2 className="text-3xl font-black font-fredoka text-navy mt-2">
+              <h2 className="text-3xl font-black font-poppins text-[#173321] mt-2">
                 {activeCareer.name} {activeCareer.emoji}
               </h2>
             </div>
 
             {/* Quick stats details grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 border-2 border-navy rounded-2xl p-4 text-xs font-black text-navy mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 bg-[#f8fbf9] border border-[#dbe5df] rounded-2xl p-4 text-xs font-black text-[#173321] mb-6">
               <div className="flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-indigo-500" />
+                <GraduationCap className="w-5 h-5 text-[#014f8d]" />
                 <div>
                   <p className="text-[10px] text-slate-400">DURATION</p>
                   <p className="leading-tight">{activeCareer.roadmap.length}+ Years</p>
@@ -159,7 +159,7 @@ export default function CareerRoadmaps() {
               </div>
 
               <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-                <Landmark className="w-5 h-5 text-sky-500" />
+                <Landmark className="w-5 h-5 text-[#014f8d]" />
                 <div>
                   <p className="text-[10px] text-slate-400">FEES AVG</p>
                   <p className="leading-tight text-xs truncate max-w-[100px]">{activeCareer.fees.split(" ")[0]}</p>
@@ -167,7 +167,7 @@ export default function CareerRoadmaps() {
               </div>
 
               <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-                <DollarSign className="w-5 h-5 text-emerald-500" />
+                <DollarSign className="w-5 h-5 text-[#0f5d3b]" />
                 <div>
                   <p className="text-[10px] text-slate-400">SALARY</p>
                   <p className="leading-tight text-xs truncate max-w-[100px]">{activeCareer.salary.split(" ")[0]}</p>
@@ -175,7 +175,7 @@ export default function CareerRoadmaps() {
               </div>
 
               <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-                <Briefcase className="w-5 h-5 text-amber-500" />
+                <Briefcase className="w-5 h-5 text-[#f2780f]" />
                 <div>
                   <p className="text-[10px] text-slate-400">ELIGIBILITY</p>
                   <p className="leading-tight text-[11px] truncate max-w-[100px]">Class 10 Pass</p>
@@ -185,18 +185,18 @@ export default function CareerRoadmaps() {
 
             {/* What is it description */}
             <div className="space-y-4 mb-8">
-              <div className="bg-sky-50/50 border border-sky-100 rounded-2xl p-4">
-                <h4 className="font-extrabold text-sky-950 text-sm mb-1">What is it?</h4>
-                <p className="text-xs font-bold text-sky-900/70 leading-relaxed">{activeCareer.whatIsIt}</p>
+              <div className="bg-[#e4f3ff] border border-[#014f8d]/25 rounded-2xl p-4">
+                <h4 className="font-extrabold text-[#014f8d] text-sm mb-1">What is it?</h4>
+                <p className="text-xs font-bold text-[#014f8d]/70 leading-relaxed">{activeCareer.whatIsIt}</p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Skills needed */}
-                <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                  <h4 className="font-extrabold text-navy text-sm mb-2">Skills Required</h4>
+                <div className="border border-slate-200 rounded-2xl p-4 bg-[#f8fbf9]/50">
+                  <h4 className="font-extrabold text-[#173321] text-sm mb-2">Skills Required</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {activeCareer.skills.map((sk) => (
-                      <span key={sk} className="text-[10px] bg-white border border-navy px-2.5 py-1 rounded-lg font-bold text-navy">
+                      <span key={sk} className="text-[10px] bg-white border border-[#dbe5df] px-2.5 py-1 rounded-lg font-bold text-[#173321]">
                         {sk}
                       </span>
                     ))}
@@ -204,12 +204,12 @@ export default function CareerRoadmaps() {
                 </div>
 
                 {/* Colleges list */}
-                <div className="border border-slate-200 rounded-2xl p-4 bg-slate-50/50">
-                  <h4 className="font-extrabold text-navy text-sm mb-2">Target Best Colleges</h4>
+                <div className="border border-slate-200 rounded-2xl p-4 bg-[#f8fbf9]/50">
+                  <h4 className="font-extrabold text-[#173321] text-sm mb-2">Target Best Colleges</h4>
                   <ul className="text-[10px] font-bold text-slate-500 space-y-1.5">
                     {activeCareer.colleges.slice(0, 3).map((col) => (
                       <li key={col} className="flex items-center gap-1">
-                        <span className="text-indigo-500 text-xs">🏛️</span> <span>{col}</span>
+                        <span className="text-[#014f8d] text-xs">🏛️</span> <span>{col}</span>
                       </li>
                     ))}
                   </ul>
@@ -218,8 +218,8 @@ export default function CareerRoadmaps() {
             </div>
 
             {/* Visual Roadmap timeline nodes */}
-            <div className="space-y-6 relative pl-6 border-l-4 border-dashed border-navy py-1.5 ml-4">
-              <h3 className="font-extrabold font-fredoka text-navy text-base mb-4 -ml-6 flex items-center gap-2">
+            <div className="space-y-6 relative pl-6 border-l-4 border-dashed border-[#dbe5df] py-1.5 ml-4">
+              <h3 className="font-extrabold font-poppins text-[#173321] text-base mb-4 -ml-6 flex items-center gap-2">
                 <Compass className="w-5 h-5 text-primary" />
                 <span>Roadmap Walkthrough</span>
               </h3>
@@ -227,13 +227,13 @@ export default function CareerRoadmaps() {
               {activeCareer.roadmap.map((node, nIdx) => (
                 <div key={nIdx} className="relative mb-6 last:mb-0">
                   {/* Circle dot on line */}
-                  <span className="absolute -left-[38px] top-1 w-8 h-8 rounded-full border-3 border-navy bg-white flex items-center justify-center font-bold text-xs shadow-sm">
+                  <span className="absolute -left-[38px] top-1 w-8 h-8 rounded-full border border-[#dbe5df] bg-white flex items-center justify-center font-bold text-xs shadow-sm">
                     {node.emoji}
                   </span>
                   
-                  <div className="bg-slate-50 border-2 border-navy rounded-xl p-3.5 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+                  <div className="bg-[#f8fbf9] border border-[#dbe5df] rounded-xl p-3.5 shadow-sm">
                     <span className="text-[9px] font-black text-primary">PHASE {nIdx + 1}</span>
-                    <h5 className="font-extrabold text-navy text-sm font-fredoka mt-0.5">{node.title}</h5>
+                    <h5 className="font-extrabold text-[#173321] text-sm font-poppins mt-0.5">{node.title}</h5>
                     <p className="text-[11px] font-bold text-slate-400 leading-relaxed mt-1">{node.desc}</p>
                   </div>
                 </div>
@@ -249,7 +249,7 @@ export default function CareerRoadmaps() {
 
 function ChevronArrowRight({ active }: { active: boolean }) {
   return (
-    <span className={`text-slate-400 font-bold transition-all text-xs ${active ? "translate-x-1 text-sky-600" : ""}`}>
+    <span className={`text-slate-400 font-bold transition-all text-xs ${active ? "translate-x-1 text-[#014f8d]" : ""}`}>
       ➔
     </span>
   );

@@ -1,56 +1,172 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #38bdf8; /* Sky Blue */
-  --color-secondary: #fbbf24; /* Yellow */
-  --color-accent: #34d399; /* Green */
-  --color-success: #f97316; /* Orange */
-  --color-navy: #0f172a;
-  
+  /* Pallavi International School Color Combination (Solid Palette) */
+  --color-primary: #0f5d3b; /* Deep Emerald Green */
+  --color-primary-light: #0b8f49; /* Bright Emerald */
+  --color-primary-dark: #0a4229; /* Dark Forest Green */
+  --color-secondary: #014f8d; /* Royal Navy Blue */
+  --color-accent: #f2780f; /* Warm Saffron Orange */
+  --color-success: #0f5d3b;
+  --color-navy: #173321;
+
+  /* Map orange & blue utility tokens harmoniously for consistent solid site styling */
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-500: #f2780f;
+  --color-orange-600: #f2780f;
+  --color-orange-700: #d66306;
+
   --font-fredoka: var(--font-fredoka);
   --font-nunito: var(--font-nunito);
   --font-poppins: var(--font-poppins);
 }
 
 :root {
-  --background: #fdfdfd;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #173321;
+  --pis-green: #0f5d3b;
+  --pis-green-dark: #0a4229;
+  --pis-blue: #014f8d;
+  --pis-orange: #f2780f;
+  --pis-gold: #f9a03c;
+  --pis-surface: #f8fbf9;
+  --pis-mint: #d4f5e3;
+  --pis-ice: #e4f3ff;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-nunito), Arial, sans-serif;
+  font-family: var(--font-nunito), var(--font-poppins), Arial, sans-serif;
   overflow-x: hidden;
 }
 
-/* Custom Cartoon UI Utilities */
+/* Crisp Emerald & White Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fbf9;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f5d3b;
+  border-radius: 9999px;
+  border: 2px solid #f8fbf9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0a4229;
+}
+
+/* Reference Animations (Topbar Ticker, Notice Marquee, Pulse Dot, FadeInUp, Float) */
+@keyframes topbarTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.topbar-ticker-track {
+  display: inline-flex;
+  gap: 3.5rem;
+  min-width: max-content;
+  animation: topbarTicker 20s linear infinite;
+}
+
+.topbar-ticker:hover .topbar-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  min-width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-scroll-area:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes pulsePing {
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.pulse-dot-ping {
+  animation: pulsePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3.2s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Unified Clean Card & Button Utilities (PIS Theme across all Portal & Marketing Pages) */
 .cartoon-card {
   background-color: #ffffff;
-  border: 3px solid #0f172a;
+  border: 1.5px solid #dbe5df;
   border-radius: 1.25rem;
-  box-shadow: 4px 4px 0px 0px #0f172a;
-  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 24px rgba(15, 93, 59, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .cartoon-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 7px 7px 0px 0px #0f172a;
+  transform: translateY(-3px);
+  border-color: #0f5d3b;
+  box-shadow: 0 14px 32px rgba(15, 93, 59, 0.13);
 }
 
 .cartoon-card-flat {
   background-color: #ffffff;
-  border: 3px solid #0f172a;
+  border: 1.5px solid #dbe5df;
   border-radius: 1.25rem;
 }
 
 .cartoon-btn {
-  border: 3px solid #0f172a;
-  border-radius: 0.85rem;
-  box-shadow: 3px 3px 0px 0px #0f172a;
-  font-weight: 800;
-  font-family: var(--font-fredoka), sans-serif;
-  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1.5px solid #0f5d3b;
+  border-radius: 9999px;
+  box-shadow: 0 8px 20px rgba(15, 93, 59, 0.18);
+  font-weight: 700;
+  font-family: var(--font-poppins), sans-serif;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -59,165 +175,69 @@ body {
 }
 
 .cartoon-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0px 0px #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 93, 59, 0.26);
 }
 
 .cartoon-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #0f172a;
+  transform: translateY(0);
 }
 
 .cartoon-btn-sky {
-  background-color: #38bdf8;
-  color: #0f172a;
+  background-color: #014f8d;
+  color: #ffffff;
+  border-color: #014f8d;
+  box-shadow: 0 8px 20px rgba(1, 79, 141, 0.22);
 }
 
 .cartoon-btn-sky:hover {
-  background-color: #7dd3fc;
-}
-
-.cartoon-btn-yellow {
-  background-color: #fbbf24;
-  color: #0f172a;
-}
-
-.cartoon-btn-yellow:hover {
-  background-color: #fcd34d;
+  background-color: #003b6b;
+  border-color: #003b6b;
 }
 
 .cartoon-btn-green {
-  background-color: #34d399;
-  color: #0f172a;
+  background-color: #0f5d3b;
+  color: #ffffff;
+  border-color: #0f5d3b;
 }
 
 .cartoon-btn-green:hover {
-  background-color: #6ee7b7;
+  background-color: #0a4229;
+  border-color: #0a4229;
 }
 
+.cartoon-btn-yellow,
 .cartoon-btn-orange {
-  background-color: #f97316;
+  background-color: #f2780f;
   color: #ffffff;
+  border-color: #f2780f;
+  box-shadow: 0 8px 20px rgba(242, 120, 15, 0.24);
 }
 
+.cartoon-btn-yellow:hover,
 .cartoon-btn-orange:hover {
-  background-color: #fb923c;
+  background-color: #d66306;
+  border-color: #d66306;
 }
 
 .cartoon-btn-white {
   background-color: #ffffff;
-  color: #0f172a;
+  color: #0f5d3b;
+  border-color: #dbe5df;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
 }
 
 .cartoon-btn-white:hover {
-  background-color: #f8fafc;
+  background-color: #f8fbf9;
+  border-color: #0f5d3b;
 }
 
-/* Comic Speech Bubble styling */
+/* Speech bubble compatibility */
 .speech-bubble {
   position: relative;
   background: #ffffff;
-  border: 3px solid #0f172a;
+  border: 1.5px solid #dbe5df;
   border-radius: 1rem;
   padding: 1rem;
-}
-
-.speech-bubble::after, .speech-bubble::before {
-  content: '';
-  position: absolute;
-  border-style: solid;
-}
-
-.speech-bubble-left::after {
-  border-width: 10px 10px 10px 0;
-  border-color: transparent #ffffff transparent transparent;
-  left: -10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: block;
-  width: 0;
-  z-index: 1;
-}
-
-.speech-bubble-left::before {
-  border-width: 12px 12px 12px 0;
-  border-color: transparent #0f172a transparent transparent;
-  left: -15px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: block;
-  width: 0;
-  z-index: 0;
-}
-
-.speech-bubble-bottom::after {
-  border-width: 10px 10px 0 10px;
-  border-color: #ffffff transparent transparent transparent;
-  bottom: -10px;
-  left: 20px;
-  display: block;
-  width: 0;
-  z-index: 1;
-}
-
-.speech-bubble-bottom::before {
-  border-width: 12px 12px 0 12px;
-  border-color: #0f172a transparent transparent transparent;
-  bottom: -15px;
-  left: 18px;
-  display: block;
-  width: 0;
-  z-index: 0;
-}
-
-.speech-bubble-top::after {
-  border-width: 0 10px 10px 10px;
-  border-color: transparent transparent #ffffff transparent;
-  top: -10px;
-  left: 20px;
-  display: block;
-  width: 0;
-  z-index: 1;
-}
-
-.speech-bubble-top::before {
-  border-width: 0 12px 12px 12px;
-  border-color: transparent transparent #0f172a transparent;
-  top: -15px;
-  left: 18px;
-  display: block;
-  width: 0;
-  z-index: 0;
-}
-
-/* Custom Scrollbar for game aesthetics */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-left: 2px solid #0f172a;
-}
-::-webkit-scrollbar-thumb {
-  background: #fbbf24;
-  border: 2px solid #0f172a;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
-}
-
-/* Animations */
-@keyframes bounce-slow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-bounce-slow {
-  animation: bounce-slow 3s ease-in-out infinite;
+  box-shadow: 0 8px 24px rgba(15, 93, 59, 0.08);
 }

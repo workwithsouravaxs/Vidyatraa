@@ -1,865 +1,1110 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  GraduationCap, 
-  Search, 
-  Award, 
-  BookOpen, 
-  TrendingUp, 
-  Users, 
-  CheckCircle, 
-  ArrowRight, 
-  ChevronDown, 
+import {
+  ArrowRight,
   ChevronLeft,
-  ShieldCheck, 
-  Sparkles, 
-  Clock, 
   ChevronRight,
-  Target,
-  FileText,
-  Activity,
-  UserCheck,
-  AlertTriangle,
-  HelpCircle,
-  FolderLock,
+  ChevronDown,
+  Bell,
+  CheckCircle2,
+  BookOpen,
+  Sparkles,
+  Award,
+  Search,
   Briefcase,
   Flame,
   Trophy,
   Landmark,
-  Heart,
-  MessageSquare
+  Quote,
+  GraduationCap,
+  ShieldCheck,
+  Mail,
+  MapPin,
+  Users,
+  ExternalLink,
 } from 'lucide-react';
 
-const InstagramIcon = ({ size = 24, className = "" }: { size?: number; className?: string }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const LinkedinIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
+const InstagramIcon = ({ size = 15 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 
-const INSTAGRAM_EMBEDS = [
-  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbyE3youDsy/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DbyE3youDsy/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DbyE3youDsy/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Vidyatraa (@vidyatraa.app)</a></p></div></blockquote>`,
-  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbstRiZy0Xu/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DbstRiZy0Xu/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DbstRiZy0Xu/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Vidyatraa (@vidyatraa.app)</a></p></div></blockquote>`,
-  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbVuvXWyvLZ/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DbVuvXWyvLZ/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this post on Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DbVuvXWyvLZ/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">A post shared by Vidyatraa (@vidyatraa.app)</a></p></div></blockquote>`
-];
-
 const HERO_SLIDES = [
   {
-    src: '/hero_vidyatraa.png',
-    alt: 'Vidyatraa Hero Main Showcase'
+    src: '/images/indian/library_students.jpg',
+    alt: 'Indian students studying together in a library',
+    badge: 'Unified Student Portal',
+    titleLine1: 'Best Student Hub for',
+    titleHighlight: 'Board Prep & Scholarships',
+    subtitle: 'Class 10 Boards • AI Scholarship Matcher • Student Internships',
+    audience: 'Grades VIII - XII & College Aspirants',
+    ctaLabel: 'Explore Scholarships',
+    ctaHref: '/search',
   },
   {
-    src: '/hero_1_vidyatraa.png',
-    alt: 'Vidyatraa Ecosystem Showcase'
-  }
+    src: '/images/indian/tech_workshop.jpg',
+    alt: 'Indian high school students learning in classroom',
+    badge: '100% Free Core Prep',
+    titleLine1: 'Master Your Exams.',
+    titleHighlight: 'Secure Your Future.',
+    subtitle: 'Formula Sheets • Timed Mock Tests • 24/7 AI Doubt Solver',
+    audience: 'CBSE, ICSE & State Board Students',
+    ctaLabel: 'Start Learning',
+    ctaHref: '/courses',
+  },
+  {
+    src: '/images/indian/coding_lab.jpg',
+    alt: 'Indian student working in computer lab',
+    badge: 'Hands-On Experience',
+    titleLine1: 'Build Real Skills with',
+    titleHighlight: 'Student Micro-Internships',
+    subtitle: 'Verified Projects • Mentorship • Early Career Portfolios',
+    audience: 'Open for Ambitious Young Learners Across India',
+    ctaLabel: 'View Internships',
+    ctaHref: '/internships',
+  },
 ];
 
-export default function RedesignedHome() {
+const MARQUEE_UPDATES = [
+  { text: 'AI Scholarship Eligibility Matcher is Live — Check Your Match in 60 Seconds', href: '/eligibility', urgent: true },
+  { text: 'Class 10 Board Prep: Full Formula Sheets & Mock Tests Now Open (100% Free)', href: '/courses', urgent: true },
+  { text: 'Student Micro-Internships Hiring for Digital, Coding & Writing Tracks', href: '/internships', urgent: false },
+  { text: 'Verified State & National Scholarships Updated Across 28+ Indian States', href: '/search', urgent: false },
+];
+
+const WHY_CHOOSE_ITEMS = [
+  { title: 'AI Scholarship Matching', desc: 'Instant personalized matching with verified state, national, and private grants.' },
+  { title: 'Complete Class 10 Prep', desc: 'Chapter-wise notes, formula sheets, and board-pattern mock tests.' },
+  { title: '100% Manually Audited', desc: 'Zero spam or expired links — every scholarship listing is verified.' },
+  { title: '24/7 AI Doubt Solver', desc: 'Step-by-step friendly explanations for Maths, Science, and concepts.' },
+  { title: 'Paid Micro-Internships', desc: 'Curated remote projects to build early portfolios and earn stipends.' },
+  { title: 'Gamified Progress Tracker', desc: 'XP streaks, daily quizzes, and predictive board exam score analytics.' },
+];
+
+const LEADERSHIP_MEMBERS = [
+  {
+    name: 'Akhila Kondamadugu',
+    img: '/akhila_kondamadugu.jpeg',
+    initials: 'AK',
+    linkedin: 'https://www.linkedin.com/in/akaakhila-/',
+  },
+  {
+    name: 'Sourav Kumar',
+    img: '/images/team/sourav.jpg',
+    initials: 'SK',
+    linkedin: 'https://www.linkedin.com/in/kumarsourav-/',
+  },
+  {
+    name: 'Tejaswee G',
+    img: '/images/team/tejaswee.jpg',
+    initials: 'TG',
+    linkedin: 'https://www.linkedin.com/in/tejaswee-gundu-16504a292/',
+  },
+  {
+    name: 'Naveen M',
+    img: '/images/team/naveen.jpg',
+    initials: 'NM',
+    linkedin: 'https://www.linkedin.com/in/myakala-naveen-0087212a1/',
+  },
+  {
+    name: 'Balaji Girijala',
+    img: '/images/team/balaji.jpg',
+    initials: 'BG',
+    linkedin: 'https://www.linkedin.com/in/balaji-girijala-b878aa32b/',
+  },
+];
+
+const PLATFORM_FACILITIES = [
+  {
+    title: 'Study Notes & Formulas',
+    desc: 'Structured chapter summaries & quick revision cards.',
+    img: '/images/indian/library_bengal.jpg',
+    href: '/resources',
+    icon: BookOpen,
+  },
+  {
+    title: 'AI Doubt Solver',
+    desc: 'Instant step-by-step explanations whenever you get stuck.',
+    img: '/images/indian/computer_lab.jpg',
+    href: '/doubt-solver',
+    icon: Sparkles,
+  },
+  {
+    title: 'Board Mock Tests',
+    desc: 'Real-time timed exam simulation with instant scoring.',
+    img: '/images/indian/exam_writing.jpg',
+    href: '/mock-tests',
+    icon: Award,
+  },
+  {
+    title: 'Scholarship Hub',
+    desc: 'Search & filter verified financial aid across every state.',
+    img: '/images/indian/campus_iim.jpg',
+    href: '/search',
+    icon: Search,
+  },
+  {
+    title: 'Micro-Internships',
+    desc: 'Hands-on student gigs with real mentorship & stipends.',
+    img: '/images/indian/coding_lab.jpg',
+    href: '/internships',
+    icon: Briefcase,
+  },
+  {
+    title: 'Daily XP Practice',
+    desc: '20-question daily challenges to keep your streak alive.',
+    img: '/images/indian/tech_workshop.jpg',
+    href: '/daily',
+    icon: Flame,
+  },
+];
+
+const CURRICULUM_TRACKS = [
+  {
+    title: 'Class 10 Board Excellence',
+    badge: 'CBSE & State Boards',
+    desc: 'Master Mathematics, Science, and Social Studies with curated formula sheets, practice papers, and predictive score tracking.',
+    href: '/courses',
+    cta: 'Explore Prep',
+    img: '/images/indian/exam_writing.jpg',
+    imgAlt: 'Indian school students writing board prep tests',
+  },
+  {
+    title: 'Verified Scholarship Discovery',
+    badge: 'All-India Coverage',
+    desc: 'Match automatically with Pre-Matric, Post-Matric, EWS, and merit-based scholarships tailored to your academic profile.',
+    href: '/eligibility',
+    cta: 'Check Eligibility',
+    img: '/images/indian/campus_iim.jpg',
+    imgAlt: 'Indian academic campus supporting student scholars',
+  },
+  {
+    title: 'Micro-Internships & Career Lanes',
+    badge: 'Skill Building',
+    desc: 'Explore career roadmaps from engineering to entrepreneurship and join beginner-friendly remote student projects.',
+    href: '/internships',
+    cta: 'Browse Internships',
+    img: '/images/indian/coding_lab.jpg',
+    imgAlt: 'Indian student working on technology internship project',
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote: 'Vidyatraa Prep completely changed how I revised for my Class 10 boards. The mistake log and formulas kept me focused, and I scored 94% in my CBSE exams. Now I use the Vidyatraa portal for college scholarships!',
+    author: 'Aditya Verma',
+    meta: 'Class 10 Student • CBSE (94%)',
+    initials: 'AV',
+  },
+  {
+    quote: 'Finding verified scholarships used to be a nightmare of broken links. Vidyatraa’s eligibility checker scanned our details and matched us with real government schemes in seconds. Real financial relief for our family.',
+    author: 'Radha Reddy',
+    meta: 'Parent of Varsha • Telangana SSC',
+    initials: 'RR',
+  },
+  {
+    quote: 'Vidyatraa is exactly what students need. The platform guides you from secondary board preparation straight to college financing, micro-projects, and career opportunities on a single clean dashboard.',
+    author: 'Sneha Nair',
+    meta: 'First-Gen Learner • Science Stream',
+    initials: 'SN',
+  },
+  {
+    quote: 'The daily 20-question practice streak and timed mock tests removed my exam fear. Having scholarships and revision notes in one place saves hours every week.',
+    author: 'Rohan Kulkarni',
+    meta: 'Class 10 Aspirant • Maharashtra Board',
+    initials: 'RK',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What is the relationship between Vidyatraa and Vidyatraa Prep?',
+    a: 'Vidyatraa is the unified student-success platform. Vidyatraa Prep is our interactive learning wing dedicated to Class 10 board exam preparation, while the Vidyatraa Scholarship Hub helps you discover, verify, and apply for financial aid.',
+  },
+  {
+    q: 'How does the Predictive Board Score work?',
+    a: 'As you complete study notes, take mock tests, and solve daily challenges, Vidyatraa tracks your accuracy, speed, and error logs to estimate your board exam readiness and highlight focus chapters.',
+  },
+  {
+    q: 'Are the scholarships listed verified and up-to-date?',
+    a: 'Yes! Every listing undergoes manual verification checks against state registries, national scholarship portals, and private foundations so you never waste time on expired or fake links.',
+  },
+  {
+    q: 'Are the micro-internships suitable for school students?',
+    a: 'Yes, all internships and micro-projects on Vidyatraa are curated specifically for school students and early learners, emphasizing digital skills, coding, writing, and guided mentorship.',
+  },
+  {
+    q: 'Is Vidyatraa free to join?',
+    a: 'Core board exam study notes, scholarship search, eligibility matching, and daily practice challenges are 100% free for all students across India.',
+  },
+];
+
+const INSTAGRAM_EMBEDS = [
+  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbyE3youDsy/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:280px; padding:0; width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DbyE3youDsy/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank">View this post on Instagram</a></div></blockquote>`,
+  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbstRiZy0Xu/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:280px; padding:0; width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DbstRiZy0Xu/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank">View this post on Instagram</a></div></blockquote>`,
+  `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DbVuvXWyvLZ/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:280px; padding:0; width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DbVuvXWyvLZ/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank">View this post on Instagram</a></div></blockquote>`,
+];
+
+export default function HomePage() {
   const [mounted, setMounted] = useState(false);
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [showHackathonPopup, setShowHackathonPopup] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
+  const [facilityIndex, setFacilityIndex] = useState(0);
+  const [facilityPaused, setFacilityPaused] = useState(false);
+  const facilityRef = useRef<HTMLElement | null>(null);
+  const [facilityInView, setFacilityInView] = useState(false);
 
-  const features = [
-    {
-      title: "Study Notes",
-      desc: "Chapter-wise formula sheets, revision cards, and summaries.",
-      icon: BookOpen,
-      bg: "bg-sky-100 text-sky-800 border-sky-300",
-    },
-    {
-      title: "Practice Papers",
-      desc: "Customize difficulty and topics to generate model exams.",
-      icon: Sparkles,
-      bg: "bg-amber-100 text-amber-800 border-amber-300",
-    },
-    {
-      title: "AI Doubt Solver",
-      desc: "Get instant step-by-step friendly solutions to any query.",
-      icon: Search,
-      bg: "bg-emerald-100 text-emerald-800 border-emerald-300",
-    },
-    {
-      title: "Mock Tests",
-      desc: "Real-time board exam simulation with timers and scoring.",
-      icon: Award,
-      bg: "bg-purple-100 text-purple-800 border-purple-300",
-    },
-    {
-      title: "Daily Practice",
-      desc: "Quick 20-question randomized challenges to build XP streaks.",
-      icon: Flame,
-      bg: "bg-orange-100 text-orange-850 border-orange-300",
-    },
-    {
-      title: "Progress Tracker",
-      desc: "Watch your levels rise, track accuracy, and review weak areas.",
-      icon: Trophy,
-      bg: "bg-rose-100 text-rose-800 border-rose-300",
-    },
-    {
-      title: "Career Guidance",
-      desc: "Explore tailored roadmaps from science to entrepreneurship.",
-      icon: Landmark,
-      bg: "bg-indigo-100 text-indigo-850 border-indigo-300",
-    },
-    {
-      title: "Scholarship Hub",
-      desc: "Search, filter, and apply to nationwide financial aid options.",
-      icon: UserCheck,
-      bg: "bg-teal-100 text-teal-850 border-teal-300",
-    },
-  ];
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
 
   useEffect(() => {
     setMounted(true);
-    const timer = setTimeout(() => {
-      setShowHackathonPopup(true);
-    }, 1000);
 
-    // Dynamically load/process Instagram embeds
-    if (typeof window !== "undefined") {
-      if ((window as any).instgrm) {
-        (window as any).instgrm.Embeds.process();
+    if (typeof window !== 'undefined') {
+      if ((window as unknown as { instgrm?: { Embeds: { process: () => void } } }).instgrm) {
+        (window as unknown as { instgrm: { Embeds: { process: () => void } } }).instgrm.Embeds.process();
       } else {
-        const script = document.createElement("script");
-        script.src = "//www.instagram.com/embed.js";
+        const script = document.createElement('script');
+        script.src = '//www.instagram.com/embed.js';
         script.async = true;
         document.body.appendChild(script);
         script.onload = () => {
-          if ((window as any).instgrm) {
-            (window as any).instgrm.Embeds.process();
-          }
+          const w = window as unknown as { instgrm?: { Embeds: { process: () => void } } };
+          w.instgrm?.Embeds.process();
         };
       }
     }
-
-    return () => clearTimeout(timer);
   }, []);
 
-  const platformCapabilities = [
-    { 
-      title: "Core Syllabus Coverage", 
-      label: "Mathematics & Science Guides", 
-      description: "Access complete revision notes, formulas, and mock questions structured around official Class 10 board formats." 
-    },
-    { 
-      title: "Verified Scholarship Catalog", 
-      label: "100% Manually Audited Schemes", 
-      description: "Only official and verified state, national, and private funding opportunities listed. No spam or expired links." 
-    },
-    { 
-      title: "Real-time Score Projections", 
-      label: "Predictive Analytics", 
-      description: "Your quiz results, test speed, and practice answer logs compile dynamically to estimate your board exam preparedness." 
-    },
-    { 
-      title: "Student Internships & Projects", 
-      label: "Practical Work Gigs", 
-      description: "Match with partner micro-projects, gain skills, and earn stipends to jumpstart your career." 
-    }
-  ];
+  // Hero Carousel auto-advance
+  useEffect(() => {
+    if (heroPaused) return;
+    const id = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => clearInterval(id);
+  }, [heroPaused]);
 
-  const testimonials = [
-    {
-      quote: "Vidyatraa Prep completely changed how I revised for my Class 10 boards. The mistake log and formulas kept me focused, and I scored 94% in my CBSE exams. Now, I use the Vidyatraa portal to find intermediate college scholarships!",
-      author: "Aditya Verma",
-      meta: "Class 10 Student | CBSE (94%)",
-      initials: "AV",
-      colorClass: "bg-blue-600 text-white"
-    },
-    {
-      quote: "Finding verified scholarships used to be a nightmare of broken links. Vidyatraa's eligibility checker scanned our details and matched us with real government schemes in seconds. It gave our family real financial relief.",
-      author: "Radha Reddy",
-      meta: "Parent of Varsha | Telangana SSC Aspirant",
-      initials: "RR",
-      colorClass: "bg-indigo-650 text-white"
-    },
-    {
-      quote: "Vidyatraa is exactly what students need. The platform guides you from your secondary board preparation straight to college financing, micro-projects, and career opportunities on a single, clean dashboard.",
-      author: "Sneha Nair",
-      meta: "First-Gen Learner | Science Stream Aspirant",
-      initials: "SN",
-      colorClass: "bg-emerald-600 text-white"
-    }
-  ];
+  // IntersectionObserver for Facilities Slider auto-play when in viewport
+  useEffect(() => {
+    const el = facilityRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setFacilityInView(entry.isIntersecting));
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [mounted]);
 
-  const faqs = [
-    {
-      q: "What is the relationship between Vidyatraa and Vidyatraa Prep?",
-      a: "Vidyatraa is the parent student-success platform. Vidyatraa Prep is our specialized, interactive learning wing dedicated to Class 10 board exam preparation, while the Vidyatraa Scholarship Hub helps you search, verify, and apply for financial aid to fund your studies."
-    },
-    {
-      q: "How does the Predictive Board Score work?",
-      a: "As you complete study notes, take mock tests, and correct equations on Vidyatraa Prep, our algorithms track your average accuracy, time spent, and error rates to output a simulated board exam percentage. This gives you a clear target to work toward."
-    },
-    {
-      q: "Are the scholarships listed verified and up-to-date?",
-      a: "Yes! Every single listing in our directory undergoes strict verification checks. We pull updates directly from state registries, national scholarship portals, and private trust foundations, verifying income boundaries and application deadlines."
-    },
-    {
-      q: "Are the internships suitable for Class 10 and 12 students?",
-      a: "Yes, all internships and micro-projects on Vidyatraa are specially curated for school students and early learners. They emphasize learning core digital skills, coordination, writing, and coding under direct mentorship with clear stipends."
-    }
-  ];
+  useEffect(() => {
+    if (!facilityInView || facilityPaused) return;
+    const id = setInterval(() => {
+      setFacilityIndex((prev) => (prev + 1) % PLATFORM_FACILITIES.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [facilityInView, facilityPaused]);
+
+  const visibleFacilities = Array.from({ length: 4 }, (_, i) => {
+    return PLATFORM_FACILITIES[(facilityIndex + i) % PLATFORM_FACILITIES.length];
+  });
+
+  const visibleTestimonials = Array.from({ length: 3 }, (_, i) => {
+    return TESTIMONIALS[(testimonialIndex + i) % TESTIMONIALS.length];
+  });
 
   if (!mounted) return null;
 
+  const currentHero = HERO_SLIDES[heroSlide];
+
   return (
-    <div className="flex flex-col min-h-screen bg-[#fafafb] text-[#0f172a] overflow-x-hidden font-sans">
-      
-      {/* 🌟 Auto-Sliding Hero Carousel Section */}
-      <section className="relative w-full max-w-7xl mx-auto px-4 md:px-8 pt-6 md:pt-8">
-        <div 
-          className="relative w-full rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-2xl border border-slate-150 bg-white group"
-          style={{ aspectRatio: '2.7/1' }}
-        >
-          
-          {/* Slides */}
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full flex items-center justify-center bg-white"
-            >
-              <img
-                src={HERO_SLIDES[currentSlide].src}
-                alt={HERO_SLIDES[currentSlide].alt}
-                className="w-full h-full object-contain select-none"
-              />
-            </motion.div>
-          </AnimatePresence>
+    <div className="flex flex-col min-h-screen bg-white text-[#173321] overflow-x-hidden font-sans">
+      {/* 1. HERO CAROUSEL SECTION (Clean Solid #0f5d3b Background — No image behind hero) */}
+      <section
+        id="heroSection"
+        className="relative w-full overflow-hidden bg-[#0f5d3b] text-white"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+      >
+        <div className="relative min-h-[500px] md:min-h-[560px] flex items-center">
+          {/* Hero Content + Right Indian Student Showcase */}
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`content-${heroSlide}`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                className="lg:col-span-7 space-y-5"
+              >
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-xs font-bold uppercase tracking-widest text-[#d4f5e3]">
+                  <Sparkles size={13} className="text-[#f9a03c]" />
+                  {currentHero.badge}
+                </span>
 
-          {/* Navigation Arrows */}
+                <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold font-poppins leading-[1.12] tracking-tight text-white">
+                  {currentHero.titleLine1} <br className="hidden sm:block" />
+                  <span className="text-[#f9a03c] underline decoration-white/35 decoration-4 underline-offset-8">
+                    {currentHero.titleHighlight}
+                  </span>
+                </h1>
+
+                <div className="w-24 h-1 rounded-full bg-[#f2780f]" />
+
+                <p className="text-base sm:text-lg font-bold text-[#f2fff8]">
+                  {currentHero.subtitle}
+                </p>
+                <p className="text-sm font-medium text-[#d4f5e3]/90">
+                  {currentHero.audience}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                  <Link
+                    href={currentHero.ctaHref}
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#f2780f] hover:bg-[#d66306] text-white font-bold text-sm shadow-[0_10px_28px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 transition-all"
+                  >
+                    <span>{currentHero.ctaLabel}</span>
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    href="/eligibility"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#0f5d3b] hover:bg-[#f2fff8] font-bold text-sm shadow-md transition-all"
+                  >
+                    <span>Eligibility Check</span>
+                  </Link>
+                </div>
+
+                <div className="pt-2 flex flex-wrap items-center gap-5 text-xs sm:text-sm text-[#d4f5e3] font-medium">
+                  <a
+                    href="mailto:workwithsouravaxs@gmail.com"
+                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <Mail size={15} />
+                    <span>workwithsouravaxs@gmail.com</span>
+                  </a>
+                  <span className="hidden sm:inline text-white/40">|</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck size={15} />
+                    <span>28+ States Verified</span>
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Right Visual Showcase Frame with Real Indian Student Photos */}
+            <div className="hidden lg:block lg:col-span-5">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`frame-${heroSlide}`}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="relative rounded-3xl overflow-hidden bg-white p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.3)] border-4 border-white/25"
+                >
+                  <img
+                    src={currentHero.src}
+                    alt={currentHero.alt}
+                    className="w-full h-72 object-cover rounded-2xl"
+                  />
+                  <div className="mt-2.5 px-3 py-2 flex items-center justify-between text-[#173321]">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#014f8d]">
+                        Vidyatraa Platform
+                      </p>
+                      <p className="text-sm font-extrabold font-poppins">
+                        Prep • Scholarships • Internships
+                      </p>
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-[#d4f5e3] text-[#0f5d3b] text-xs font-bold">
+                      Free Access
+                    </span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Carousel Prev / Next Arrows */}
           <button
-            onClick={() => setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-slate-900/10 hover:bg-slate-900/20 backdrop-blur-md text-slate-800 p-2 sm:p-3 rounded-full transition-all border border-slate-900/10 shadow-sm opacity-80 md:opacity-0 group-hover:opacity-100 z-30 cursor-pointer focus:outline-none"
-            aria-label="Previous Slide"
+            type="button"
+            onClick={() => setHeroSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+            aria-label="Previous Hero Slide"
+            className="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0f5d3b] backdrop-blur-md border border-white/30 absolute left-5 top-1/2 -translate-y-1/2 z-20 transition-all cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-slate-800" />
+            <ChevronLeft size={20} />
           </button>
-          
           <button
-            onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-slate-900/10 hover:bg-slate-900/20 backdrop-blur-md text-slate-800 p-2 sm:p-3 rounded-full transition-all border border-slate-900/10 shadow-sm opacity-80 md:opacity-0 group-hover:opacity-100 z-30 cursor-pointer focus:outline-none"
-            aria-label="Next Slide"
+            type="button"
+            onClick={() => setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+            aria-label="Next Hero Slide"
+            className="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#0f5d3b] backdrop-blur-md border border-white/30 absolute right-5 top-1/2 -translate-y-1/2 z-20 transition-all cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-slate-800" />
+            <ChevronRight size={20} />
           </button>
 
-          {/* Navigation Dots */}
-          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-30">
-            {HERO_SLIDES.map((_, index) => (
+          {/* Dot Indicators */}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+            {HERO_SLIDES.map((_, idx) => (
               <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer focus:outline-none ${
-                  currentSlide === index 
-                    ? 'bg-blue-600 w-6 sm:w-8 shadow-sm' 
-                    : 'bg-slate-300 hover:bg-slate-400'
+                key={idx}
+                type="button"
+                onClick={() => setHeroSlide(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  heroSlide === idx ? 'w-8 bg-[#f9a03c]' : 'w-2.5 bg-white/45 hover:bg-white/75'
                 }`}
-                aria-label={`Go to slide ${index + 1}`}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 🚀 1. The Hero Section (Introducing Vidyatraa) */}
-      <section className="relative overflow-hidden py-10 md:py-16 px-4 md:px-8 bg-gradient-to-tr from-sky-50/40 via-indigo-50/20 to-emerald-50/20">
-        {/* Soft floating background lights */}
-        <div className="absolute top-10 left-10 w-96 h-96 bg-blue-300/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-300/15 blur-[120px] rounded-full pointer-events-none" />
-        
-        {/* Soft pattern grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a02_1px,transparent_1px),linear-gradient(to_bottom,#0f172a02_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          <div className="lg:col-span-7 flex flex-col items-start text-left space-y-4">
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 bg-blue-50/80 backdrop-blur-sm border border-blue-100/60 px-4 py-1.5 rounded-full text-xs font-bold text-blue-650 shadow-sm"
-            >
-              <Sparkles size={13} className="text-amber-500 animate-pulse" />
-              <span>The Unified Student Success Ecosystem</span>
-            </motion.div>
-
-            <motion.h1 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-slate-900 font-poppins"
-            >
-              Master Your Exams.<br />
-              Secure Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600">Future.</span>
-            </motion.h1>
-
-            <motion.p 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-base sm:text-lg md:text-xl text-slate-500 font-medium max-w-xl leading-relaxed"
-            >
-              Vidyatraa is a single, unified environment built for Indian students. We combine secondary board exam preparation with AI-powered scholarship matching and student micro-projects, helping you excel in the classroom, build portfolios, and secure funding for your future studies.
-            </motion.p>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-4 pt-1"
-            >
-              <Link href="/courses">
-                <button className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 text-xs cursor-pointer flex items-center gap-2 shadow-sm">
-                  <span>Explore Courses & Prep</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </Link>
-              <Link href="/search">
-                <button className="bg-white hover:bg-slate-50 text-slate-700 font-bold py-3 px-6 rounded-xl border border-slate-200 transition-all duration-200 text-xs cursor-pointer shadow-sm">
-                  Find Scholarships
-                </button>
-              </Link>
-              <Link href="/internships">
-                <button className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 text-xs cursor-pointer shadow-sm">
-                  View Internships
-                </button>
-              </Link>
-            </motion.div>
+      {/* 2. NOTICE BOARD MARQUEE BAR */}
+      <div className="w-full bg-[#f8fbf9] border-y border-[#dbe5df] overflow-hidden">
+        <div className="max-w-[1440px] mx-auto flex items-center h-12">
+          {/* Left Angled Royal Blue Label Badge */}
+          <div className="hidden md:flex items-center gap-2.5 bg-[#014f8d] text-white pl-5 pr-4 h-full relative shrink-0 z-10">
+            <Bell size={18} className="text-[#f9a03c] animate-bounce-slow" />
+            <div className="flex flex-col leading-tight">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e4f3ff]">
+                Notice Board
+              </span>
+              <span className="text-xs font-extrabold tracking-wide font-poppins">
+                LATEST UPDATES
+              </span>
+            </div>
+            <div
+              className="w-0 h-0 border-y-[24px] border-y-transparent border-l-[18px] border-l-[#014f8d] absolute -right-[18px] top-0"
+              aria-hidden="true"
+            />
           </div>
 
-          {/* Interactive Modern UI Mockup (Authentic and Organic) */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            <div className="absolute -top-12 -left-12 w-64 h-64 bg-blue-300/15 blur-[80px] rounded-full pointer-events-none" />
-            <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-indigo-300/15 blur-[80px] rounded-full pointer-events-none" />
-            
-            <div className="relative w-full max-w-md bg-white/70 backdrop-blur-md border border-slate-200 rounded-[2rem] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.04)] space-y-6">
-              {/* Header of mockup */}
-              <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-red-400/80 rounded-full" />
-                  <span className="w-2.5 h-2.5 bg-yellow-400/80 rounded-full" />
-                  <span className="w-2.5 h-2.5 bg-green-400/80 rounded-full" />
-                </div>
-                <span className="text-[10px] font-bold text-slate-400 tracking-wide uppercase">Vidyatraa Ecosystem Hub</span>
-              </div>
-              
-              {/* Feature Box 1: Mock Test Projections */}
-              <div className="p-4 bg-gradient-to-br from-blue-50/80 to-indigo-50/50 border border-blue-100/50 rounded-2xl space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="text-[9px] font-extrabold text-blue-600 bg-blue-100/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">BOARD PREPARATION</span>
-                  <span className="text-[10px] text-slate-400 font-bold">Class 10 Prep</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h5 className="text-[11px] font-bold text-slate-500 font-poppins">Board Preparedness</h5>
-                    <p className="text-2xl font-black text-slate-900 mt-0.5">93.8%</p>
-                  </div>
-                  <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center border border-indigo-100 shadow-sm text-base">
-                    📈
-                  </div>
-                </div>
-                <div className="w-full bg-slate-200/50 h-2 rounded-full overflow-hidden">
-                  <div className="bg-gradient-to-r from-blue-500 to-indigo-500 h-full rounded-full" style={{ width: '93.8%' }} />
-                </div>
-              </div>
-              
-              {/* Feature Box 2: Course Progress & Mode Toggle */}
-              <div className="p-4 bg-indigo-50/40 border border-indigo-100/50 rounded-2xl flex items-center justify-between">
-                <div className="space-y-1">
-                  <span className="text-[9px] font-extrabold text-indigo-600 bg-indigo-100/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">ACTIVE COURSE</span>
-                  <h4 className="text-xs font-extrabold text-slate-800 mt-1 font-poppins">Science & Technology</h4>
-                  <p className="text-[10px] text-slate-400 font-medium">Chapter 4: Carbon & Its Compounds</p>
-                </div>
-                {/* Light/Dark Mode Mock Toggle Switch */}
-                <div className="flex flex-col items-center gap-1.5 shrink-0">
-                  <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">Theme Mode</span>
-                  <div className="w-10 h-5 bg-slate-200 rounded-full p-0.5 flex items-center justify-between border border-slate-350 select-none">
-                    <span className="text-[9px] leading-none pl-0.5">☀️</span>
-                    <div className="w-4 h-4 bg-[#0B3C91] rounded-full shadow-sm" />
-                  </div>
-                </div>
-              </div>
-              
-              {/* Feature Box 3: Internships Gig */}
-              <div className="p-4 bg-amber-50/40 border border-amber-100/50 rounded-2xl flex items-center justify-between">
-                <div className="space-y-1">
-                  <span className="text-[9px] font-extrabold text-amber-600 bg-amber-100/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">ACTIVE INTERNSHIP</span>
-                  <h4 className="text-xs font-extrabold text-slate-800 mt-1">Translation & Proofreading</h4>
-                  <p className="text-[10px] text-slate-400 font-medium">Mentorship session scheduled for tomorrow</p>
-                </div>
-                <div className="w-7 h-7 rounded-full bg-amber-500/10 border border-amber-200/50 flex items-center justify-center text-amber-600 text-xs font-extrabold">
-                  ✍️
-                </div>
-              </div>
+          {/* Continuous Scroll Area */}
+          <div className="marquee-scroll-area flex-1 overflow-hidden pl-4 md:pl-8">
+            <div className="marquee-track gap-10">
+              {[...MARQUEE_UPDATES, ...MARQUEE_UPDATES].map((item, idx) => (
+                <Link
+                  key={idx}
+                  href={item.href}
+                  className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#173321] hover:text-[#0f5d3b] transition-colors whitespace-nowrap"
+                >
+                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                    {item.urgent && (
+                      <span className="pulse-dot-ping absolute inline-flex h-full w-full rounded-full bg-[#f2780f] opacity-75" />
+                    )}
+                    <span
+                      className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
+                        item.urgent ? 'bg-[#f2780f]' : 'bg-[#0f5d3b]'
+                      }`}
+                    />
+                  </span>
+                  <span>{item.text}</span>
+                </Link>
+              ))}
             </div>
           </div>
+
+          {/* View All Right Action */}
+          <Link
+            href="/search"
+            className="hidden sm:inline-flex items-center gap-1 px-5 h-full bg-white border-l border-[#dbe5df] text-xs font-extrabold text-[#014f8d] hover:bg-[#014f8d] hover:text-white transition-colors shrink-0"
+          >
+            <span>View All</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </div>
+
+      {/* 3. ABOUT / WELCOME SECTION */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16 md:py-20 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="lg:col-span-6 space-y-5"
+          >
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#d4f5e3] text-[#0f5d3b] text-xs font-extrabold uppercase tracking-wider">
+              About Vidyatraa
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-poppins text-[#173321] leading-tight">
+              Bridging Talent with <span className="text-[#0f5d3b]">Opportunity</span> Across India
+            </h2>
+            <p className="text-[#5c6f61] text-sm sm:text-base leading-relaxed">
+              Vidyatraa is India’s unified student success ecosystem built so no deserving student loses an opportunity due to scattered information. We bring Class 10 board preparation, verified scholarships, and early career micro-internships into one seamless portal.
+            </p>
+            <p className="text-[#5c6f61] text-sm sm:text-base leading-relaxed">
+              Whether you are revising formulas for CBSE and State Board exams, checking your eligibility for state and national grants, or applying to hands-on remote internships, Vidyatraa guides every step with clarity.
+            </p>
+            <p className="text-[#173321] font-semibold text-sm sm:text-base leading-relaxed border-l-4 border-[#0f5d3b] pl-4 bg-[#f2fff8] py-3 rounded-r-xl">
+              Supporting students across 28+ Indian states — from first-generation learners to top board aspirants.
+            </p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0f5d3b] hover:bg-[#0a4229] text-white text-sm font-bold shadow-[0_8px_20px_rgba(15,93,59,0.22)] transition-all"
+              >
+                <span>Our Story &amp; Mission</span>
+                <ArrowRight size={15} />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#014f8d]/30 text-[#014f8d] hover:bg-[#e4f3ff] text-sm font-bold transition-all"
+              >
+                <span>Talk to Us</span>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right Indian Library Students Photo with Offset Mint Backdrop & Hover Lift */}
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="lg:col-span-6 relative"
+          >
+            <div className="absolute inset-0 rounded-3xl translate-x-4 translate-y-4 -z-10 bg-[#d4f5e3]" />
+            <div className="rounded-3xl overflow-hidden shadow-xl border border-[#dbe5df] bg-white transition-transform duration-300 hover:-translate-y-2">
+              <img
+                src="/images/indian/library_students.jpg"
+                alt="Indian students studying together in a library"
+                className="w-full h-[360px] object-cover"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 🚀 2. The Story: The Problems We Solve */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
-        <div className="max-w-6xl mx-auto text-center space-y-16">
-          <div className="space-y-4">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">The Challenge</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-              Eliminating the Friction in Student Journeys
-            </h2>
-            <p className="text-sm sm:text-base text-slate-500 max-w-xl mx-auto font-medium">
-              Every year, thousands of deserving students lose critical academic momentum and career funding due to three core friction points.
-            </p>
-          </div>
+      {/* 4. WHY CHOOSE VIDYATRAA? */}
+      <section className="py-16 md:py-20 bg-[#f8fbf9] border-y border-[#dbe5df] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Indian Classroom Photo (zoom-in reveal) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65 }}
+              className="lg:col-span-5 flex justify-center order-2 lg:order-1"
+            >
+              <div className="relative rounded-3xl bg-white p-3 shadow-xl border border-[#dbe5df] max-w-md w-full">
+                <img
+                  src="/images/indian/tech_workshop.jpg"
+                  alt="Indian school students learning in classroom"
+                  className="w-full h-[340px] object-cover rounded-2xl"
+                />
+              </div>
+            </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {/* Friction 1 */}
-            <div className="bg-[#fcfcff] border border-slate-200 rounded-[2rem] p-8 space-y-6 flex flex-col justify-between hover:shadow-[0_15px_35px_rgba(0,0,0,0.03)] hover:bg-white hover:-translate-y-1 transition-all duration-300">
-              <div className="space-y-4">
-                <div className="p-3 w-fit rounded-2xl bg-rose-50 border border-rose-100/50 text-rose-500 shadow-sm">
-                  <AlertTriangle size={24} />
+            {/* Right 6-Pillar Checklist (staggered fade-up) */}
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#014f8d] text-white flex items-center justify-center shadow-md shrink-0">
+                    <GraduationCap size={20} />
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold font-poppins text-[#173321]">
+                    Why Choose <span className="text-[#0f5d3b]">Vidyatraa</span>?
+                  </h2>
                 </div>
-                <h4 className="text-lg font-bold text-slate-900">1. Board Exam Stress & Cramming</h4>
-                <p className="text-xs sm:text-sm text-slate-550 leading-relaxed font-medium">
-                  Many secondary students study hard but lack clear revision notes, cheat sheets, and active mock diagnostics. This creates anxiety and limits potential before final board evaluations.
+                <p className="text-[#5c6f61] text-sm sm:text-base mb-8">
+                  Vidyatraa combines smart board exam preparation, manually verified scholarship databases, and student work opportunities in one trusted place.
                 </p>
-              </div>
-              <div className="border-t border-slate-200 pt-5">
-                <Link href="/courses" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors">
-                  <span>Explore Prep Wing</span>
-                  <ChevronRight size={14} />
-                </Link>
-              </div>
-            </div>
+              </motion.div>
 
-            {/* Friction 2 */}
-            <div className="bg-[#fcfcff] border border-slate-200 rounded-[2rem] p-8 space-y-6 flex flex-col justify-between hover:shadow-[0_15px_35px_rgba(0,0,0,0.03)] hover:bg-white hover:-translate-y-1 transition-all duration-300">
-              <div className="space-y-4">
-                <div className="p-3 w-fit rounded-2xl bg-amber-50 border border-amber-100/50 text-amber-500 shadow-sm">
-                  <FolderLock size={24} />
-                </div>
-                <h4 className="text-lg font-bold text-slate-900">2. Hidden Grants & Rules</h4>
-                <p className="text-xs sm:text-sm text-slate-550 leading-relaxed font-medium">
-                  Over ₹1,000 crores in educational grants go unclaimed annually. Finding these opportunities on outdated web directories with complex income filters is discouraging for families.
-                </p>
-              </div>
-              <div className="border-t border-slate-200 pt-5">
-                <Link href="/search" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-655 hover:text-blue-700 transition-colors">
-                  <span>Explore Scholarship Hub</span>
-                  <ChevronRight size={14} />
-                </Link>
-              </div>
-            </div>
-
-            {/* Friction 3 */}
-            <div className="bg-[#fcfcff] border border-slate-200 rounded-[2rem] p-8 space-y-6 flex flex-col justify-between hover:shadow-[0_15px_35px_rgba(0,0,0,0.03)] hover:bg-white hover:-translate-y-1 transition-all duration-300">
-              <div className="space-y-4">
-                <div className="p-3 w-fit rounded-2xl bg-emerald-50 border border-emerald-100/50 text-emerald-500 shadow-sm">
-                  <Briefcase size={24} />
-                </div>
-                <h4 className="text-lg font-bold text-slate-900">3. Lack of Portfolio & Gigs</h4>
-                <p className="text-xs sm:text-sm text-slate-550 leading-relaxed font-medium">
-                  Applying academic knowledge to actual projects is rare. Students lack opportunities to gain micro-experience, earn pocket stipends, and build credentials for future admissions or jobs.
-                </p>
-              </div>
-              <div className="border-t border-slate-200 pt-5">
-                <Link href="/internships" className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors">
-                  <span>Explore Internships Wing</span>
-                  <ChevronRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 🚀 3. The Journey: How We Help You Grow */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/40 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto text-center space-y-16">
-          <div className="space-y-4">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">The Roadmap</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-              How Vidyatraa Guides You
-            </h2>
-            <p className="text-sm sm:text-base text-slate-500 max-w-xl mx-auto font-medium">
-              A single pipeline connecting school learning, credential building, and financial aid.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-            {[
-              { num: "01", step: "Structured Study", desc: "Read revision notes, formula guides, and equation summaries on our courses dashboard.", icon: BookOpen, color: "text-amber-500 bg-amber-500/10 border-amber-200" },
-              { num: "02", step: "Diagnostic Mock Practice", desc: "Attempt dynamic mock papers to build confidence and generate score projections.", icon: Activity, color: "text-rose-500 bg-rose-500/10 border-rose-200" },
-              { num: "03", step: "Match Scholarships", desc: "Check income and category requirements instantly using our AI filter logic.", icon: Search, color: "text-blue-500 bg-blue-500/10 border-blue-200" },
-              { num: "04", step: "Apply & Earn Gigs", desc: "Gather required documents, apply to financial aids, or start micro-internships.", icon: Award, color: "text-emerald-500 bg-emerald-500/10 border-emerald-200" }
-            ].map((wk, idx) => {
-              const Icon = wk.icon;
-              return (
-                <div key={idx} className="bg-white border border-slate-200 rounded-[2rem] p-6 space-y-4 hover:shadow-[0_15px_30px_rgba(0,0,0,0.02)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="flex justify-between items-start">
-                    <div className={`p-3 rounded-2xl border ${wk.color}`}>
-                      <Icon size={20} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {WHY_CHOOSE_ITEMS.map((item, idx) => (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.08 }}
+                    className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-[#dbe5df] shadow-sm hover:shadow-md hover:border-[#0f5d3b] transition-all"
+                  >
+                    <CheckCircle2 size={20} className="text-[#0f5d3b] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-sm font-extrabold font-poppins text-[#173321] mb-1">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#5c6f61] leading-relaxed">{item.desc}</p>
                     </div>
-                    <span className="text-xs font-bold text-slate-400">{wk.num}</span>
-                  </div>
-                  <div className="space-y-1.5">
-                    <h4 className="text-base font-bold text-slate-900">{wk.step}</h4>
-                    <p className="text-xs text-slate-550 leading-relaxed font-medium">{wk.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 🚀 4. Product Offerings (Prep, Scholarships, Internships) */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
-        <div className="max-w-6xl mx-auto space-y-16">
-          <div className="text-center space-y-4">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">Features</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-              Explore Our Core Portals
-            </h2>
-          </div>
-
-          <div className="space-y-8">
-            {/* WING A: Vidyatraa Prep */}
-            <div className="p-8 sm:p-12 rounded-[2.5rem] border border-slate-200 bg-slate-50/40 flex flex-col lg:flex-row gap-12 items-center hover:border-slate-300 transition-all duration-300">
-              <div className="flex-1 space-y-6 text-left">
-                <div className="p-3 w-fit rounded-2xl bg-amber-500/10 border border-amber-200 text-amber-600">
-                  <GraduationCap size={28} />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-poppins">
-                  Vidyatraa Prep & Courses
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-550 font-medium">
-                  Study for your Class 10 board exams with premium study aids. We offer formula catalogs, interactive practice papers, dynamic doubt solvers, and mistake trackers that help you understand what went wrong on your tests.
-                </p>
-                <Link href="/courses">
-                  <button className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-5 rounded-xl transition-all duration-200 text-xs cursor-pointer flex items-center gap-2 shadow-sm">
-                    <span>Explore Learning Wing</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </Link>
-              </div>
-
-              <div className="w-full lg:w-96 shrink-0 bg-white border border-slate-200 rounded-[2rem] p-6 text-left space-y-3 font-semibold text-xs text-slate-700 shadow-sm">
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Subject-wise Formula Cards</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Dynamic MCQ Mock Exams</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Personal Mistake Ledgers</p>
-              </div>
-            </div>
-
-            {/* WING B: AI Scholarship Hub */}
-            <div className="p-8 sm:p-12 rounded-[2.5rem] border border-slate-200 bg-slate-50/40 flex flex-col lg:flex-row gap-12 items-center hover:border-slate-300 transition-all duration-300">
-              <div className="flex-1 space-y-6 text-left">
-                <div className="p-3 w-fit rounded-2xl bg-indigo-500/10 border border-indigo-200 text-indigo-600">
-                  <Award size={28} />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-poppins">
-                  AI Scholarship Hub
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-555 font-medium">
-                  Discover verified financial support opportunities. Our platform parses complex criteria, matches you with state and national databases, and generates checklists to make applications painless.
-                </p>
-                <Link href="/search">
-                  <button className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-5 rounded-xl transition-all duration-200 text-xs cursor-pointer flex items-center gap-2 shadow-sm">
-                    <span>Explore Funding Wing</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </Link>
-              </div>
-
-              <div className="w-full lg:w-96 shrink-0 bg-white border border-slate-200 rounded-[2rem] p-6 text-left space-y-3 font-semibold text-xs text-slate-700 shadow-sm">
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> State Schemes (Telangana & AP SSC)</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> National Merit Schemes (PMSSS, etc.)</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Private Trust Scholarships</p>
-              </div>
-            </div>
-
-            {/* WING C: Internships & Micro-Projects */}
-            <div className="p-8 sm:p-12 rounded-[2.5rem] border border-slate-200 bg-slate-50/40 flex flex-col lg:flex-row gap-12 items-center hover:border-slate-300 transition-all duration-300">
-              <div className="flex-1 space-y-6 text-left">
-                <div className="p-3 w-fit rounded-2xl bg-emerald-500/10 border border-emerald-200 text-emerald-600">
-                  <Briefcase size={28} />
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-poppins">
-                  Micro-Internships & Projects
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-555 font-medium">
-                  Apply your concepts to the real world. Secure pocket money stipends, build practical skills, work with mentors, and earn completion certificates to make your high school profile stand out.
-                </p>
-                <Link href="/internships">
-                  <button className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-xl transition-all duration-200 text-xs cursor-pointer flex items-center gap-2 shadow-sm">
-                    <span>Explore Internships Wing</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </Link>
-              </div>
-
-              <div className="w-full lg:w-96 shrink-0 bg-white border border-slate-200 rounded-[2rem] p-6 text-left space-y-3 font-semibold text-xs text-slate-700 shadow-sm">
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Technical Micro Projects</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Content & Copywriting Gigs</p>
-                <p className="flex items-center gap-2 text-slate-800"><span className="w-1.5 h-1.5 bg-blue-500 rounded-full" /> Badges & Mentorship Programs</p>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 🌟 Highlighted Course Modules Section (Styled identically to the Course Tab) */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white border-b-4 border-navy scroll-mt-10">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-5xl font-extrabold font-fredoka text-navy mb-4">
-              Featured Board Preparation Courses
+      {/* 5. LEADERSHIP & ECOSYSTEM PILLARS (All 5 Team Members with LinkedIn Links) */}
+      <section className="py-16 md:py-20 bg-[#014f8d] text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-poppins mb-2">
+              Leadership &amp; Ecosystem Pillars
             </h2>
-            <p className="text-lg text-slate-500 font-medium max-w-xl mx-auto">
-              Explore subject-specific modules designed around CBSE and State Board guidelines to maximize your board exam success.
+            <p className="text-sm text-[#e4f3ff]">
+              The people behind Vidyatraa driving student success across India
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {features.map((feat, idx) => {
-              const Icon = feat.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {LEADERSHIP_MEMBERS.map((member, idx) => (
+              <motion.div
+                key={member.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="bg-white text-[#173321] rounded-2xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
+              >
+                <div className="h-52 overflow-hidden bg-[#f8fbf9] flex items-center justify-center border-b border-[#dbe5df]">
+                  {member.img ? (
+                    <img
+                      src={member.img}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#e4f3ff] flex flex-col items-center justify-center gap-2">
+                      <div className="w-20 h-20 rounded-full bg-[#0f5d3b] text-white font-extrabold font-poppins text-2xl flex items-center justify-center shadow-md">
+                        {member.initials}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <h3 className="text-base font-extrabold font-poppins text-[#173321] leading-snug text-center">
+                    {member.name}
+                  </h3>
+
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-[#014f8d] hover:bg-[#0f5d3b] text-white text-xs font-bold transition-colors"
+                  >
+                    <LinkedinIcon size={14} />
+                    <span>LinkedIn Profile</span>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. TOOLS & FEATURES AT VIDYATRAA (Relevant Indian Images) */}
+      <section
+        ref={facilityRef}
+        id="facilities-home"
+        className="py-16 md:py-20 bg-[#f8fbf9] overflow-hidden"
+        onMouseEnter={() => setFacilityPaused(true)}
+        onMouseLeave={() => setFacilityPaused(false)}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-9 h-9 rounded-xl bg-[#f2780f] text-white flex items-center justify-center shadow-sm">
+                  <Sparkles size={18} />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold font-poppins text-[#173321]">
+                  Tools &amp; Features at <span className="text-[#0f5d3b]">Vidyatraa</span>
+                </h2>
+              </div>
+              <p className="text-sm text-[#5c6f61]">
+                Designed to inspire focused board preparation, scholarship wins, and career growth.
+              </p>
+            </div>
+            <Link
+              href="/courses"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#014f8d] hover:text-[#0f5d3b]"
+            >
+              <span>Explore All Features</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="relative">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {visibleFacilities.map((fac, idx) => {
+                const Icon = fac.icon;
+                return (
+                  <Link
+                    key={`${fac.title}-${idx}`}
+                    href={fac.href}
+                    className="group relative block rounded-2xl overflow-hidden aspect-[3/4] shadow-[0_6px_20px_rgba(15,93,59,0.1)] hover:shadow-[0_14px_32px_rgba(15,93,59,0.22)] hover:-translate-y-1.5 transition-all duration-300 bg-[#0a4229]"
+                  >
+                    <img
+                      src={fac.img}
+                      alt={fac.title}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-5 bg-[#0f5d3b]/95 text-white">
+                      <div className="w-9 h-9 rounded-xl bg-[#f2780f] text-white flex items-center justify-center mb-3 shadow">
+                        <Icon size={17} />
+                      </div>
+                      <h3 className="text-base font-bold font-poppins mb-1">{fac.title}</h3>
+                      <p className="text-xs text-[#d4f5e3] leading-relaxed">{fac.desc}</p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Floating Circular Navigation Arrows */}
+            <button
+              type="button"
+              onClick={() =>
+                setFacilityIndex(
+                  (prev) => (prev - 1 + PLATFORM_FACILITIES.length) % PLATFORM_FACILITIES.length
+                )
+              }
+              aria-label="Previous Feature"
+              className="w-11 h-11 rounded-full bg-white text-[#173321] hover:bg-[#0f5d3b] hover:text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)] flex items-center justify-center absolute -left-2 md:-left-5 top-1/2 -translate-y-1/2 z-20 transition-all cursor-pointer"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setFacilityIndex((prev) => (prev + 1) % PLATFORM_FACILITIES.length)
+              }
+              aria-label="Next Feature"
+              className="w-11 h-11 rounded-full bg-white text-[#173321] hover:bg-[#0f5d3b] hover:text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)] flex items-center justify-center absolute -right-2 md:-right-5 top-1/2 -translate-y-1/2 z-20 transition-all cursor-pointer"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FOCUSED LEARNING & FUNDING TRACKS (Relevant Indian Images) */}
+      <section className="py-16 md:py-20 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Framed Indian Classroom Photo with Offset Emerald Border */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.65 }}
+              className="lg:col-span-5 relative"
+            >
+              <div className="relative p-3">
+                <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-[#0f5d3b] -z-10" />
+                <img
+                  src="/images/indian/library_bengal.jpg"
+                  alt="Indian students studying at library reading tables"
+                  className="w-full h-[380px] rounded-2xl shadow-lg object-cover"
+                />
+              </div>
+            </motion.div>
+
+            {/* Right Stacked Track Cards with Relevant Indian Thumbnails */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="mb-4">
+                <span className="text-xs font-extrabold uppercase tracking-widest text-[#014f8d]">
+                  Structured Pathways
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold font-poppins text-[#173321] mt-1">
+                  Focused Learning &amp; Funding Tracks
+                </h2>
+              </div>
+
+              {CURRICULUM_TRACKS.map((track, idx) => (
+                <motion.div
+                  key={track.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  className="p-5 rounded-2xl bg-[#f8fbf9] border border-[#dbe5df] hover:bg-white hover:border-[#0f5d3b] hover:shadow-[0_12px_30px_rgba(15,93,59,0.1)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={track.img}
+                      alt={track.imgAlt}
+                      className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[#dbe5df]"
+                    />
+                    <div className="space-y-1">
+                      <span className="inline-block px-3 py-0.5 rounded-full bg-[#014f8d] text-white text-[10px] font-bold uppercase tracking-wider">
+                        {track.badge}
+                      </span>
+                      <h3 className="text-lg font-extrabold font-poppins text-[#173321]">
+                        {track.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#5c6f61] leading-relaxed max-w-md">
+                        {track.desc}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href={track.href}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0f5d3b] hover:bg-[#0a4229] text-white text-xs font-bold shrink-0 shadow-sm transition-all self-start sm:self-center"
+                  >
+                    <span>{track.cta}</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. SNAPSHOTS OF STUDENT LIFE (Vidyatraa Instagram @vidyatraa.app) */}
+      <section className="py-16 md:py-20 bg-[#f8fbf9] border-t border-[#dbe5df]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#014f8d]">
+              Community Highlights
+            </span>
+            <h2 className="text-3xl font-extrabold font-poppins text-[#173321] mt-1">
+              Snapshots of Student Life
+            </h2>
+            <p className="text-sm text-[#5c6f61] mt-2">
+              Quick prep tips, scholarship alerts, and updates from{' '}
+              <a
+                href="https://www.instagram.com/vidyatraa.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[#0f5d3b] hover:underline"
+              >
+                @vidyatraa.app
+              </a>
+            </p>
+            <div className="mt-5">
+              <a
+                href="https://www.instagram.com/vidyatraa.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#f2780f] hover:bg-[#d66306] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all"
+              >
+                <InstagramIcon size={15} />
+                <span>Follow Vidyatraa on Instagram</span>
+                <ExternalLink size={13} />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {INSTAGRAM_EMBEDS.map((embedHtml, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl overflow-hidden border border-[#dbe5df] bg-white p-3 shadow-sm hover:shadow-lg transition-all flex justify-center"
+                dangerouslySetInnerHTML={{ __html: embedHtml }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. IMPACT & RECOGNITION STRIP */}
+      <section className="py-14 bg-[#e4f3ff]/60 border-y border-[#dbe5df]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-poppins text-[#173321] mb-10">
+            Our Impact Reflects a Commitment to <span className="text-[#0f5d3b]">Student Success</span>
+          </h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { value: '500+', label: 'Verified Scholarships', icon: Landmark, accent: 'bg-[#d4f5e3] text-[#0f5d3b]' },
+              { value: '10,000+', label: 'Practice Questions', icon: BookOpen, accent: 'bg-[#e4f3ff] text-[#014f8d]' },
+              { value: '28+ States', label: 'Pan-India Coverage', icon: MapPin, accent: 'bg-[#fff7ed] text-[#f2780f]' },
+              { value: '100% Free', label: 'Core Board Prep', icon: Trophy, accent: 'bg-[#d4f5e3] text-[#0f5d3b]' },
+            ].map((stat, idx) => {
+              const Icon = stat.icon;
               return (
                 <motion.div
-                  key={feat.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  key={stat.label}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="cartoon-card p-6 flex flex-col items-center text-center group"
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  className="p-6 rounded-2xl bg-white border border-[#dbe5df] shadow-sm hover:shadow-md hover:border-[#0f5d3b] transition-all flex flex-col items-center"
                 >
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-navy shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] ${feat.bg} mb-4 text-navy group-hover:scale-110 transition-transform`}>
-                    <Icon size={24} />
+                  <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 ${stat.accent}`}>
+                    <Icon size={22} />
                   </div>
-                  <h3 className="text-xl font-extrabold font-fredoka text-navy mb-2">{feat.title}</h3>
-                  <p className="text-sm font-semibold text-slate-550 leading-relaxed">{feat.desc}</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold font-poppins text-[#014f8d]">
+                    {stat.value}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-[#173321] mt-1">{stat.label}</p>
                 </motion.div>
               );
             })}
           </div>
-
-          <div className="mt-12 text-center">
-            <Link href="/courses">
-              <button className="cartoon-btn cartoon-btn-yellow text-sm px-8 py-3.5 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
-                Explore Learning Wing 🚀
-              </button>
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* 🚀 5. Why Choose Vidyatraa */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 text-left space-y-6">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">Quality & Trust</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins leading-tight">
-              A Platform Built for Deserving Students
+      {/* 10. STUDENT TESTIMONIALS CAROUSEL (Solid Royal Navy Blue #014f8d Band) */}
+      <section className="py-16 md:py-20 bg-[#014f8d] text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-poppins mb-2">
+              What Students &amp; Parents Say
             </h2>
-            <p className="text-sm text-slate-500 leading-relaxed font-medium">
-              We eliminate stress and lack of information. We build portals that help students understand their core performance and assist EWS families in funding college tuition.
+            <p className="text-sm text-[#e4f3ff]">
+              Real experiences from learners using Vidyatraa across India
             </p>
-
-            <div className="flex gap-4 items-center p-4 bg-slate-50/60 border border-slate-200 rounded-2xl shadow-sm">
-              <div className="p-3 bg-emerald-500/10 border border-emerald-200 rounded-xl text-[#0f172a]">
-                <ShieldCheck size={24} />
-              </div>
-              <div className="text-left space-y-0.5">
-                <h5 className="font-extrabold text-slate-900 text-sm">100% Audited Directory</h5>
-                <p className="text-xs text-slate-550 font-bold">Every single scholarship listing is verified by our team.</p>
-              </div>
-            </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
-            {[
-              { title: "AI Eligibility Match", body: "Filter by state, income levels, and academic criteria to find matches instantly.", icon: Sparkles, color: "bg-amber-500/10 border-amber-200 text-amber-600" },
-              { title: "Structured Curriculum", body: "Access revision notes and formulas structured around Class 10 board guidelines.", icon: GraduationCap, color: "bg-sky-500/10 border-sky-200 text-blue-600" },
-              { title: "Diagnostic Mock Papers", body: "Solve mock questions to build confidence, identify gaps, and calculate projections.", icon: FileText, color: "bg-rose-500/10 border-rose-200 text-rose-500" },
-              { title: "Portfolio Building", body: "Excel in class and work on student internships to stand out from other candidates.", icon: Briefcase, color: "bg-emerald-500/10 border-emerald-200 text-emerald-600" }
-            ].map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div key={idx} className="bg-slate-50/60 border border-slate-200 rounded-[2rem] p-6 space-y-3 hover:bg-white hover:shadow-[0_15px_30px_rgba(0,0,0,0.02)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className={`p-2.5 w-fit rounded-xl border-2 border-slate-200 ${item.color}`}>
-                    <Icon size={18} />
-                  </div>
-                  <h4 className="text-base font-extrabold text-slate-900">{item.title}</h4>
-                  <p className="text-xs font-semibold text-slate-500 leading-relaxed">{item.body}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {visibleTestimonials.map((t, idx) => (
+              <motion.div
+                key={`${t.author}-${idx}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="bg-white text-[#173321] rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <Quote size={28} className="text-[#f2780f] mb-3" />
+                  <p className="text-sm text-[#5c6f61] leading-relaxed mb-6">“{t.quote}”</p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 🚀 6. Ecosystem Specs */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/30 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto text-center space-y-12">
-          <div className="space-y-3">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">Specifications</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-              Ecosystem Platform Specifications
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-            {platformCapabilities.map((m, idx) => (
-              <div key={idx} className="bg-white border border-slate-200 rounded-[2rem] p-6 flex flex-col justify-between hover:shadow-[0_15px_30px_rgba(0,0,0,0.02)] transition-all duration-300">
-                <div className="space-y-2">
-                  <span className="text-[10px] font-extrabold text-blue-600 uppercase tracking-widest bg-blue-50/80 px-2.5 py-0.5 rounded border border-blue-100/50 w-fit inline-block">{m.title}</span>
-                  <h4 className="text-base font-bold text-slate-900 leading-snug">{m.label}</h4>
-                </div>
-                <p className="text-xs font-semibold text-slate-500 leading-relaxed mt-6">{m.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 🚀 7. Testimonials (Organic speech blockquotes) */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-100">
-        <div className="max-w-6xl mx-auto text-center space-y-14">
-          <div className="space-y-3">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">Feedback</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-              What Students & Parents Say
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {testimonials.map((test, idx) => (
-              <div key={idx} className="bg-slate-50/50 border border-slate-200 rounded-[2rem] p-8 flex flex-col justify-between hover:bg-white hover:shadow-[0_20px_50px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-all duration-300 h-full">
-                <div className="space-y-4">
-                  <span className="text-4xl text-indigo-300/60 font-serif leading-none select-none">“</span>
-                  <p className="text-xs sm:text-sm leading-relaxed italic -mt-2 text-slate-655 font-semibold">
-                    &ldquo;{test.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 mt-8 pt-4 border-t border-slate-100/80 w-full">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-650 text-white flex items-center justify-center text-xs font-bold shadow-md shrink-0">
-                    {test.initials}
+                <div className="flex items-center gap-3 pt-4 border-t border-[#dbe5df]">
+                  <div className="w-10 h-10 rounded-full bg-[#0f5d3b] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                    {t.initials}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-900">{test.author}</p>
-                    <p className="text-[10px] text-slate-400 font-bold">{test.meta}</p>
+                    <h3 className="text-sm font-extrabold font-poppins text-[#173321]">{t.author}</h3>
+                    <p className="text-[11px] font-semibold text-[#014f8d]">{t.meta}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
+          </div>
+
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <button
+              type="button"
+              onClick={() =>
+                setTestimonialIndex(
+                  (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                )
+              }
+              aria-label="Previous Testimonial"
+              className="w-11 h-11 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#014f8d] flex items-center justify-center transition-all cursor-pointer"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setTestimonialIndex((prev) => (prev + 1) % TESTIMONIALS.length)}
+              aria-label="Next Testimonial"
+              className="w-11 h-11 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#014f8d] flex items-center justify-center transition-all cursor-pointer"
+            >
+              <ChevronRight size={20} />
+            </button>
           </div>
         </div>
       </section>
 
-      {/* 🚀 7.5 Instagram Feed Integration */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50/50 border-b border-slate-100">
-        <div className="max-w-6xl mx-auto space-y-10">
-          
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/80 pb-6">
-            <div className="space-y-3 text-left">
-              <span className="inline-flex items-center gap-1.5 bg-rose-50 border border-rose-100 px-3.5 py-1 rounded-full text-rose-600 font-bold text-xs">
-                <InstagramIcon size={14} className="text-rose-500" />
-                <span>On Socials</span>
+      {/* 11. START JOURNEY CTA BANNER + FAQ ACCORDION */}
+      <section className="py-14 bg-white border-b border-[#dbe5df]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="rounded-3xl bg-[#f8fbf9] border border-[#dbe5df] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
+            <div className="lg:col-span-8 space-y-3">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#014f8d]">
+                <Users size={15} />
+                Join Students Across India
               </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
-                Follow our journey
+              <h2 className="text-2xl sm:text-4xl font-extrabold font-poppins text-[#173321]">
+                Ready to Start Your <span className="text-[#0f5d3b]">Vidyatraa</span> Journey?
               </h2>
-              <p className="text-slate-500 font-bold text-xs md:text-sm">
-                Get daily study hacks, exam strategies, and product updates on Instagram.
+              <p className="text-sm sm:text-base text-[#5c6f61] max-w-2xl">
+                Create your free student profile to unlock Class 10 mock tests, save matched scholarships, and apply for curated student micro-internships.
               </p>
             </div>
-            
-            <a 
-              href="https://www.instagram.com/vidyatraa.app/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-black text-white font-extrabold text-xs px-6 py-3 rounded-2xl border-2 border-slate-900 shadow-md transition-all hover:-translate-y-0.5"
-            >
-              <InstagramIcon size={16} />
-              <span>@vidyatraa.app</span>
-            </a>
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <Link
+                href="/auth?mode=signup"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0f5d3b] hover:bg-[#0a4229] text-white text-sm font-bold shadow-[0_8px_22px_rgba(15,93,59,0.24)] transition-all"
+              >
+                <span>Join Free Now</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/search"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#f2780f] hover:bg-[#d66306] text-white text-sm font-bold transition-all"
+              >
+                <span>Browse Aid</span>
+              </Link>
+            </div>
           </div>
-
-          {/* Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start justify-items-center">
-            {INSTAGRAM_EMBEDS.map((htmlString, idx) => (
-              <div 
-                key={idx} 
-                className="w-full flex justify-center overflow-hidden rounded-xl shadow-[0_0_1px_rgba(0,0,0,0.5),0_1px_10px_rgba(0,0,0,0.15)] bg-white"
-                dangerouslySetInnerHTML={{ __html: htmlString }} 
-              />
-            ))}
-          </div>
-
         </div>
       </section>
 
-      {/* 🚀 8. FAQs */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50/30 border-b border-slate-100">
-        <div className="max-w-3xl mx-auto text-center space-y-12">
-          <div className="space-y-3">
-            <span className="text-xs text-blue-600 font-bold uppercase tracking-wider bg-blue-50 border border-blue-100/60 px-3.5 py-1 rounded-full shadow-sm inline-block">Support</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">
+      {/* FAQ Accordion (#faq-sec-wrapper) */}
+      <section id="faq-sec-wrapper" className="py-16 md:py-20 bg-[#f8fbf9]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8">
+          <div className="text-center mb-10">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-[#014f8d]">
+              Got Questions?
+            </span>
+            <h2 className="text-3xl font-extrabold font-poppins text-[#173321] mt-1">
               Frequently Asked Questions
             </h2>
           </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => {
+          <div className="bg-white rounded-3xl border border-[#dbe5df] shadow-sm divide-y divide-[#dbe5df] overflow-hidden">
+            {FAQS.map((faq, idx) => {
               const isOpen = activeFaq === idx;
               return (
-                <div 
-                  key={idx} 
-                  className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_4px_25px_rgba(0,0,0,0.01)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.02)] transition-all duration-300"
-                >
+                <div key={faq.q} className="transition-colors">
                   <button
+                    type="button"
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full p-5 flex justify-between items-center text-left text-sm font-extrabold text-slate-800 focus:outline-none font-poppins"
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#f2fff8] transition-colors cursor-pointer"
                   >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? "transform rotate-180" : ""}`} />
+                    <span className="text-sm sm:text-base font-bold text-[#173321]">{faq.q}</span>
+                    <ChevronDown
+                      size={18}
+                      className={`text-[#0f5d3b] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
-                  
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={{ height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden border-t border-slate-100 bg-slate-50/50"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
                       >
-                        <p className="p-5 text-xs leading-relaxed font-semibold text-slate-500 text-left">
+                        <div className="px-6 pb-5 text-sm text-[#5c6f61] leading-relaxed">
                           {faq.a}
-                        </p>
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -869,171 +1114,6 @@ export default function RedesignedHome() {
           </div>
         </div>
       </section>
-
-      {/* 🚀 9. Final CTA (Playful, Extraordinary Neo-Brutalist redesign) */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-sky-50/50 border-t-4 border-navy relative overflow-hidden">
-        {/* Bobbing animated background emojis */}
-        <div className="absolute top-12 left-10 text-4xl select-none opacity-20 animate-bounce-slow">📚</div>
-        <div className="absolute bottom-12 right-12 text-4xl select-none opacity-20 animate-bounce-slow" style={{ animationDelay: "1s" }}>💰</div>
-        <div className="absolute top-1/3 right-10 text-4xl select-none opacity-20 animate-bounce-slow" style={{ animationDelay: "2s" }}>🎓</div>
-        <div className="absolute bottom-1/3 left-12 text-4xl select-none opacity-20 animate-bounce-slow" style={{ animationDelay: "1.5s" }}>⚡</div>
-
-        <div className="max-w-5xl mx-auto relative z-10">
-          <div className="cartoon-card bg-gradient-to-br from-yellow-50 to-amber-50 p-8 sm:p-14 border-3 border-navy shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] text-center space-y-8">
-            <div className="space-y-4">
-              <span className="bg-primary text-white border-2 border-navy text-xs font-black uppercase px-4 py-1.5 rounded-full shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] inline-block">
-                Start Your Journey Today
-              </span>
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-black font-fredoka text-navy leading-tight">
-                Build Your Knowledge.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-650">Secure Your Funding.</span>
-              </h2>
-              <p className="text-sm sm:text-base font-bold text-slate-650 max-w-xl mx-auto leading-relaxed">
-                Access structured Class 10 board preparation guidelines on Vidyatraa Prep, match with verified government and private scholarship opportunities, or start earn-and-learn micro-internships!
-              </p>
-            </div>
-
-            {/* Visual split preview cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 text-left">
-              <div className="cartoon-card-flat bg-white border-2 border-navy p-5 space-y-3 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:-translate-y-0.5 transition-transform">
-                <span className="text-3xl">📚</span>
-                <h4 className="font-extrabold font-fredoka text-navy text-base">Vidyatraa Prep</h4>
-                <p className="text-xs text-slate-500 font-bold leading-relaxed">
-                  Formula cards, chapter summaries, personalized mistake logbooks, and score predictors.
-                </p>
-              </div>
-
-              <div className="cartoon-card-flat bg-white border-2 border-navy p-5 space-y-3 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:-translate-y-0.5 transition-transform">
-                <span className="text-3xl">💰</span>
-                <h4 className="font-extrabold font-fredoka text-navy text-base">Scholarship Hub</h4>
-                <p className="text-xs text-slate-500 font-bold leading-relaxed">
-                  100% verified state, national, and trust financial aid schemes matched to your eligibility.
-                </p>
-              </div>
-
-              <div className="cartoon-card-flat bg-white border-2 border-navy p-5 space-y-3 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:-translate-y-0.5 transition-transform">
-                <span className="text-3xl">💼</span>
-                <h4 className="font-extrabold font-fredoka text-navy text-base">Student Internships</h4>
-                <p className="text-xs text-slate-500 font-bold leading-relaxed">
-                  Real micro-projects, translation, writing, and digital tasks curated for high-school students.
-                </p>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap justify-center gap-4 pt-6 border-t-2 border-dashed border-navy/25">
-              <Link href="/courses">
-                <button className="cartoon-btn cartoon-btn-sky px-8 py-3.5 text-xs sm:text-sm shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] flex items-center gap-2">
-                  <span>Start Learning</span>
-                  <ArrowRight size={16} />
-                </button>
-              </Link>
-              <Link href="/search">
-                <button className="cartoon-btn cartoon-btn-yellow px-8 py-3.5 text-xs sm:text-sm shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
-                  Find Scholarships 💸
-                </button>
-              </Link>
-              <Link href="/internships">
-                <button className="cartoon-btn cartoon-btn-white px-8 py-3.5 text-xs sm:text-sm shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] bg-slate-900 text-white hover:bg-slate-800">
-                  Apply to Internships 💼
-                </button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Hackathon Announcement Popup */}
-      <AnimatePresence>
-        {showHackathonPopup && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0f172a]/70 backdrop-blur-sm flex items-center justify-center p-4 font-sans"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative w-full max-w-md bg-white border-3 border-[#0f172a] shadow-[8px_8px_0_0_#0f172a] rounded-[2rem] p-6 text-center space-y-5 overflow-hidden"
-            >
-              {/* Pattern lines */}
-              <div className="absolute inset-0 bg-[radial-gradient(#0f172a03_1.5px,transparent_1.5px)] bg-[size:1rem_1rem] pointer-events-none" />
-
-              {/* Close Button */}
-              <button 
-                onClick={() => setShowHackathonPopup(false)}
-                className="absolute top-4 right-4 w-7 h-7 border-2 border-[#0f172a] rounded-lg bg-white flex items-center justify-center hover:bg-slate-50 transition-colors shadow-[1px_1px_0_0_#0f172a] cursor-pointer focus:outline-none"
-                aria-label="Close Announcement Dialog"
-              >
-                <span className="font-extrabold text-xs">×</span>
-              </button>
-
-              {/* Glowing Trophy Badge */}
-              <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 border-2 border-[#0f172a] flex items-center justify-center text-[#0f172a] shadow-[3px_3px_0_0_#0f172a] mx-auto animate-bounce mt-2 shrink-0">
-                <Trophy size={26} />
-              </div>
-
-              {/* Heading */}
-              <div className="space-y-1.5">
-                <span className="text-[9px] font-black text-amber-600 bg-yellow-50 border border-yellow-250 px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
-                  REGISTRATION OPEN
-                </span>
-                <h3 className="text-xl font-black font-fredoka text-navy pt-2">
-                  Vidyatraa Hackathon 1.0
-                </h3>
-                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
-                  National Level Physical Coding Arena
-                </p>
-              </div>
-
-              {/* Specs Grid */}
-              <div className="grid grid-cols-2 gap-3 text-left">
-                <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl">
-                  <p className="text-[8px] font-bold text-slate-400 uppercase">Prize Pool</p>
-                  <p className="text-sm font-extrabold text-sky-850">₹3,00,000</p>
-                </div>
-                <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl">
-                  <p className="text-[8px] font-bold text-slate-400 uppercase">Tracks</p>
-                  <p className="text-sm font-extrabold text-purple-850">50 Domains</p>
-                </div>
-                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl">
-                  <p className="text-[8px] font-bold text-slate-400 uppercase">Date</p>
-                  <p className="text-xs font-extrabold text-amber-850">Dec 25-26, 2026</p>
-                </div>
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl">
-                  <p className="text-[8px] font-bold text-slate-400 uppercase">Venue</p>
-                  <p className="text-[10px] font-extrabold text-rose-850 font-sans">Hyderabad Campus</p>
-                </div>
-              </div>
-
-              {/* Notice text */}
-              <p className="text-[9px] text-slate-400 font-bold leading-normal bg-slate-50 border border-dashed border-slate-200 p-2.5 rounded-xl font-sans">
-                ⚠️ Conduction mode is offline. Exact campus location details will be announced on December 22, 2026.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-col gap-2 pt-2">
-                <Link href="/hackathon" onClick={() => setShowHackathonPopup(false)}>
-                  <button className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs shadow-[3px_3px_0_0_#0f172a] font-fredoka flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Explore Hackathon Page</span>
-                    <ArrowRight size={14} />
-                  </button>
-                </Link>
-                <button 
-                  onClick={() => setShowHackathonPopup(false)}
-                  className="w-full text-slate-400 hover:text-navy text-[10px] font-extrabold uppercase py-1.5 transition-colors cursor-pointer"
-                >
-                  Maybe Later
-                </button>
-              </div>
-
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

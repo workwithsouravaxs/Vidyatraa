@@ -81,7 +81,7 @@ export default function BuddyMascot({
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          className={`${getBubbleStyle()} border-3 border-navy shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] bg-white text-navy font-bold rounded-2xl p-4 max-w-xs z-10 font-fredoka text-sm`}
+          className={`${getBubbleStyle()} border border-[#dbe5df] shadow-sm bg-white text-[#173321] font-bold rounded-2xl p-4 max-w-xs z-10 font-poppins text-sm`}
         >
           {message}
         </motion.div>
@@ -210,7 +210,7 @@ export default function BuddyMascot({
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          className={`${getBubbleStyle()} border-3 border-navy shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] bg-white text-navy font-bold rounded-2xl p-4 max-w-xs z-10 font-fredoka text-sm`}
+          className={`${getBubbleStyle()} border border-[#dbe5df] shadow-sm bg-white text-[#173321] font-bold rounded-2xl p-4 max-w-xs z-10 font-poppins text-sm`}
         >
           {message}
         </motion.div>

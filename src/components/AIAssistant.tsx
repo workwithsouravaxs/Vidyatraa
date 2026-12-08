@@ -35,7 +35,7 @@ const AIAssistant = () => {
     <>
       {/* Floating Button */}
       <button
-        className="fixed bottom-8 right-8 w-14 h-14 shadow-2xl flex items-center justify-center bg-[#0B3C91] text-white rounded-full z-50 border-none animate-bounce hover:animate-none cursor-pointer hover:scale-110 transition-transform"
+        className="fixed bottom-8 right-8 w-14 h-14 shadow-2xl flex items-center justify-center bg-[#0f5d3b] hover:bg-[#0a4229] text-white rounded-full z-50 border-none animate-bounce hover:animate-none cursor-pointer hover:scale-110 transition-all"
         onClick={() => setIsOpen(true)}
       >
         <Sparkles size={24} />
@@ -45,8 +45,8 @@ const AIAssistant = () => {
       <Modal
         title={
           <div className="flex items-center space-x-2">
-            <Bot size={20} className="text-[#0B3C91]" />
-            <span className="font-bold">Vidyatraa AI Assistant</span>
+            <Bot size={20} className="text-[#0f5d3b]" />
+            <span className="font-bold text-[#173321]">Vidyatraa AI Assistant</span>
           </div>
         }
         open={isOpen}

@@ -185,15 +185,15 @@ export default function PracticePaperGenerator() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* Left Side: Parameters Config */}
         <div className="lg:col-span-4 flex flex-col gap-6 no-print">
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
+          <div className="cartoon-card p-6 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
               <Cpu className="w-5 h-5 text-primary" />
               <span>AI Configuration</span>
             </h3>
@@ -201,11 +201,11 @@ export default function PracticePaperGenerator() {
             <div className="space-y-4">
               {/* Subject */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Subject</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Subject</label>
                 <select
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full px-3 py-2.5 border-2 border-navy rounded-xl text-sm font-bold bg-white text-navy focus:outline-none"
+                  className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-bold bg-white text-[#173321] focus:outline-none"
                 >
                   <option value="Mathematics">📐 Mathematics</option>
                   <option value="Science">🧪 Science</option>
@@ -216,17 +216,17 @@ export default function PracticePaperGenerator() {
 
               {/* Difficulty */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Difficulty</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Difficulty</label>
                 <div className="grid grid-cols-3 gap-2">
                   {["Easy", "Medium", "Hard"].map((diff) => (
                     <button
                       key={diff}
                       type="button"
                       onClick={() => setDifficulty(diff)}
-                      className={`py-2 rounded-xl border-2 border-navy font-bold text-xs ${
+                      className={`py-2 rounded-xl border border-[#dbe5df] font-bold text-xs ${
                         difficulty === diff
-                          ? "bg-sky-100 border-sky-400 text-sky-800 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)]"
-                          : "bg-white hover:bg-slate-50 text-slate-500"
+                          ? "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d] shadow-sm"
+                          : "bg-white hover:bg-[#f8fbf9] text-slate-500"
                       }`}
                     >
                       {diff}
@@ -237,17 +237,17 @@ export default function PracticePaperGenerator() {
 
               {/* Target Marks */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Total Marks</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Total Marks</label>
                 <div className="grid grid-cols-3 gap-2">
                   {[25, 50, 80].map((mk) => (
                     <button
                       key={mk}
                       type="button"
                       onClick={() => setMarks(mk)}
-                      className={`py-2 rounded-xl border-2 border-navy font-bold text-xs ${
+                      className={`py-2 rounded-xl border border-[#dbe5df] font-bold text-xs ${
                         marks === mk
-                          ? "bg-amber-100 border-amber-400 text-amber-800 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)]"
-                          : "bg-white hover:bg-slate-50 text-slate-500"
+                          ? "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f] shadow-sm"
+                          : "bg-white hover:bg-[#f8fbf9] text-slate-500"
                       }`}
                     >
                       {mk} Marks
@@ -258,11 +258,11 @@ export default function PracticePaperGenerator() {
 
               {/* Question Types */}
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Question Types</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Question Types</label>
                 <select
                   value={questionType}
                   onChange={(e) => setQuestionType(e.target.value)}
-                  className="w-full px-3 py-2.5 border-2 border-navy rounded-xl text-sm font-bold bg-white text-navy focus:outline-none"
+                  className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-bold bg-white text-[#173321] focus:outline-none"
                 >
                   <option value="Mixed">🔄 Mixed Format (Standard)</option>
                   <option value="MCQ">🎯 Multiple Choice (MCQs)</option>
@@ -275,7 +275,7 @@ export default function PracticePaperGenerator() {
               <button
                 disabled={isGenerating}
                 onClick={generatePaper}
-                className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]"
+                className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-sm"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>{isGenerating ? "Cooking Paper..." : "Generate AI Paper 🚀"}</span>
@@ -284,7 +284,7 @@ export default function PracticePaperGenerator() {
           </div>
 
           {/* Mascot Info */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -296,31 +296,31 @@ export default function PracticePaperGenerator() {
 
         {/* Right Side: Paper Screen */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] min-h-[480px] flex flex-col">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm min-h-[480px] flex flex-col">
             
             {isGenerating ? (
               // Loading screen
               <div className="flex-1 flex flex-col items-center justify-center text-center py-20">
                 <div className="w-16 h-16 border-4 border-dashed border-primary rounded-full animate-spin mb-6"></div>
-                <h4 className="text-xl font-extrabold font-fredoka text-navy mb-2">Analyzing Syllabus Matrix...</h4>
+                <h4 className="text-xl font-extrabold font-poppins text-[#173321] mb-2">Analyzing Syllabus Matrix...</h4>
                 <p className="text-sm font-bold text-slate-400 max-w-xs">Selecting high-yield boards patterns from CBSE, ICSE databases...</p>
               </div>
             ) : generatedPaper ? (
               // Generated Paper View
               <div className="flex-1 flex flex-col">
                 {/* Board Paper Header */}
-                <div className="text-center border-b-4 border-navy pb-6 mb-6">
-                  <span className="text-xs font-black text-primary tracking-widest uppercase bg-sky-50 border border-sky-300 px-3 py-1 rounded-full">
+                <div className="text-center border-b border-[#dbe5df] pb-6 mb-6">
+                  <span className="text-xs font-black text-primary tracking-widest uppercase bg-[#e4f3ff] border border-[#014f8d]/25 px-3 py-1 rounded-full">
                     AI GENERATED TEST PATTERN
                   </span>
-                  <h2 className="text-2xl font-black font-fredoka text-navy mt-3 uppercase tracking-wide">
+                  <h2 className="text-2xl font-black font-poppins text-[#173321] mt-3 uppercase tracking-wide">
                     BOARD PREPARATION MODEL PAPER
                   </h2>
                   <p className="text-sm font-extrabold text-slate-500 mt-1">
                     Subject: {generatedPaper.subject} | Grade 10 ({generatedPaper.board})
                   </p>
                   
-                  <div className="grid grid-cols-3 gap-2 mt-4 max-w-lg mx-auto bg-slate-50 border-2 border-navy rounded-xl p-2.5 text-xs font-bold text-navy">
+                  <div className="grid grid-cols-3 gap-2 mt-4 max-w-lg mx-auto bg-[#f8fbf9] border border-[#dbe5df] rounded-xl p-2.5 text-xs font-bold text-[#173321]">
                     <div>
                       <p className="text-slate-400">MARKS</p>
                       <p className="font-extrabold text-sm">{generatedPaper.totalMarks} Marks</p>
@@ -337,8 +337,8 @@ export default function PracticePaperGenerator() {
                 </div>
 
                 {/* Instructions */}
-                <div className="text-left bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-xs font-bold text-slate-500 space-y-1">
-                  <p className="text-navy font-extrabold mb-1">GENERAL INSTRUCTIONS:</p>
+                <div className="text-left bg-[#f8fbf9] border border-slate-200 rounded-xl p-4 mb-6 text-xs font-bold text-slate-500 space-y-1">
+                  <p className="text-[#173321] font-extrabold mb-1">GENERAL INSTRUCTIONS:</p>
                   <p>1. All questions are compulsory. Reading time is 15 minutes.</p>
                   <p>2. Marks are indicated against each question or section.</p>
                   <p>3. Use step-by-step methods and clear neat diagrams for formulas.</p>
@@ -348,13 +348,13 @@ export default function PracticePaperGenerator() {
                 <div className="flex-1 space-y-6 text-left">
                   {generatedPaper.sections.map((sect, sIdx) => (
                     <div key={sIdx} className="space-y-4">
-                      <h3 className="font-extrabold font-fredoka text-navy text-base border-b-2 border-navy pb-1.5">
+                      <h3 className="font-extrabold font-poppins text-[#173321] text-base border-b border-[#dbe5df] pb-1.5">
                         {sect.section}
                       </h3>
                       <div className="space-y-4 text-xs md:text-sm font-semibold">
                         {sect.items.map((item, qIdx) => (
                           <div key={qIdx} className="flex items-start gap-3">
-                            <span className="font-bold text-navy">{qIdx + 1}.</span>
+                            <span className="font-bold text-[#173321]">{qIdx + 1}.</span>
                             <div className="flex-1 space-y-1">
                               <p className="text-slate-700 leading-relaxed font-bold">{item}</p>
                             </div>
@@ -369,7 +369,7 @@ export default function PracticePaperGenerator() {
                 </div>
 
                 {/* Paper Action Footer */}
-                <div className="mt-8 pt-6 border-t-4 border-navy flex flex-wrap gap-3 no-print">
+                <div className="mt-8 pt-6 border-t border-[#dbe5df] flex flex-wrap gap-3 no-print">
                   <button
                     onClick={handleDownload}
                     className="cartoon-btn cartoon-btn-white text-xs px-4 py-2.5 flex items-center gap-1.5"
@@ -409,9 +409,9 @@ export default function PracticePaperGenerator() {
             ) : (
               // Empty State
               <div className="flex-1 flex flex-col items-center justify-center text-center py-20">
-                <div className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-3xl p-8 max-w-sm flex flex-col items-center gap-4">
+                <div className="bg-[#f8fbf9] border-2 border-dashed border-slate-200 rounded-3xl p-8 max-w-sm flex flex-col items-center gap-4">
                   <span className="text-5xl">📄</span>
-                  <h4 className="text-lg font-extrabold text-navy font-fredoka">No Paper Active</h4>
+                  <h4 className="text-lg font-extrabold text-[#173321] font-poppins">No Paper Active</h4>
                   <p className="text-xs font-bold text-slate-400 leading-relaxed">
                     Set up your preferred subject and difficulty on the left side panel, then tap **Generate** to render your custom mock test paper!
                   </p>

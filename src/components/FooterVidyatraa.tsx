@@ -1,73 +1,220 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { MapPin, Mail, Send, CheckCircle2, ArrowRight } from 'lucide-react';
 
-const INDIAN_STATES = [
-  'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 
-  'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 
-  'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 
-  'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 
-  'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal',
-  'Delhi', 'Jammu and Kashmir', 'Puducherry', 'Chandigarh'
+const TOP_STATES = [
+  'Telangana',
+  'Andhra Pradesh',
+  'Maharashtra',
+  'Karnataka',
+  'Tamil Nadu',
+  'Delhi',
+  'Uttar Pradesh',
+  'West Bengal',
+  'Gujarat',
+  'Rajasthan',
+  'Bihar',
+  'Kerala',
 ];
 
 export default function Footer() {
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !contact.trim()) return;
+    setSubmitted(true);
+    setName('');
+    setContact('');
+    setMessage('');
+  };
+
   return (
-    <footer className="bg-[#0A0A0A] text-white pt-20 pb-10 border-t border-white/5 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-16">
-          {/* Logo and Brand */}
-          <div className="lg:col-span-1">
-            <div className="mb-6">
-              <Image 
-                src="/footer_logo.jpeg" 
-                alt="Vidyatraa Footer Logo" 
-                width={200} 
-                height={200} 
-                className="rounded-2xl shadow-2xl object-cover" 
-              />
-            </div>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Empowering the next generation of Indian talent by bridging the gap between dreams and opportunities.
-            </p>
-            <div className="flex flex-col space-y-2">
-              <div className="flex space-x-4">
-                <Link href="/about" className="text-sm text-gray-500 hover:text-orange-500 transition-colors">About Us</Link>
-                <Link href="/contact" className="text-sm text-gray-500 hover:text-orange-500 transition-colors">Contact</Link>
+    <footer className="relative bg-[#0a4229] text-white pt-16 pb-8 mt-auto overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          {/* Column 1: Brand & Contact Info */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white bg-white shadow-lg shrink-0">
+                <Image
+                  src="/footer_logo.jpeg"
+                  alt="Vidyatraa Logo"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <a href="mailto:workwithsouravaxs@gmail.com" className="text-sm text-primary hover:text-orange-500 transition-colors">
-                workwithsouravaxs@gmail.com
+              <div>
+                <span className="text-2xl font-extrabold font-poppins tracking-tight text-white">
+                  Vidya<span className="text-[#f9a03c]">traa</span>
+                </span>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#d4f5e3]">
+                  Student Success Ecosystem
+                </p>
+              </div>
+            </Link>
+
+            <p className="text-sm text-[#d4f5e3]/90 leading-relaxed max-w-sm">
+              Empowering Indian students with free Class 10 board prep, manually verified scholarships, and real-world micro-internships.
+            </p>
+
+            <div className="space-y-2.5 text-sm text-white">
+              <a
+                href="mailto:workwithsouravaxs@gmail.com"
+                className="inline-flex items-center gap-2.5 hover:text-[#f9a03c] transition-colors font-semibold"
+              >
+                <span className="w-8 h-8 rounded-full border border-white/35 bg-white/10 flex items-center justify-center">
+                  <Mail size={14} />
+                </span>
+                <span>workwithsouravaxs@gmail.com</span>
               </a>
+              <div className="flex items-center gap-2.5 text-[#d4f5e3]">
+                <span className="w-8 h-8 rounded-full border border-white/35 bg-white/10 flex items-center justify-center shrink-0">
+                  <MapPin size={14} />
+                </span>
+                <span>Serving Students Across 28+ Indian States</span>
+              </div>
             </div>
           </div>
 
-          {/* States Grid - Clickable Search */}
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-extrabold font-poppins uppercase tracking-wider text-[#f9a03c] mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {[
+                { label: 'Home', href: '/' },
+                { label: 'About Us', href: '/about' },
+                { label: 'Courses & Prep', href: '/courses' },
+                { label: 'Find Scholarships', href: '/search' },
+                { label: 'Eligibility Check', href: '/eligibility' },
+                { label: 'Micro-Internships', href: '/internships' },
+                { label: 'Mock Tests', href: '/mock-tests' },
+                { label: 'Contact Support', href: '/contact' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-white/85 hover:text-[#f9a03c] hover:translate-x-1 inline-flex items-center gap-1.5 transition-all"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#f9a03c]" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Scholarships by State */}
           <div className="lg:col-span-3">
-            <h3 className="text-xl font-bold mb-8 flex items-center">
-              <MapPin className="mr-2 text-orange-500" size={20} />
+            <h3 className="text-sm font-extrabold font-poppins uppercase tracking-wider text-[#f9a03c] mb-4">
               Scholarships by State
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-y-3 gap-x-4">
-              {INDIAN_STATES.map(state => (
-                <Link 
-                  key={state} 
+            <div className="grid grid-cols-2 gap-y-2 gap-x-3 text-sm">
+              {TOP_STATES.map((state) => (
+                <Link
+                  key={state}
                   href={`/search?state=${encodeURIComponent(state)}`}
-                  className="text-sm text-gray-500 hover:text-white transition-colors flex items-center group"
+                  className="text-white/85 hover:text-[#f9a03c] transition-colors truncate"
                 >
-                  <span className="w-1.5 h-1.5 bg-gray-700 group-hover:bg-orange-500 rounded-full mr-2 transition-colors" />
                   {state}
                 </Link>
               ))}
             </div>
+            <Link
+              href="/search"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#f9a03c] hover:text-white transition-colors"
+            >
+              <span>View All 32 Regions</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          {/* Column 4: Footer Enquiry Form */}
+          <div className="lg:col-span-3">
+            <div className="rounded-2xl bg-white text-[#173321] p-5 shadow-2xl">
+              <h3 className="text-base font-extrabold font-poppins text-[#0f5d3b] mb-1">
+                Enquiry Form
+              </h3>
+              <p className="text-xs text-[#5c6f61] mb-4">
+                Have a scholarship or board prep query? Send us a quick note.
+              </p>
+
+              {submitted ? (
+                <div className="py-6 text-center space-y-2.5 animate-[fadeInUp_0.3s_ease]">
+                  <div className="w-11 h-11 rounded-full bg-[#d4f5e3] text-[#0f5d3b] flex items-center justify-center mx-auto">
+                    <CheckCircle2 size={24} />
+                  </div>
+                  <h4 className="text-base font-extrabold font-poppins text-[#0f5d3b]">
+                    Thank you!
+                  </h4>
+                  <p className="text-xs text-[#5c6f61]">
+                    Your enquiry has been received. Our team will reach out shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="mt-2 text-xs font-bold text-[#014f8d] hover:underline cursor-pointer"
+                  >
+                    Send another enquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleEnquirySubmit} className="space-y-3">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Student Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe5df] text-xs font-medium text-[#173321] placeholder:text-slate-400 focus:outline-none focus:border-[#0f5d3b]"
+                  />
+                  <input
+                    type="text"
+                    required
+                    placeholder="Email or Phone"
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#dbe5df] text-xs font-medium text-[#173321] placeholder:text-slate-400 focus:outline-none focus:border-[#0f5d3b]"
+                  />
+                  <textarea
+                    rows={2}
+                    placeholder="Your Question (optional)"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl border border-[#dbe5df] text-xs font-medium text-[#173321] placeholder:text-slate-400 focus:outline-none focus:border-[#0f5d3b] resize-none"
+                  />
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#0f5d3b] hover:bg-[#0a4229] text-white text-xs font-extrabold uppercase tracking-wider shadow-md transition-all cursor-pointer"
+                  >
+                    <span>Submit Enquiry</span>
+                    <Send size={13} />
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
-          <p>© {new Date().getFullYear()} Vidyatraa. Made with ❤️ for Indian Students.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+        {/* Bottom Copyright Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#d4f5e3]/85">
+          <p>© {new Date().getFullYear()} Vidyatraa. Empowering Indian Students.</p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-[#f9a03c] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-[#f9a03c] transition-colors">
+              Terms of Service
+            </Link>
           </div>
         </div>
       </div>

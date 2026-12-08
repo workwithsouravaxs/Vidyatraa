@@ -119,7 +119,7 @@ export default function RevisionPlanner() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -128,27 +128,27 @@ export default function RevisionPlanner() {
         <div className="lg:col-span-4 flex flex-col gap-6">
 
           {/* Setup revision planner */}
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
+          <div className="cartoon-card p-6 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
               <Calendar className="w-5 h-5 text-primary" />
               <span>Exam Schedule</span>
             </h3>
 
             <form onSubmit={handleGenerate} className="space-y-4">
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Set Board Exam Date</label>
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Set Board Exam Date</label>
                 <input
                   type="date"
                   required
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="w-full px-3 py-2.5 border-2 border-navy rounded-xl text-sm font-bold bg-white text-navy focus:outline-none"
+                  className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-bold bg-white text-[#173321] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black text-navy uppercase mb-1.5">Focus Strategy</label>
-                <select className="w-full px-3 py-2.5 border-2 border-navy rounded-xl text-sm font-bold bg-white text-navy focus:outline-none">
+                <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Focus Strategy</label>
+                <select className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-bold bg-white text-[#173321] focus:outline-none">
                   <option value="balanced">⚖️ All Subjects Balanced</option>
                   <option value="weak">🎯 Weak Areas Priority (Math/Sci)</option>
                   <option value="intense">🔥 Quick Revision Sprint (30 days)</option>
@@ -157,7 +157,7 @@ export default function RevisionPlanner() {
 
               <button
                 type="submit"
-                className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]"
+                className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-sm"
               >
                 <span>{isGenerated ? "Regenerate Planner 🗓️" : "Create My Revision Plan 🚀"}</span>
               </button>
@@ -165,7 +165,7 @@ export default function RevisionPlanner() {
           </div>
 
           {/* Interactive Mascot display */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -178,35 +178,35 @@ export default function RevisionPlanner() {
 
         {/* Right Side Panel: Interactive schedules display */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] min-h-[420px] flex flex-col">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm min-h-[420px] flex flex-col">
 
             {isGenerated ? (
               // Planner Dashboards
               <div className="flex-1 flex flex-col">
                 {/* Stats Bar */}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b-4 border-navy pb-5 mb-6">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#dbe5df] pb-5 mb-6">
                   <div className="text-left">
                     <span className="text-xs bg-navy text-white font-extrabold py-1 px-3 rounded-full uppercase tracking-wider">
                       PLAN ACTIVE
                     </span>
-                    <h2 className="text-2xl font-black font-fredoka text-navy mt-2">
+                    <h2 className="text-2xl font-black font-poppins text-[#173321] mt-2">
                       Syllabus Revision Planner
                     </h2>
                   </div>
 
-                  <div className="bg-orange-50 border-2 border-navy rounded-2xl p-3 text-center shrink-0 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+                  <div className="bg-[#fff7ed] border border-[#dbe5df] rounded-2xl p-3 text-center shrink-0 shadow-sm">
                     <p className="text-[9px] font-black text-slate-400">COUNTDOWN TO BOARDS</p>
-                    <p className="text-lg font-black text-orange-700">{daysRemaining} Days Left!</p>
+                    <p className="text-lg font-black text-[#f2780f]">{daysRemaining} Days Left!</p>
                   </div>
                 </div>
 
                 {/* Tab buttons */}
-                <div className="grid grid-cols-3 border-b-2 border-navy text-center font-extrabold text-xs md:text-sm text-navy mb-6 bg-white">
+                <div className="grid grid-cols-3 border-b border-[#dbe5df] text-center font-extrabold text-xs md:text-sm text-[#173321] mb-6 bg-white">
                   {(["daily", "weekly", "milestones"] as const).map((tab) => (
                     <button
                       key={tab}
                       onClick={() => setActiveTab(tab)}
-                      className={`py-3.5 capitalize border-r border-slate-200 transition-all ${activeTab === tab ? "bg-amber-100 text-amber-900 border-b-2 border-b-amber-500 font-black" : "hover:bg-slate-50"
+                      className={`py-3.5 capitalize border-r border-slate-200 transition-all ${activeTab === tab ? "bg-[#fff7ed] text-[#f2780f] border-b border-b-amber-500 font-black" : "hover:bg-[#f8fbf9]"
                         }`}
                     >
                       {tab === "daily" ? "📝 Daily Checklist" : tab === "weekly" ? "📅 Weekly Routine" : "🏆 Milestones"}
@@ -229,14 +229,14 @@ export default function RevisionPlanner() {
                       >
                         <div className="flex items-center gap-2 mb-2">
                           <ListTodo className="w-5 h-5 text-primary" />
-                          <h4 className="font-extrabold text-navy font-fredoka text-base">Today's Study Slots</h4>
+                          <h4 className="font-extrabold text-[#173321] font-poppins text-base">Today's Study Slots</h4>
                         </div>
 
                         <div className="space-y-3">
                           {dailyTasks.map((task) => (
                             <div
                               key={task.id}
-                              className={`cartoon-card-flat p-4 border-2 border-navy flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all ${task.status === "Completed"
+                              className={`cartoon-card-flat p-4 border border-[#dbe5df] flex flex-col md:flex-row justify-between items-start md:items-center gap-4 transition-all ${task.status === "Completed"
                                 ? "bg-slate-100/70 border-slate-300 opacity-60 text-slate-400"
                                 : task.status === "Skipped"
                                   ? "bg-rose-50 border-rose-200"
@@ -248,11 +248,11 @@ export default function RevisionPlanner() {
                                   <span className="text-slate-400 flex items-center gap-1">
                                     <Clock className="w-3.5 h-3.5" /> {task.timeSlot}
                                   </span>
-                                  <span className="text-primary bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md text-[10px]">
+                                  <span className="text-primary bg-[#e4f3ff] border border-[#014f8d]/25 px-2 py-0.5 rounded-md text-[10px]">
                                     {task.subject}
                                   </span>
                                 </div>
-                                <p className={`font-bold text-sm text-navy ${task.status === "Completed" ? "line-through" : ""}`}>
+                                <p className={`font-bold text-sm text-[#173321] ${task.status === "Completed" ? "line-through" : ""}`}>
                                   {task.topic}
                                 </p>
                               </div>
@@ -261,16 +261,16 @@ export default function RevisionPlanner() {
                               <div className="flex gap-2">
                                 <button
                                   onClick={() => handleStatusChange(task.id, "Completed")}
-                                  className={`px-3 py-1.5 rounded-lg border-2 border-navy font-bold text-xs ${task.status === "Completed"
-                                    ? "bg-emerald-500 border-emerald-600 text-white shadow-sm"
-                                    : "bg-white text-emerald-600 hover:bg-emerald-50"
+                                  className={`px-3 py-1.5 rounded-lg border border-[#dbe5df] font-bold text-xs ${task.status === "Completed"
+                                    ? "bg-[#0f5d3b] border-[#0f5d3b]/25 text-white shadow-sm"
+                                    : "bg-white text-[#0f5d3b] hover:bg-[#d4f5e3]"
                                     }`}
                                 >
                                   {task.status === "Completed" ? "Completed" : "Mark Done"}
                                 </button>
                                 <button
                                   onClick={() => handleStatusChange(task.id, "Skipped")}
-                                  className={`px-3 py-1.5 rounded-lg border-2 border-navy font-bold text-xs ${task.status === "Skipped"
+                                  className={`px-3 py-1.5 rounded-lg border border-[#dbe5df] font-bold text-xs ${task.status === "Skipped"
                                     ? "bg-rose-500 border-rose-600 text-white shadow-sm"
                                     : "bg-white text-rose-500 hover:bg-rose-50"
                                     }`}
@@ -293,16 +293,16 @@ export default function RevisionPlanner() {
                         exit={{ opacity: 0, y: -10 }}
                         className="space-y-4"
                       >
-                        <h4 className="font-extrabold text-navy font-fredoka text-base mb-2">Subject Distribution Routine</h4>
+                        <h4 className="font-extrabold text-[#173321] font-poppins text-base mb-2">Subject Distribution Routine</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           {weeklyPlan.map((wp) => (
-                            <div key={wp.day} className="cartoon-card-flat p-4 border-2 border-navy flex items-start gap-3 bg-slate-50">
-                              <span className="w-8 h-8 rounded-lg border-2 border-navy bg-amber-400 text-navy flex items-center justify-center font-extrabold text-xs">
+                            <div key={wp.day} className="cartoon-card-flat p-4 border border-[#dbe5df] flex items-start gap-3 bg-[#f8fbf9]">
+                              <span className="w-8 h-8 rounded-lg border border-[#dbe5df] bg-[#f2780f] text-[#173321] flex items-center justify-center font-extrabold text-xs">
                                 {wp.day.substring(0, 3)}
                               </span>
                               <div>
                                 <p className="text-xs font-black text-slate-400">{wp.day} Study Target</p>
-                                <h5 className="font-extrabold text-navy text-sm font-fredoka mt-0.5">{wp.subject}</h5>
+                                <h5 className="font-extrabold text-[#173321] text-sm font-poppins mt-0.5">{wp.subject}</h5>
                                 <p className="text-xs font-semibold text-slate-500 mt-1 leading-relaxed">{wp.topic}</p>
                               </div>
                             </div>
@@ -320,15 +320,15 @@ export default function RevisionPlanner() {
                         exit={{ opacity: 0, y: -10 }}
                         className="space-y-4"
                       >
-                        <h4 className="font-extrabold text-navy font-fredoka text-base mb-4">Milestone Target Matrix</h4>
+                        <h4 className="font-extrabold text-[#173321] font-poppins text-base mb-4">Milestone Target Matrix</h4>
                         <div className="space-y-4">
                           {milestones.map((ml, idx) => (
-                            <div key={idx} className="cartoon-card-flat p-4 border-2 border-navy flex gap-4 bg-white relative">
-                              <div className="w-10 h-10 rounded-full border-2 border-navy bg-sky-200 text-sky-800 flex items-center justify-center font-black text-base shrink-0">
+                            <div key={idx} className="cartoon-card-flat p-4 border border-[#dbe5df] flex gap-4 bg-white relative">
+                              <div className="w-10 h-10 rounded-full border border-[#dbe5df] bg-[#e4f3ff] text-[#014f8d] flex items-center justify-center font-black text-base shrink-0">
                                 {idx + 1}
                               </div>
                               <div>
-                                <h5 className="font-black text-navy text-sm md:text-base font-fredoka">{ml.phase}</h5>
+                                <h5 className="font-black text-[#173321] text-sm md:text-base font-poppins">{ml.phase}</h5>
                                 <p className="text-xs font-bold text-slate-400 mt-1.5 leading-relaxed">{ml.details}</p>
                               </div>
                             </div>
@@ -343,9 +343,9 @@ export default function RevisionPlanner() {
             ) : (
               // Empty setup
               <div className="flex-1 flex flex-col items-center justify-center text-center py-20">
-                <div className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-3xl p-8 max-w-sm flex flex-col items-center gap-4">
+                <div className="bg-[#f8fbf9] border-2 border-dashed border-slate-200 rounded-3xl p-8 max-w-sm flex flex-col items-center gap-4">
                   <span className="text-5xl">📅</span>
-                  <h4 className="text-lg font-extrabold text-navy font-fredoka">Planner Offline</h4>
+                  <h4 className="text-lg font-extrabold text-[#173321] font-poppins">Planner Offline</h4>
                   <p className="text-xs font-bold text-slate-400 leading-relaxed">
                     Please key in your scheduled Class 10 board exam date in the side configuration panel to generate your custom daily, weekly, and monthly revision timelines.
                   </p>

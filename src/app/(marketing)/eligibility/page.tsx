@@ -50,15 +50,18 @@ const EligibilityPage = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-muted/30">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       
       <main className="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Eligibility Checker</h1>
-          <p className="text-gray-500">Find scholarships that match your profile in seconds.</p>
+          <span className="inline-block px-4 py-1 rounded-full bg-[#d4f5e3] text-[#0f5d3b] text-xs font-extrabold uppercase tracking-wider mb-3">
+            Smart Matcher
+          </span>
+          <h1 className="text-3xl font-extrabold font-poppins text-[#173321] mb-2">Eligibility Checker</h1>
+          <p className="text-[#5c6f61]">Find scholarships that match your profile in seconds.</p>
         </div>
 
-        <Card className="rounded-2xl border-none shadow-sm overflow-hidden p-8">
+        <Card className="rounded-3xl border border-[#dbe5df] shadow-sm overflow-hidden p-8">
           <Steps 
             current={current} 
             className="mb-12" 

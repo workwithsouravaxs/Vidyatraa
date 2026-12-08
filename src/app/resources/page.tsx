@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -35,8 +35,8 @@ export default function StudyResources() {
     {
       name: "Mathematics",
       emoji: "📐",
-      color: "bg-sky-100 border-sky-400 text-sky-800",
-      badgeColor: "bg-sky-400 text-white",
+      color: "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]",
+      badgeColor: "bg-[#014f8d] text-white",
       chapters: [
         {
           id: 1,
@@ -82,8 +82,8 @@ export default function StudyResources() {
     {
       name: "Science",
       emoji: "🧪",
-      color: "bg-emerald-100 border-emerald-400 text-emerald-800",
-      badgeColor: "bg-emerald-400 text-white",
+      color: "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b]",
+      badgeColor: "bg-[#0f5d3b] text-white",
       chapters: [
         {
           id: 1,
@@ -111,8 +111,8 @@ export default function StudyResources() {
     {
       name: "Social Studies",
       emoji: "🌍",
-      color: "bg-amber-100 border-amber-400 text-amber-800",
-      badgeColor: "bg-amber-400 text-white",
+      color: "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f]",
+      badgeColor: "bg-[#f2780f] text-white",
       chapters: [
         {
           id: 1,
@@ -138,8 +138,8 @@ export default function StudyResources() {
     {
       name: "English",
       emoji: "📖",
-      color: "bg-purple-100 border-purple-400 text-purple-800",
-      badgeColor: "bg-purple-400 text-white",
+      color: "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d]",
+      badgeColor: "bg-[#014f8d] text-white",
       chapters: [
         {
           id: 1,
@@ -247,7 +247,7 @@ export default function StudyResources() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -256,8 +256,8 @@ export default function StudyResources() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* Subject Tabs */}
-          <div className="cartoon-card p-5 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">Select Subject</h3>
+          <div className="cartoon-card p-5 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">Select Subject</h3>
             <div className="flex flex-col gap-2">
               {subjects.map((sub, idx) => (
                 <button
@@ -270,17 +270,17 @@ export default function StudyResources() {
                     setIsFlipped(false);
                     setVisibleAnsIdx(null);
                   }}
-                  className={`w-full text-left px-4 py-3 rounded-xl border-2 border-navy font-bold text-sm transition-all flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-3 rounded-xl border border-[#dbe5df] font-bold text-sm transition-all flex items-center justify-between ${
                     activeSubIdx === idx
-                      ? `${sub.color} shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]`
-                      : "bg-white hover:bg-slate-50 text-slate-600"
+                      ? `${sub.color} shadow-sm`
+                      : "bg-white hover:bg-[#f8fbf9] text-slate-600"
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-xl">{sub.emoji}</span>
                     <span>{sub.name}</span>
                   </div>
-                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border border-navy ${sub.badgeColor}`}>
+                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border border-[#dbe5df] ${sub.badgeColor}`}>
                     {sub.chapters.length} Ch
                   </span>
                 </button>
@@ -289,8 +289,8 @@ export default function StudyResources() {
           </div>
 
           {/* Chapters List */}
-          <div className="cartoon-card p-5 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4">Chapters</h3>
+          <div className="cartoon-card p-5 bg-white shadow-sm">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4">Chapters</h3>
             <div className="flex flex-col gap-2">
               {activeSubject.chapters.map((chap, idx) => (
                 <button
@@ -302,13 +302,13 @@ export default function StudyResources() {
                     setIsFlipped(false);
                     setVisibleAnsIdx(null);
                   }}
-                  className={`w-full text-left p-3.5 rounded-xl border-2 border-navy font-bold transition-all text-xs ${
+                  className={`w-full text-left p-3.5 rounded-xl border border-[#dbe5df] font-bold transition-all text-xs ${
                     activeChapIdx === idx
-                      ? "bg-amber-50 border-amber-400 text-amber-950 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
-                      : "bg-white hover:bg-slate-50 text-slate-500"
+                      ? "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f] shadow-sm"
+                      : "bg-white hover:bg-[#f8fbf9] text-slate-500"
                   }`}
                 >
-                  <p className="font-extrabold text-navy text-sm mb-1">{chap.name}</p>
+                  <p className="font-extrabold text-[#173321] text-sm mb-1">{chap.name}</p>
                   <p className="line-clamp-2 leading-relaxed text-slate-400">{chap.desc}</p>
                 </button>
               ))}
@@ -316,7 +316,7 @@ export default function StudyResources() {
           </div>
 
           {/* Interactive Mascot Quote */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state="thinking"
               message="Did you know? Reviewing flashcards for just 5 minutes a day increases retention by 40%! 🧠"
@@ -330,15 +330,15 @@ export default function StudyResources() {
         <div className="lg:col-span-8 flex flex-col gap-6">
           
           {/* Main Dashboard Card */}
-          <div className="cartoon-card bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] overflow-hidden">
+          <div className="cartoon-card bg-white shadow-sm overflow-hidden">
             
             {/* Header info */}
-            <div className="p-6 border-b-4 border-navy bg-slate-50 flex items-center justify-between flex-wrap gap-4">
+            <div className="p-6 border-b border-[#dbe5df] bg-[#f8fbf9] flex items-center justify-between flex-wrap gap-4">
               <div>
                 <span className="text-xs bg-navy text-white font-extrabold py-1 px-3 rounded-full uppercase tracking-wider">
                   {activeSubject.name}
                 </span>
-                <h2 className="text-2xl md:text-3xl font-extrabold font-fredoka text-navy mt-2">
+                <h2 className="text-2xl md:text-3xl font-extrabold font-poppins text-[#173321] mt-2">
                   {activeChapter.name}
                 </h2>
               </div>
@@ -363,13 +363,13 @@ export default function StudyResources() {
             </div>
 
             {/* Tab Selectors */}
-            <div className="grid grid-cols-4 border-b-2 border-navy text-center font-extrabold text-xs md:text-sm text-navy bg-white">
+            <div className="grid grid-cols-4 border-b border-[#dbe5df] text-center font-extrabold text-xs md:text-sm text-[#173321] bg-white">
               {(["notes", "formulas", "flashcards", "questions"] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
                   className={`py-3.5 capitalize border-r border-slate-200 transition-all ${
-                    activeTab === tab ? "bg-amber-100 text-amber-900 border-b-2 border-b-amber-500 font-black" : "hover:bg-slate-50"
+                    activeTab === tab ? "bg-[#fff7ed] text-[#f2780f] border-b border-b-amber-500 font-black" : "hover:bg-[#f8fbf9]"
                   }`}
                 >
                   {tab === "notes" ? "📝 Summary" : tab === "formulas" ? "🔢 Formulas" : tab === "flashcards" ? "⚡ Flashcards" : "❓ Q&A"}
@@ -390,49 +390,49 @@ export default function StudyResources() {
                     exit={{ opacity: 0, y: -10 }}
                     className="space-y-6 text-left"
                   >
-                    <div className="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5">
-                      <h4 className="font-extrabold font-fredoka text-sky-900 text-lg mb-2 flex items-center gap-2">
+                    <div className="bg-[#e4f3ff] border-2 border-[#014f8d]/25 rounded-2xl p-5">
+                      <h4 className="font-extrabold font-poppins text-[#014f8d] text-lg mb-2 flex items-center gap-2">
                         <FileText className="w-5 h-5" />
                         <span>Revision Summary</span>
                       </h4>
-                      <p className="text-sm font-bold text-sky-950/80 leading-relaxed">
+                      <p className="text-sm font-bold text-[#014f8d]/80 leading-relaxed">
                         {activeChapter.summary}
                       </p>
                     </div>
 
                     <div className="space-y-4">
-                      <h4 className="font-extrabold font-fredoka text-navy text-lg">💡 High-Yield Learnings</h4>
+                      <h4 className="font-extrabold font-poppins text-[#173321] text-lg">💡 High-Yield Learnings</h4>
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-bold text-slate-600">
-                        <li className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
-                          <span className="text-amber-500 text-base">★</span>
+                        <li className="bg-[#f8fbf9] border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
+                          <span className="text-[#f2780f] text-base">★</span>
                           <span>Always double-check units and sign conventions.</span>
                         </li>
-                        <li className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
-                          <span className="text-amber-500 text-base">★</span>
+                        <li className="bg-[#f8fbf9] border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
+                          <span className="text-[#f2780f] text-base">★</span>
                           <span>Review textbook examples; they account for 30%+ of marks.</span>
                         </li>
-                        <li className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
-                          <span className="text-amber-500 text-base">★</span>
+                        <li className="bg-[#f8fbf9] border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
+                          <span className="text-[#f2780f] text-base">★</span>
                           <span>Write step-by-step methods to secure partial marks.</span>
                         </li>
-                        <li className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
-                          <span className="text-amber-500 text-base">★</span>
+                        <li className="bg-[#f8fbf9] border border-slate-200 p-3.5 rounded-xl flex items-start gap-2">
+                          <span className="text-[#f2780f] text-base">★</span>
                           <span>Create summary maps of chemical formulas.</span>
                         </li>
                       </ul>
                     </div>
 
                     {/* Simulated interactive video classes */}
-                    <div className="border-3 border-navy rounded-2xl p-5 bg-purple-50 flex items-center justify-between flex-wrap gap-4">
+                    <div className="border border-[#dbe5df] rounded-2xl p-5 bg-[#e4f3ff] flex items-center justify-between flex-wrap gap-4">
                       <div className="text-left">
-                        <h4 className="font-extrabold text-purple-950 text-sm">Play Animated Video Lesson</h4>
-                        <p className="text-[11px] font-bold text-purple-900/60 mt-1">12 minutes visual guide by Buddy</p>
+                        <h4 className="font-extrabold text-[#014f8d] text-sm">Play Animated Video Lesson</h4>
+                        <p className="text-[11px] font-bold text-[#014f8d]/60 mt-1">12 minutes visual guide by Buddy</p>
                       </div>
                       <button
                         onClick={() => alert("📺 Launching Video Player! Load custom cartoon visual guidelines...")}
                         className="cartoon-btn cartoon-btn-sky px-4 py-2 text-xs flex items-center gap-1.5"
                       >
-                        <Play className="w-3.5 h-3.5 fill-sky-800" />
+                        <Play className="w-3.5 h-3.5 fill-[#014f8d]" />
                         <span>Watch Now</span>
                       </button>
                     </div>
@@ -448,14 +448,14 @@ export default function StudyResources() {
                     exit={{ opacity: 0, y: -10 }}
                     className="space-y-4 text-left"
                   >
-                    <h4 className="font-extrabold font-fredoka text-navy text-lg mb-2">Key Equations & Rules</h4>
+                    <h4 className="font-extrabold font-poppins text-[#173321] text-lg mb-2">Key Equations & Rules</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {activeChapter.formulas.map((form, idx) => (
-                        <div key={idx} className="cartoon-card-flat p-4 bg-yellow/5 border-2 border-navy flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-full border border-navy bg-yellow/30 flex items-center justify-center font-black text-xs">
+                        <div key={idx} className="cartoon-card-flat p-4 bg-yellow/5 border border-[#dbe5df] flex items-center gap-3">
+                          <span className="w-7 h-7 rounded-full border border-[#dbe5df] bg-yellow/30 flex items-center justify-center font-black text-xs">
                             {idx + 1}
                           </span>
-                          <span className="font-black text-xs md:text-sm text-navy">{form}</span>
+                          <span className="font-black text-xs md:text-sm text-[#173321]">{form}</span>
                         </div>
                       ))}
                     </div>
@@ -471,7 +471,7 @@ export default function StudyResources() {
                     exit={{ opacity: 0, y: -10 }}
                     className="flex flex-col items-center gap-6"
                   >
-                    <h4 className="font-extrabold font-fredoka text-navy text-lg text-center">
+                    <h4 className="font-extrabold font-poppins text-[#173321] text-lg text-center">
                       Card {activeFlashIdx + 1} of {activeChapter.flashcards.length}
                     </h4>
 
@@ -486,17 +486,17 @@ export default function StudyResources() {
                         className="w-full h-full relative preserve-3d"
                       >
                         {/* Front Side */}
-                        <div className="absolute inset-0 backface-hidden cartoon-card p-6 flex flex-col items-center justify-center text-center bg-sky-100 hover:bg-sky-200">
-                          <span className="text-xs text-sky-700 font-extrabold uppercase tracking-wide mb-2">Term</span>
-                          <p className="font-extrabold text-base md:text-lg text-navy">{activeChapter.flashcards[activeFlashIdx]?.front}</p>
+                        <div className="absolute inset-0 backface-hidden cartoon-card p-6 flex flex-col items-center justify-center text-center bg-[#e4f3ff] hover:bg-[#e4f3ff]">
+                          <span className="text-xs text-[#014f8d] font-extrabold uppercase tracking-wide mb-2">Term</span>
+                          <p className="font-extrabold text-base md:text-lg text-[#173321]">{activeChapter.flashcards[activeFlashIdx]?.front}</p>
                           <span className="text-[10px] font-bold text-slate-400 mt-4 flex items-center gap-1">
                             <RotateCw className="w-3 h-3 animate-spin" /> Click to Flip
                           </span>
                         </div>
                         {/* Back Side */}
-                        <div className="absolute inset-0 backface-hidden cartoon-card p-6 flex flex-col items-center justify-center text-center bg-amber-100 rotate-y-180">
-                          <span className="text-xs text-amber-700 font-extrabold uppercase tracking-wide mb-2">Definition</span>
-                          <p className="font-bold text-xs md:text-sm text-amber-950 leading-relaxed">
+                        <div className="absolute inset-0 backface-hidden cartoon-card p-6 flex flex-col items-center justify-center text-center bg-[#fff7ed] rotate-y-180">
+                          <span className="text-xs text-[#f2780f] font-extrabold uppercase tracking-wide mb-2">Definition</span>
+                          <p className="font-bold text-xs md:text-sm text-[#f2780f] leading-relaxed">
                             {activeChapter.flashcards[activeFlashIdx]?.back}
                           </p>
                           <span className="text-[10px] font-bold text-slate-400 mt-4">Click to Flip Back</span>
@@ -541,14 +541,14 @@ export default function StudyResources() {
                     exit={{ opacity: 0, y: -10 }}
                     className="space-y-4 text-left"
                   >
-                    <h4 className="font-extrabold font-fredoka text-navy text-lg">Class 10 Board Questions</h4>
+                    <h4 className="font-extrabold font-poppins text-[#173321] text-lg">Class 10 Board Questions</h4>
                     
                     <div className="space-y-3">
                       {activeChapter.questions.map((quest, idx) => (
-                        <div key={idx} className="cartoon-card-flat border-2 border-navy overflow-hidden">
+                        <div key={idx} className="cartoon-card-flat border border-[#dbe5df] overflow-hidden">
                           <div
                             onClick={() => setVisibleAnsIdx(visibleAnsIdx === idx ? null : idx)}
-                            className="bg-slate-50 p-4 font-bold text-xs md:text-sm text-navy cursor-pointer flex justify-between items-center"
+                            className="bg-[#f8fbf9] p-4 font-bold text-xs md:text-sm text-[#173321] cursor-pointer flex justify-between items-center"
                           >
                             <span className="font-extrabold flex-1 pr-4">{idx + 1}. {quest.q}</span>
                             <span className="text-primary font-black flex items-center gap-1 shrink-0 text-xs">
@@ -556,7 +556,7 @@ export default function StudyResources() {
                             </span>
                           </div>
                           {visibleAnsIdx === idx && (
-                            <div className="p-4 border-t-2 border-navy bg-white text-xs md:text-sm font-semibold text-slate-600 leading-relaxed">
+                            <div className="p-4 border-t border-[#dbe5df] bg-white text-xs md:text-sm font-semibold text-slate-600 leading-relaxed">
                               {quest.a}
                             </div>
                           )}
@@ -576,15 +576,15 @@ export default function StudyResources() {
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="cartoon-card bg-white p-6 max-w-lg w-full flex flex-col justify-between max-h-[85vh] border-3 border-navy shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]"
+            className="cartoon-card bg-white p-6 max-w-lg w-full flex flex-col justify-between max-h-[85vh] border border-[#dbe5df] shadow-sm"
           >
             {/* Modal Header */}
-            <div className="border-b-3 border-navy pb-3 mb-4 flex items-center justify-between">
+            <div className="border-b border-[#dbe5df] pb-3 mb-4 flex items-center justify-between">
               <div className="text-left">
-                <span className="text-[10px] bg-primary text-white font-black px-2 py-0.5 rounded-full border border-navy">
+                <span className="text-[10px] bg-primary text-white font-black px-2 py-0.5 rounded-full border border-[#dbe5df]">
                   {previewContent.type === "Summary PDF" ? "📄 PDF DOCUMENT PREVIEW" : "🗺️ CONCEPT MIND MAP"}
                 </span>
-                <h4 className="font-extrabold text-sm md:text-base text-navy font-fredoka mt-1">{previewContent.title}</h4>
+                <h4 className="font-extrabold text-sm md:text-base text-[#173321] font-poppins mt-1">{previewContent.title}</h4>
               </div>
               <button
                 onClick={() => setPreviewContent(null)}
@@ -595,11 +595,11 @@ export default function StudyResources() {
             </div>
 
             {/* Document Body (Syllabus details) */}
-            <div className="flex-1 overflow-y-auto bg-slate-50 border-2 border-navy rounded-xl p-4 font-bold text-xs md:text-sm text-slate-700 space-y-3 max-h-[50vh] text-left">
+            <div className="flex-1 overflow-y-auto bg-[#f8fbf9] border border-[#dbe5df] rounded-xl p-4 font-bold text-xs md:text-sm text-slate-700 space-y-3 max-h-[50vh] text-left">
               {previewContent.contentLines.map((line, idx) => {
                 if (line.startsWith("Subject:") || line.startsWith("Topic:") || line.startsWith("Revision Summary:") || line.startsWith("Key Formulas:")) {
                   return (
-                    <p key={idx} className="text-navy font-extrabold border-b border-slate-200 pb-1 uppercase tracking-wide text-[10px] first:mt-0 mt-3">
+                    <p key={idx} className="text-[#173321] font-extrabold border-b border-slate-200 pb-1 uppercase tracking-wide text-[10px] first:mt-0 mt-3">
                       {line}
                     </p>
                   );
@@ -613,7 +613,7 @@ export default function StudyResources() {
             </div>
 
             {/* Action controls */}
-            <div className="mt-4 pt-3 border-t-2 border-slate-100 flex justify-end gap-3">
+            <div className="mt-4 pt-3 border-t border-slate-100 flex justify-end gap-3">
               <button
                 onClick={() => setPreviewContent(null)}
                 className="cartoon-btn cartoon-btn-white text-xs px-4 py-2.5"

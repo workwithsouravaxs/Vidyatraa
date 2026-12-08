@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -145,37 +145,37 @@ export default function Dashboard() {
   };
 
   const achievements = [
-    { title: "First Quiz", desc: "Completed your first live simulation.", badge: "🥉", color: "bg-orange-50 border-orange-200" },
-    { title: "7 Day Streak", desc: "Logged in and solved questions 7 days in a row.", badge: "🔥", color: "bg-red-50 border-red-200" },
-    { title: "Math Master", desc: "Scored 90%+ in a full Algebra mock test.", badge: "📐", color: "bg-blue-50 border-blue-200" },
-    { title: "Science Hero", desc: "Correctly resolved 15 doubts in Chemistry.", badge: "🧪", color: "bg-emerald-50 border-emerald-200" },
-    { title: "Board Warrior", desc: "Generated and attempted 5 mock exam papers.", badge: "🛡️", color: "bg-amber-50 border-amber-200" },
+    { title: "First Quiz", desc: "Completed your first live simulation.", badge: "🥉", color: "bg-[#fff7ed] border-[#f2780f]/25" },
+    { title: "7 Day Streak", desc: "Logged in and solved questions 7 days in a row.", badge: "🔥", color: "bg-[#fff7ed] border-[#f2780f]/25" },
+    { title: "Math Master", desc: "Scored 90%+ in a full Algebra mock test.", badge: "📐", color: "bg-[#e4f3ff] border-[#014f8d]/20" },
+    { title: "Science Hero", desc: "Correctly resolved 15 doubts in Chemistry.", badge: "🧪", color: "bg-[#d4f5e3] border-[#0f5d3b]/20" },
+    { title: "Board Warrior", desc: "Generated and attempted 5 mock exam papers.", badge: "🛡️", color: "bg-[#e4f3ff] border-[#014f8d]/20" },
   ];
 
   const quickLinks = [
-    { title: "Study Notes", href: "/resources", icon: BookOpen, color: "bg-sky-400 text-white" },
-    { title: "Mock Tests", href: "/mock-tests", icon: Award, color: "bg-purple-400 text-white" },
-    { title: "AI Doubt Solver", href: "/doubt-solver", icon: Search, color: "bg-emerald-400 text-white" },
-    { title: "Practice Papers", href: "/generator", icon: Sparkles, color: "bg-amber-400 text-white" },
-    { title: "Leaderboards", href: "/leaderboard", icon: Trophy, color: "bg-rose-400 text-white" },
-    { title: "Daily Challenge", href: "/daily", icon: Flame, color: "bg-orange-400 text-white" },
+    { title: "Study Notes", href: "/resources", icon: BookOpen, color: "bg-[#014f8d] text-white" },
+    { title: "Mock Tests", href: "/mock-tests", icon: Award, color: "bg-[#0f5d3b] text-white" },
+    { title: "AI Doubt Solver", href: "/doubt-solver", icon: Search, color: "bg-[#0f5d3b] text-white" },
+    { title: "Practice Papers", href: "/generator", icon: Sparkles, color: "bg-[#f2780f] text-white" },
+    { title: "Leaderboards", href: "/leaderboard", icon: Trophy, color: "bg-[#014f8d] text-white" },
+    { title: "Daily Challenge", href: "/daily", icon: Flame, color: "bg-[#f2780f] text-white" },
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       {/* Broadcast alert banner */}
       {broadcast && (
-        <div className="bg-rose-100 border-b-4 border-navy py-3 px-4 md:px-8 text-left">
-          <div className="max-w-7xl mx-auto flex items-center justify-between font-black text-xs md:text-sm text-rose-950">
+        <div className="bg-[#fff7ed] border-b border-[#f2780f]/25 py-3 px-4 md:px-8 text-left">
+          <div className="max-w-7xl mx-auto flex items-center justify-between font-bold text-xs md:text-sm text-[#173321]">
             <div className="flex items-center gap-2">
               <span className="text-lg">📢</span>
               <span><strong>IMPORTANT SYSTEM ANNOUNCEMENT:</strong> {broadcast}</span>
             </div>
             <button
               onClick={() => setBroadcast("")}
-              className="cartoon-btn cartoon-btn-white text-[10px] px-2.5 py-1.5 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)]"
+              className="cartoon-btn cartoon-btn-white text-[10px] px-3 py-1"
             >
               Dismiss
             </button>
@@ -188,38 +188,38 @@ export default function Dashboard() {
         {/* Left Section: Welcome, Missions & Mascot */}
         <div className="lg:col-span-8 flex flex-col gap-6">
           
-          {/* Greeting Card */}
-          <div className="cartoon-card p-6 md:p-8 bg-sky-200 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Greeting Card (Solid Emerald Green matching Hero Theme) */}
+          <div className="rounded-3xl p-6 md:p-8 bg-[#0f5d3b] text-white shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-left space-y-3 md:max-w-md">
-              <h2 className="text-3xl md:text-4xl font-extrabold font-fredoka text-navy">
+              <h2 className="text-3xl md:text-4xl font-extrabold font-poppins text-white">
                 Good Morning, {profile.name}! 👋
               </h2>
-              <p className="text-sm md:text-base font-bold text-sky-950/70">
-                You're making incredible progress towards your <span className="text-primary font-black bg-white/60 px-2 py-0.5 rounded-lg border border-sky-300">{profile.expectedPercentage} Goal</span> on the {profile.board} board!
+              <p className="text-sm md:text-base font-medium text-[#d4f5e3]">
+                You're making incredible progress towards your <span className="text-[#0f5d3b] font-bold bg-white px-2.5 py-0.5 rounded-full">{profile.expectedPercentage} Goal</span> on the {profile.board} board!
               </p>
               
               {/* Overall Progress Circle details */}
-              <div className="flex items-center gap-4 bg-white/70 border border-sky-300 rounded-2xl p-3 mt-4 text-xs font-extrabold text-navy shadow-inner">
+              <div className="flex items-center gap-4 bg-white rounded-2xl p-3.5 mt-4 text-xs font-extrabold text-[#173321]">
                 <div>
-                  <p className="text-slate-400">BOARD READINESS</p>
-                  <p className="text-lg text-primary">{displayOverallProgress}% COMPLETED</p>
+                  <p className="text-[#5c6f61]">BOARD READINESS</p>
+                  <p className="text-lg text-[#0f5d3b]">{displayOverallProgress}% COMPLETED</p>
                 </div>
-                <div className="flex-1 bg-slate-200 h-3 border-2 border-navy rounded-full overflow-hidden">
-                  <div className="bg-primary h-full transition-all duration-500" style={{ width: `${displayOverallProgress}%` }}></div>
+                <div className="flex-1 bg-[#dbe5df] h-3 rounded-full overflow-hidden">
+                  <div className="bg-[#f2780f] h-full transition-all duration-500" style={{ width: `${displayOverallProgress}%` }}></div>
                 </div>
               </div>
             </div>
 
             {/* Circular Progress Gauge */}
-            <div className="relative w-28 h-28 flex items-center justify-center flex-shrink-0 bg-white rounded-full border-4 border-navy shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
+            <div className="relative w-28 h-28 flex items-center justify-center flex-shrink-0 bg-white rounded-full border-4 border-[#d4f5e3] shadow-lg">
               <svg className="w-full h-full transform -rotate-95" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#e2e8f0" strokeWidth="8" />
+                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#dbe5df" strokeWidth="8" />
                 <circle
                   cx="50"
                   cy="50"
                   r="40"
                   fill="transparent"
-                  stroke="#38bdf8"
+                  stroke="#0f5d3b"
                   strokeWidth="8"
                   strokeDasharray="251.2"
                   strokeDashoffset={251.2 - (251.2 * displayOverallProgress) / 100}
@@ -228,17 +228,17 @@ export default function Dashboard() {
                 />
               </svg>
               <div className="absolute flex flex-col items-center justify-center">
-                <span className="text-2xl font-black font-fredoka text-navy leading-none">{displayOverallProgress}%</span>
-                <span className="text-[9px] font-bold text-slate-400 tracking-wider">READY</span>
+                <span className="text-2xl font-black font-poppins text-[#173321] leading-none">{displayOverallProgress}%</span>
+                <span className="text-[9px] font-bold text-[#5c6f61] tracking-wider">READY</span>
               </div>
             </div>
           </div>
 
           {/* Today's Missions */}
-          <div className="cartoon-card p-6 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
+          <div className="cartoon-card p-6 bg-white">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-2xl">🎯</span>
-              <h3 className="text-2xl font-extrabold font-fredoka text-navy">Today's Missions</h3>
+              <h3 className="text-2xl font-extrabold font-poppins text-[#173321]">Today's Missions</h3>
             </div>
             
             <div className="space-y-3">
@@ -246,26 +246,26 @@ export default function Dashboard() {
                 <div
                   key={mission.id}
                   onClick={() => toggleMission(mission.id)}
-                  className={`flex items-center justify-between p-4 rounded-2xl border-3 border-navy cursor-pointer transition-all ${
+                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
                     mission.completed
-                      ? "bg-slate-100/70 border-slate-300 opacity-60 text-slate-400 line-through"
-                      : "bg-white hover:bg-slate-50 text-navy hover:translate-x-1"
+                      ? "bg-[#f8fbf9] border-[#dbe5df] opacity-65 text-[#5c6f61] line-through"
+                      : "bg-white border-[#dbe5df] hover:border-[#0f5d3b] hover:bg-[#f2fff8] text-[#173321] hover:translate-x-1"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     {mission.completed ? (
-                      <CheckSquare className="w-6 h-6 text-emerald-500" />
+                      <CheckSquare className="w-6 h-6 text-[#0f5d3b]" />
                     ) : (
-                      <Square className="w-6 h-6 text-navy" />
+                      <Square className="w-6 h-6 text-[#014f8d]" />
                     )}
-                    <span className="font-extrabold text-sm md:text-base">{mission.text}</span>
+                    <span className="font-bold text-sm md:text-base">{mission.text}</span>
                   </div>
                   
                   <div className="flex gap-2">
-                    <span className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 py-1 px-2.5 rounded-full font-bold">
+                    <span className="text-xs bg-[#d4f5e3] text-[#0f5d3b] py-1 px-2.5 rounded-full font-bold">
                       ⭐ +{mission.xp}
                     </span>
-                    <span className="text-xs bg-amber-50 text-amber-700 border border-amber-200 py-1 px-2.5 rounded-full font-bold">
+                    <span className="text-xs bg-[#fff7ed] text-[#f2780f] py-1 px-2.5 rounded-full font-bold">
                       🪙 +{mission.coins}
                     </span>
                   </div>
@@ -275,7 +275,7 @@ export default function Dashboard() {
           </div>
 
           {/* Interactive Mascot Block */}
-          <div className="cartoon-card p-6 bg-[#f8fafc] border-dashed border-3 border-navy flex flex-col md:flex-row items-center gap-6 justify-center">
+          <div className="cartoon-card p-6 bg-[#e4f3ff]/50 border-dashed flex flex-col md:flex-row items-center gap-6 justify-center">
             <BuddyMascot
               state={buddyState}
               message={buddyMsg}
@@ -289,9 +289,9 @@ export default function Dashboard() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* Daily Streak Planner Grid */}
-          <div className="cartoon-card p-6 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-amber-500" />
+          <div className="cartoon-card p-6 bg-white">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-[#f2780f]" />
               <span>Weekly Streaks</span>
             </h3>
 
@@ -311,31 +311,31 @@ export default function Dashboard() {
                   <div
                     key={d.num}
                     onClick={() => claimDailyReward(d.num)}
-                    className={`p-2.5 rounded-xl border-2 border-navy cursor-pointer transition-all flex flex-col items-center justify-between gap-1.5 ${
+                    className={`p-2.5 rounded-xl border cursor-pointer transition-all flex flex-col items-center justify-between gap-1.5 ${
                       isClaimed
-                        ? "bg-amber-300 border-amber-400"
+                        ? "bg-[#d4f5e3] border-[#0f5d3b]"
                         : isNext
-                        ? "bg-sky-100 border-sky-400 border-dashed animate-pulse"
-                        : "bg-slate-50 border-slate-200"
+                        ? "bg-[#fff7ed] border-[#f2780f] border-dashed animate-pulse"
+                        : "bg-[#f8fbf9] border-[#dbe5df]"
                     }`}
                   >
-                    <span className="text-[10px] font-black text-slate-500">{d.day}</span>
+                    <span className="text-[10px] font-black text-[#5c6f61]">{d.day}</span>
                     <span className="text-lg">{isClaimed ? "🪙" : "🎁"}</span>
-                    <span className="text-[9px] font-extrabold">{isClaimed ? "Claimed" : isNext ? "Claim" : "Locked"}</span>
+                    <span className="text-[9px] font-extrabold text-[#173321]">{isClaimed ? "Claimed" : isNext ? "Claim" : "Locked"}</span>
                   </div>
                 );
               })}
             </div>
             
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mt-4 text-xs font-bold text-amber-900 text-center">
+            <div className="bg-[#fff7ed] border border-[#f2780f]/25 rounded-xl p-3 mt-4 text-xs font-bold text-[#173321] text-center">
               Claim daily rewards to keep your streak going! Streak multiplier active! 🔥
             </div>
           </div>
 
           {/* Achievement shelf */}
-          <div className="cartoon-card p-6 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] flex-1">
-            <h3 className="text-xl font-extrabold font-fredoka text-navy mb-4 flex items-center gap-2">
-              <Award className="w-5 h-5 text-indigo-500" />
+          <div className="cartoon-card p-6 bg-white flex-1">
+            <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-2">
+              <Award className="w-5 h-5 text-[#014f8d]" />
               <span>Achievement Badges</span>
             </h3>
 
@@ -343,12 +343,12 @@ export default function Dashboard() {
               {achievements.map((ach) => (
                 <div
                   key={ach.title}
-                  className={`flex items-center gap-3 p-3 rounded-xl border-2 border-navy ${ach.color}`}
+                  className={`flex items-center gap-3 p-3 rounded-xl border ${ach.color}`}
                 >
                   <span className="text-2xl">{ach.badge}</span>
                   <div className="text-left">
-                    <h4 className="font-extrabold text-navy text-sm font-fredoka">{ach.title}</h4>
-                    <p className="text-[11px] font-bold text-slate-500 leading-tight">{ach.desc}</p>
+                    <h4 className="font-extrabold text-[#173321] text-sm font-poppins">{ach.title}</h4>
+                    <p className="text-[11px] font-semibold text-[#5c6f61] leading-tight">{ach.desc}</p>
                   </div>
                 </div>
               ))}
@@ -358,9 +358,9 @@ export default function Dashboard() {
       </main>
 
       {/* Quick Navigation Footer Links */}
-      <section className="bg-slate-100 py-10 border-t-4 border-navy">
+      <section className="bg-white py-10 border-t border-[#dbe5df]">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h3 className="text-2xl font-extrabold font-fredoka text-navy mb-6 text-center">
+          <h3 className="text-2xl font-extrabold font-poppins text-[#173321] mb-6 text-center">
             Ready for your Next Adventure?
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -370,14 +370,14 @@ export default function Dashboard() {
                 <Link
                   key={link.title}
                   href={link.href}
-                  className="cartoon-card p-4 flex flex-col items-center justify-center text-center gap-3 bg-white hover:bg-slate-50"
+                  className="cartoon-card p-4 flex flex-col items-center justify-center text-center gap-3 bg-[#f8fbf9] hover:bg-white"
                 >
-                  <div className={`p-2.5 rounded-xl border-2 border-navy shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] ${link.color}`}>
+                  <div className={`p-2.5 rounded-xl shadow-sm ${link.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="font-extrabold text-xs text-navy tracking-tight flex items-center gap-0.5">
+                  <span className="font-extrabold text-xs text-[#173321] tracking-tight flex items-center gap-0.5">
                     <span>{link.title}</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#0f5d3b]" />
                   </span>
                 </Link>
               );
@@ -391,11 +391,11 @@ export default function Dashboard() {
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="cartoon-card bg-white p-6 max-w-md w-full text-center border-3 border-navy shadow-[8px_8px_0px_0px_rgba(15,23,42,1)]"
+            className="cartoon-card bg-white p-6 max-w-md w-full text-center"
           >
             <div className="text-5xl mb-4">😢</div>
-            <h3 className="text-2xl font-extrabold font-fredoka text-navy mb-2">Subscription Expired!</h3>
-            <p className="text-xs md:text-sm font-bold text-slate-500 mb-6 leading-relaxed text-left">
+            <h3 className="text-2xl font-extrabold font-poppins text-[#173321] mb-2">Subscription Expired!</h3>
+            <p className="text-xs md:text-sm font-medium text-[#5c6f61] mb-6 leading-relaxed text-left">
               Your Vidyatraa plan is currently inactive. Renew for ₹69/month to restore unlimited access to Mock Exams, AI Doubt Solvers, and daily challenges!
             </p>
 
@@ -405,7 +405,7 @@ export default function Dashboard() {
                 type="text"
                 placeholder="ENTER PROMO CODE (e.g. BUDDY20)"
                 id="renew_coupon_input"
-                className="flex-1 px-3 py-2.5 border-2 border-navy rounded-xl text-xs font-black uppercase bg-white text-navy focus:outline-none"
+                className="flex-1 px-3 py-2.5 border border-[#dbe5df] rounded-xl text-xs font-bold uppercase bg-white text-[#173321] focus:outline-none focus:border-[#0f5d3b]"
               />
               <button
                 onClick={() => {
@@ -469,7 +469,7 @@ export default function Dashboard() {
                   confetti({ particleCount: 50, spread: 60 });
                   alert("🎉 Subscription renewed successfully!");
                 }}
-                className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs font-black shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                className="w-full cartoon-btn cartoon-btn-yellow py-3 text-xs font-black"
               >
                 Renew Subscription for ₹69 ⚡
               </button>

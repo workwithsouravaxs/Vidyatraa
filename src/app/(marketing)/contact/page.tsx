@@ -16,8 +16,8 @@ const supportCategories = [
     label: 'Child & Student Support 🎒',
     emoji: '🎒',
     desc: 'Doubt solver, revision notes, mock exams, & daily streaks.',
-    bg: 'bg-sky-50/50 text-sky-950 border-sky-100 hover:bg-sky-50 hover:border-sky-300',
-    activeBg: 'bg-gradient-to-br from-sky-500 to-sky-600 border-sky-600 text-white shadow-lg shadow-sky-500/10 scale-[1.02]',
+    bg: 'bg-[#e4f3ff]/60 text-[#173321] border-[#dbe5df] hover:bg-[#e4f3ff] hover:border-[#014f8d]',
+    activeBg: 'bg-[#014f8d] border-[#014f8d] text-white shadow-lg scale-[1.02]',
     buddyMessage: "Board exams can be tough, but I'm here to help you solve any learning issues! Let's study together. 📚"
   },
   {
@@ -26,8 +26,8 @@ const supportCategories = [
     label: 'Parent Dashboard Support 👨‍👩‍👦',
     emoji: '👨‍👩‍👦',
     desc: 'Parent monitoring dashboard, weekly reports, & subscriptions.',
-    bg: 'bg-rose-50/50 text-rose-950 border-rose-100 hover:bg-rose-50 hover:border-rose-300',
-    activeBg: 'bg-gradient-to-br from-rose-500 to-rose-600 border-rose-600 text-white shadow-lg shadow-rose-500/10 scale-[1.02]',
+    bg: 'bg-[#f2fff8] text-[#173321] border-[#dbe5df] hover:bg-[#d4f5e3]/50 hover:border-[#0f5d3b]',
+    activeBg: 'bg-[#0f5d3b] border-[#0f5d3b] text-white shadow-lg scale-[1.02]',
     buddyMessage: "We want to make monitoring your child's progress as easy and stress-free as possible! 👨‍👩‍👦"
   },
   {
@@ -36,8 +36,8 @@ const supportCategories = [
     label: 'Scholarship & Funding Support 💡',
     emoji: '💡',
     desc: 'Eligibility checker, document uploads, & deadlines.',
-    bg: 'bg-emerald-50/50 text-emerald-950 border-emerald-100 hover:bg-emerald-50 hover:border-emerald-300',
-    activeBg: 'bg-gradient-to-br from-emerald-500 to-emerald-600 border-emerald-600 text-white shadow-lg shadow-emerald-500/10 scale-[1.02]',
+    bg: 'bg-[#f2fff8] text-[#173321] border-[#dbe5df] hover:bg-[#d4f5e3]/50 hover:border-[#0f5d3b]',
+    activeBg: 'bg-[#0f5d3b] border-[#0f5d3b] text-white shadow-lg scale-[1.02]',
     buddyMessage: "Finding government or private trust funding is our superpower. Tell us where you're stuck! 💡"
   },
   {
@@ -46,8 +46,8 @@ const supportCategories = [
     label: 'Internship & Gig Support 💼',
     emoji: '💼',
     desc: 'Micro-project matching, writing tasks, & stipends.',
-    bg: 'bg-amber-50/50 text-amber-950 border-amber-100 hover:bg-amber-50 hover:border-amber-300',
-    activeBg: 'bg-gradient-to-br from-amber-500 to-amber-600 border-amber-600 text-white shadow-lg shadow-amber-500/10 scale-[1.02]',
+    bg: 'bg-[#fff7ed] text-[#173321] border-[#dbe5df] hover:bg-[#ffedd5] hover:border-[#f2780f]',
+    activeBg: 'bg-[#f2780f] border-[#f2780f] text-white shadow-lg scale-[1.02]',
     buddyMessage: "Earn stipends and build a standout profile. How can we help you work? 💼"
   }
 ];
@@ -109,15 +109,15 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-gradient-to-b from-[#fafafa] to-white min-h-screen py-16 px-4 sm:px-6 lg:px-8 flex flex-col justify-center font-sans">
+    <div className="bg-[#f8fbf9] min-h-screen py-16 px-4 sm:px-6 lg:px-8 flex flex-col justify-center font-sans">
       <main className="max-w-7xl mx-auto py-8 w-full">
         {/* Page Header */}
         <div className="text-center mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-4 py-1.5 font-bold text-blue-650 text-xs md:text-sm shadow-sm">
+          <div className="inline-flex items-center gap-2 bg-[#d4f5e3] border border-[#0f5d3b]/20 rounded-full px-4 py-1.5 font-bold text-[#0f5d3b] text-xs md:text-sm shadow-sm">
             <span>👋 We Are Here to Assist You</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-poppins">Get in Touch</h1>
-          <p className="text-base text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">
+          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#173321] font-poppins">Get in Touch</h1>
+          <p className="text-base text-[#5c6f61] font-medium max-w-2xl mx-auto leading-relaxed">
             Have questions about a scholarship or need help with your application? Select a support channel below and drop us a message.
           </p>
         </div>
@@ -170,7 +170,7 @@ export default function ContactPage() {
             </div>
 
             {/* Mascot advice box */}
-            <div className="bg-sky-50/50 border border-sky-100/60 rounded-3xl p-6 flex items-center justify-center shadow-sm">
+            <div className="bg-[#e4f3ff] border border-[#dbe5df] rounded-3xl p-6 flex items-center justify-center shadow-sm">
               <BuddyMascot
                 state="wave"
                 message={buddyMsg}
@@ -227,9 +227,9 @@ export default function ContactPage() {
 
               <div className="space-y-4">
                 {/* Active Category Display */}
-                <div className="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between text-xs font-bold">
-                  <span className="text-slate-400 uppercase text-[9px] tracking-wider font-semibold">Active Route</span>
-                  <span className="bg-blue-50 text-blue-650 border border-blue-100 px-3 py-1 rounded-full text-xs font-bold">
+                <div className="p-3 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl flex items-center justify-between text-xs font-bold">
+                  <span className="text-[#5c6f61] uppercase text-[9px] tracking-wider font-semibold">Active Route</span>
+                  <span className="bg-[#d4f5e3] text-[#0f5d3b] border border-[#0f5d3b]/20 px-3 py-1 rounded-full text-xs font-bold">
                     {category}
                   </span>
                 </div>
@@ -342,7 +342,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-gradient-to-r from-blue-600 to-indigo-650 hover:from-blue-500 hover:to-indigo-600 text-white font-bold h-12 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-md shadow-blue-500/10 disabled:opacity-50 cursor-pointer text-sm"
+                    className="w-full bg-[#0f5d3b] hover:bg-[#0a4229] text-white font-bold h-12 rounded-full transition-all duration-300 flex items-center justify-center gap-2 shadow-md disabled:opacity-50 cursor-pointer text-sm"
                   >
                     <span>{loading ? 'Sending Message...' : 'Send Message'}</span>
                     {!loading && <Send size={15} />}

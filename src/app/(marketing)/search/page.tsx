@@ -58,22 +58,22 @@ const SearchPage = () => {
   const displayedScholarships = user ? filteredScholarships : filteredScholarships.slice(0, 5);
 
   return (
-    <div className="flex flex-col min-h-screen bg-muted/30">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Search & Header */}
-        <div className="mb-10">
-          <h1 className="text-3xl font-bold text-gray-900 mb-6">Find Your Opportunity</h1>
+        <div className="mb-10 bg-[#0f5d3b] text-white p-8 rounded-3xl shadow-sm">
+          <h1 className="text-3xl font-extrabold font-poppins mb-4">Find Your Opportunity</h1>
           <div className="flex flex-col md:flex-row gap-4">
             <Input
-              prefix={<Search className="text-gray-400 mr-2" size={20} />}
+              prefix={<Search className="text-[#5c6f61] mr-2" size={20} />}
               placeholder="Search scholarships by name or keywords..."
               size="large"
               className="h-14 rounded-xl shadow-sm"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <Button type="primary" size="large" className="h-14 px-8 rounded-xl bg-primary">
+            <Button type="primary" size="large" className="h-14 px-8 rounded-full bg-[#f2780f] hover:bg-[#d66306] border-none font-bold">
               Search
             </Button>
           </div>
@@ -178,8 +178,8 @@ function ScholarshipCard({ scholarship }: { scholarship: Scholarship }) {
     <Card className="hover:shadow-md transition-shadow border-none rounded-2xl overflow-hidden group">
       <div className="p-6">
         <div className="flex justify-between items-start mb-4">
-          <Badge count={scholarship.provider} className="provider-badge" style={{ backgroundColor: '#E0E7FF', color: '#3730A3', fontWeight: 600 }} />
-          <Button type="text" icon={<Bookmark size={20} className="text-gray-400 group-hover:text-primary transition-colors" />} />
+          <Badge count={scholarship.provider} className="provider-badge" style={{ backgroundColor: '#e4f3ff', color: '#014f8d', fontWeight: 600 }} />
+          <Button type="text" icon={<Bookmark size={20} className="text-gray-400 group-hover:text-[#0f5d3b] transition-colors" />} />
         </div>
         
         <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors leading-tight">

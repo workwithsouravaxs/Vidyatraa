@@ -94,7 +94,7 @@ export default function PerformanceDashboard() {
   const buddyMsg = "Whoa! Look at that upward curve! Your scores have jumped 27% since March. Keep up this momentum! 🚀";
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-8 px-4 md:px-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -107,55 +107,55 @@ export default function PerformanceDashboard() {
             
             {/* Accuracy */}
             <div className="cartoon-card p-4 bg-white flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-800 shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#e4f3ff] border border-[#014f8d]/25 text-[#014f8d] shrink-0">
                 <Target className="w-5 h-5" />
               </div>
               <div className="text-left">
                 <p className="text-[10px] font-black text-slate-400">AVG ACCURACY</p>
-                <h4 className="text-lg font-black text-navy leading-none mt-1">{avgAccuracy}%</h4>
+                <h4 className="text-lg font-black text-[#173321] leading-none mt-1">{avgAccuracy}%</h4>
               </div>
             </div>
 
             {/* Mock Tests Completed */}
             <div className="cartoon-card p-4 bg-white flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-purple-100 border border-purple-300 text-purple-800 shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#e4f3ff] border border-[#014f8d]/25 text-[#014f8d] shrink-0">
                 <Trophy className="w-5 h-5" />
               </div>
               <div className="text-left">
                 <p className="text-[10px] font-black text-slate-400">MOCKS COMPLETED</p>
-                <h4 className="text-lg font-black text-navy leading-none mt-1">{history.length} Tests</h4>
+                <h4 className="text-lg font-black text-[#173321] leading-none mt-1">{history.length} Tests</h4>
               </div>
             </div>
 
             {/* Time Taken */}
             <div className="cartoon-card p-4 bg-white flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-orange-100 border border-orange-300 text-orange-800 shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#fff7ed] border border-[#f2780f]/30 text-[#f2780f] shrink-0">
                 <Clock className="w-5 h-5" />
               </div>
               <div className="text-left">
                 <p className="text-[10px] font-black text-slate-400">AVG TEST SPEED</p>
-                <h4 className="text-lg font-black text-navy leading-none mt-1">11 Mins</h4>
+                <h4 className="text-lg font-black text-[#173321] leading-none mt-1">11 Mins</h4>
               </div>
             </div>
 
             {/* Streak Level */}
             <div className="cartoon-card p-4 bg-white flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-800 shrink-0">
+              <div className="p-2.5 rounded-xl bg-[#fff7ed] border border-[#f2780f]/30 text-[#f2780f] shrink-0">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div className="text-left">
                 <p className="text-[10px] font-black text-slate-400">IMPROVEMENT</p>
-                <h4 className="text-lg font-black text-navy leading-none mt-1">+27% Up</h4>
+                <h4 className="text-lg font-black text-[#173321] leading-none mt-1">+27% Up</h4>
               </div>
             </div>
 
           </div>
 
           {/* Main Chart Area */}
-          <div className="cartoon-card p-6 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
+          <div className="cartoon-card p-6 bg-white shadow-sm">
             <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
               <div className="text-left">
-                <h3 className="text-xl font-extrabold font-fredoka text-navy flex items-center gap-1.5">
+                <h3 className="text-xl font-extrabold font-poppins text-[#173321] flex items-center gap-1.5">
                   <TrendingUp className="w-5 h-5 text-primary" />
                   <span>Improvement Curve</span>
                 </h3>
@@ -163,11 +163,11 @@ export default function PerformanceDashboard() {
               </div>
 
               {/* Selector */}
-              <div className="flex bg-slate-100 border-2 border-navy rounded-xl p-1 text-xs font-bold text-navy">
+              <div className="flex bg-slate-100 border border-[#dbe5df] rounded-xl p-1 text-xs font-bold text-[#173321]">
                 <button
                   onClick={() => setReportType("weekly")}
                   className={`py-1 px-3.5 rounded-lg ${
-                    reportType === "weekly" ? "bg-white border border-navy shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" : "text-slate-500"
+                    reportType === "weekly" ? "bg-white border border-[#dbe5df] shadow-sm" : "text-slate-500"
                   }`}
                 >
                   Weekly
@@ -175,7 +175,7 @@ export default function PerformanceDashboard() {
                 <button
                   onClick={() => setReportType("monthly")}
                   className={`py-1 px-3.5 rounded-lg ${
-                    reportType === "monthly" ? "bg-white border border-navy shadow-[1px_1px_0px_0px_rgba(15,23,42,1)]" : "text-slate-500"
+                    reportType === "monthly" ? "bg-white border border-[#dbe5df] shadow-sm" : "text-slate-500"
                   }`}
                 >
                   Monthly
@@ -218,8 +218,8 @@ export default function PerformanceDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* Recharts Bar Chart */}
-            <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-              <h4 className="font-extrabold font-fredoka text-navy text-sm mb-4 text-left">Subject Proficiency %</h4>
+            <div className="cartoon-card p-6 bg-white shadow-sm">
+              <h4 className="font-extrabold font-poppins text-[#173321] text-sm mb-4 text-left">Subject Proficiency %</h4>
               <div className="h-44 w-full">
                 {mounted && (
                   <ResponsiveContainer width="100%" height="100%">
@@ -244,20 +244,20 @@ export default function PerformanceDashboard() {
             </div>
 
             {/* Test attempts history log list */}
-            <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] flex flex-col justify-between">
-              <h4 className="font-extrabold font-fredoka text-navy text-sm mb-4 text-left">Exam Activity History</h4>
+            <div className="cartoon-card p-6 bg-white shadow-sm flex flex-col justify-between">
+              <h4 className="font-extrabold font-poppins text-[#173321] text-sm mb-4 text-left">Exam Activity History</h4>
               
               <div className="space-y-2 flex-1 overflow-y-auto max-h-40 pr-1">
                 {history.map((h) => (
-                  <div key={h.id} className="flex justify-between items-center p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold">
+                  <div key={h.id} className="flex justify-between items-center p-2.5 bg-[#f8fbf9] border border-slate-200 rounded-xl text-xs font-bold">
                     <div className="text-left">
-                      <p className="text-navy">{h.subject} Mock</p>
+                      <p className="text-[#173321]">{h.subject} Mock</p>
                       <p className="text-[10px] text-slate-400">{h.date}</p>
                     </div>
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black border ${
                       h.score >= 75
-                        ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                        : "bg-amber-50 border-amber-300 text-amber-800"
+                        ? "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b]"
+                        : "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f]"
                     }`}>
                       {h.score}% score ({h.correct}/{h.total})
                     </span>
@@ -274,47 +274,47 @@ export default function PerformanceDashboard() {
         <div className="lg:col-span-4 flex flex-col gap-6">
           
           {/* Diagnostic Strengths list */}
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-base font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
+          <div className="cartoon-card p-6 bg-white shadow-sm">
+            <h3 className="text-base font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
               <span className="text-lg">💪</span>
               <span>Your Strong Areas</span>
             </h3>
 
             <div className="space-y-3">
               {strongAreas.map((sa) => (
-                <div key={sa.topic} className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-left">
+                <div key={sa.topic} className="p-3 bg-[#d4f5e3] border border-[#0f5d3b]/25 rounded-xl text-left">
                   <div className="flex justify-between items-center mb-1">
-                    <h4 className="font-extrabold text-xs text-emerald-950 font-fredoka">{sa.topic}</h4>
-                    <span className="text-[9px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">
+                    <h4 className="font-extrabold text-xs text-[#0f5d3b] font-poppins">{sa.topic}</h4>
+                    <span className="text-[9px] font-black bg-[#0f5d3b] text-white px-2 py-0.5 rounded-full">
                       {sa.accuracy}
                     </span>
                   </div>
-                  <p className="text-[10px] font-bold text-emerald-900/60 leading-tight">{sa.reason}</p>
+                  <p className="text-[10px] font-bold text-[#0f5d3b]/60 leading-tight">{sa.reason}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Diagnostic Weaknesses list + links */}
-          <div className="cartoon-card p-6 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-            <h3 className="text-base font-extrabold font-fredoka text-navy mb-4 flex items-center gap-1.5">
-              <AlertTriangle className="w-5 h-5 text-amber-500" />
+          <div className="cartoon-card p-6 bg-white shadow-sm">
+            <h3 className="text-base font-extrabold font-poppins text-[#173321] mb-4 flex items-center gap-1.5">
+              <AlertTriangle className="w-5 h-5 text-[#f2780f]" />
               <span>Needs Improvement</span>
             </h3>
 
             <div className="space-y-3">
               {weakAreas.map((wa) => (
-                <div key={wa.topic} className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-left">
+                <div key={wa.topic} className="p-3 bg-[#fff7ed] border border-[#f2780f]/30 rounded-xl text-left">
                   <div className="flex justify-between items-center mb-1">
-                    <h4 className="font-extrabold text-xs text-amber-950 font-fredoka">{wa.topic}</h4>
-                    <span className="text-[9px] font-black bg-amber-500 text-white px-2 py-0.5 rounded-full">
+                    <h4 className="font-extrabold text-xs text-[#f2780f] font-poppins">{wa.topic}</h4>
+                    <span className="text-[9px] font-black bg-[#f2780f] text-white px-2 py-0.5 rounded-full">
                       {wa.accuracy}
                     </span>
                   </div>
-                  <p className="text-[10px] font-bold text-amber-900/60 leading-tight mb-2">{wa.reason}</p>
+                  <p className="text-[10px] font-bold text-[#f2780f]/60 leading-tight mb-2">{wa.reason}</p>
                   <a
                     href={wa.link}
-                    className="inline-flex text-[9px] font-black bg-white hover:bg-slate-50 border border-navy text-navy px-2.5 py-1 rounded-lg"
+                    className="inline-flex text-[9px] font-black bg-white hover:bg-[#f8fbf9] border border-[#dbe5df] text-[#173321] px-2.5 py-1 rounded-lg"
                   >
                     Review Notes 📖
                   </a>
@@ -324,7 +324,7 @@ export default function PerformanceDashboard() {
           </div>
 
           {/* Mascot encouraging dialogue */}
-          <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy">
+          <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df]">
             <BuddyMascot
               state="happy"
               message={buddyMsg}

@@ -105,12 +105,12 @@ export default function RootLayout({
       lang="en"
       className={`${fredoka.variable} ${nunito.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#fdfdfd] text-[#0f172a]">
+      <body className="min-h-full flex flex-col font-sans bg-white text-[#173321]">
         <AntdRegistry>
           <ConfigProvider
             theme={{
               token: {
-                colorPrimary: "#0B3C91",
+                colorPrimary: "#0f5d3b",
                 borderRadius: 12,
                 fontFamily: "var(--font-nunito), var(--font-poppins)",
               },

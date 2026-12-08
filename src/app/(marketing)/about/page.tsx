@@ -8,13 +8,16 @@ import Link from 'next/link';
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50/50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <main className="flex-1">
         {/* Header */}
-        <section className="bg-gradient-to-b from-blue-50/60 to-transparent py-20 border-b border-slate-100">
+        <section className="bg-[#0f5d3b] text-white py-20 border-b border-[#0a4229]">
           <div className="max-w-4xl mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-fredoka">Our Story & Mission</h1>
-            <p className="text-xl text-slate-600 leading-relaxed font-sans font-medium">
+            <span className="inline-block px-4 py-1 rounded-full bg-white/15 text-[#d4f5e3] text-xs font-bold uppercase tracking-widest mb-4">
+              About Vidyatraa
+            </span>
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-6 font-poppins">Our Story &amp; Mission</h1>
+            <p className="text-lg md:text-xl text-[#d4f5e3] leading-relaxed font-sans font-medium">
               Vidyatraa is on a mission to bridge the gap between talented students and
               life-changing educational opportunities.
             </p>
@@ -22,12 +25,12 @@ export default function AboutPage() {
         </section>
 
         {/* Founder Story */}
-        <section className="py-24 bg-white">
+        <section className="py-20 bg-white">
           <div className="max-w-5xl mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-16 items-start">
               <div className="lg:w-1/3 flex flex-col gap-16">
                 <div className="relative">
-                  <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-slate-50 relative">
+                  <div className="rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-[#dbe5df] relative">
                     <Image
                       src="/pose.jpeg"
                       alt="Sourav Kumar"
@@ -36,15 +39,15 @@ export default function AboutPage() {
                       className="object-cover w-full aspect-[4/5]"
                     />
                   </div>
-                  <div className="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl z-10">
+                  <div className="absolute -bottom-6 -right-6 bg-[#0f5d3b] text-white p-6 rounded-2xl shadow-xl z-10">
                     <Quote size={32} className="opacity-50 mb-2" />
-                    <p className="font-bold font-fredoka">Sourav Kumar</p>
-                    <p className="text-sm opacity-80">Founder, Vidyatraa</p>
+                    <p className="font-bold font-poppins">Sourav Kumar</p>
+                    <p className="text-sm text-[#d4f5e3]">Founder, Vidyatraa</p>
                   </div>
                 </div>
 
                 <div className="relative mt-4">
-                  <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-slate-50 relative">
+                  <div className="rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-[#dbe5df] relative">
                     <Image
                       src="/akhila_kondamadugu.jpeg"
                       alt="Akhila Kondamadugu"
@@ -53,18 +56,18 @@ export default function AboutPage() {
                       className="object-cover w-full aspect-[4/5]"
                     />
                   </div>
-                  <div className="absolute -bottom-6 -right-6 bg-indigo-600 text-white p-6 rounded-2xl shadow-xl z-10">
+                  <div className="absolute -bottom-6 -right-6 bg-[#014f8d] text-white p-6 rounded-2xl shadow-xl z-10">
                     <Quote size={32} className="opacity-50 mb-2" />
-                    <p className="font-bold font-fredoka">Akhila Kondamadugu</p>
-                    <p className="text-sm opacity-80">Co-Founder, Vidyatraa</p>
+                    <p className="font-bold font-poppins">Akhila Kondamadugu</p>
+                    <p className="text-sm text-[#e4f3ff]">Co-Founder, Vidyatraa</p>
                   </div>
                 </div>
               </div>
 
               <div className="lg:w-2/3">
-                <h2 className="text-3xl font-bold text-slate-900 mb-8 font-fredoka">A Message from the Founder</h2>
-                <div className="prose prose-lg text-slate-650 max-w-none space-y-6 text-sm sm:text-base leading-relaxed font-sans font-medium">
-                  <p className="text-xl font-medium text-blue-600 italic">
+                <h2 className="text-3xl font-extrabold text-[#173321] mb-8 font-poppins">A Message from the Founder</h2>
+                <div className="prose prose-lg text-[#5c6f61] max-w-none space-y-6 text-sm sm:text-base leading-relaxed font-sans font-medium">
+                  <p className="text-xl font-semibold text-[#014f8d] italic">
                     &quot;My name is Sourav Kumar, and Vidyatraa was born from a problem I personally experienced.&quot;
                   </p>
                   <p>
@@ -85,7 +88,7 @@ export default function AboutPage() {
                     Especially students from rural areas, middle-class families, and first-generation learners who don&apos;t have
                     access to guidance, mentorship, or digital awareness.
                   </p>
-                  <p className="bg-slate-50 p-8 rounded-2xl border-l-4 border-blue-600 font-bold text-slate-900">
+                  <p className="bg-[#f2fff8] p-8 rounded-2xl border-l-4 border-[#0f5d3b] font-bold text-[#173321]">
                     Vidyatraa is more than a scholarship platform. It is a mission to ensure that no deserving student
                     loses educational opportunities because of lack of information, access, or support.
                   </p>
@@ -105,12 +108,12 @@ export default function AboutPage() {
 
                 <div className="flex flex-wrap gap-4">
                   <Link href="/search">
-                    <Button type="primary" size="large" className="h-14 px-8 rounded-xl bg-blue-600 hover:bg-blue-500 font-bold">
+                    <Button type="primary" size="large" className="h-14 px-8 rounded-full bg-[#0f5d3b] hover:bg-[#0a4229] font-bold">
                       Browse Scholarships
                     </Button>
                   </Link>
                   <Link href="/contact">
-                    <Button size="large" className="h-14 px-8 rounded-xl font-bold">
+                    <Button size="large" className="h-14 px-8 rounded-full border-[#014f8d] text-[#014f8d] font-bold">
                       Contact Us
                     </Button>
                   </Link>
@@ -121,25 +124,25 @@ export default function AboutPage() {
         </section>
 
         {/* Mission / Vision Cards */}
-        <section className="py-24 bg-slate-50/40">
+        <section className="py-20 bg-[#f8fbf9] border-t border-[#dbe5df]">
           <div className="max-w-7xl mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div className="bg-white p-12 rounded-[3rem] shadow-sm flex flex-col items-center text-center border border-slate-200/50">
-                <div className="w-20 h-20 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mb-8 border border-blue-100">
+              <div className="bg-white p-12 rounded-[2.5rem] shadow-sm flex flex-col items-center text-center border border-[#dbe5df]">
+                <div className="w-20 h-20 bg-[#d4f5e3] text-[#0f5d3b] rounded-3xl flex items-center justify-center mb-8 border border-[#0f5d3b]/20">
                   <Target size={40} />
                 </div>
-                <h3 className="text-3xl font-bold text-slate-900 mb-6 font-fredoka">Our Mission</h3>
-                <p className="text-slate-555 text-lg leading-relaxed font-medium">
+                <h3 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Mission</h3>
+                <p className="text-[#5c6f61] text-lg leading-relaxed font-medium">
                   To provide every student with a fair chance at success by delivering verified,
                   accessible, and timely information about educational funding and growth opportunities.
                 </p>
               </div>
-              <div className="bg-white p-12 rounded-[3rem] shadow-sm flex flex-col items-center text-center border border-slate-200/50">
-                <div className="w-20 h-20 bg-indigo-50 text-indigo-650 rounded-3xl flex items-center justify-center mb-8 border border-indigo-100">
+              <div className="bg-white p-12 rounded-[2.5rem] shadow-sm flex flex-col items-center text-center border border-[#dbe5df]">
+                <div className="w-20 h-20 bg-[#e4f3ff] text-[#014f8d] rounded-3xl flex items-center justify-center mb-8 border border-[#014f8d]/20">
                   <Eye size={40} />
                 </div>
-                <h3 className="text-3xl font-bold text-slate-900 mb-6 font-fredoka">Our Vision</h3>
-                <p className="text-slate-555 text-lg leading-relaxed font-medium">
+                <h3 className="text-3xl font-extrabold text-[#173321] mb-6 font-poppins">Our Vision</h3>
+                <p className="text-[#5c6f61] text-lg leading-relaxed font-medium">
                   To become the world&apos;s most trusted companion for students on their educational journey,
                   fostering a world where financial barriers no longer define a student&apos;s destiny.
                 </p>

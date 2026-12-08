@@ -153,7 +153,7 @@ export default function DailyPractice() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <Navbar />
 
       <main className="max-w-4xl mx-auto py-8 px-4 md:px-8 flex-1 flex flex-col justify-center">
@@ -171,17 +171,17 @@ export default function DailyPractice() {
             </div>
 
             <div className="md:col-span-7">
-              <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
+              <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm">
                 {/* Streak Banner */}
-                <div className="flex items-center gap-3 bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 mb-6 shadow-inner">
-                  <Flame className="w-10 h-10 text-orange-500 fill-orange-500 animate-bounce-slow" />
+                <div className="flex items-center gap-3 bg-[#fff7ed] border-2 border-[#f2780f]/30 rounded-2xl p-4 mb-6 shadow-inner">
+                  <Flame className="w-10 h-10 text-[#f2780f] fill-orange-500 animate-bounce-slow" />
                   <div className="text-left">
                     <p className="text-xs font-black text-slate-400">ACTIVE STREAK</p>
-                    <h3 className="text-xl font-black font-fredoka text-orange-700">{stats.streak} Days Fire!</h3>
+                    <h3 className="text-xl font-black font-poppins text-[#f2780f]">{stats.streak} Days Fire!</h3>
                   </div>
                 </div>
 
-                <h2 className="text-2xl font-black font-fredoka text-navy mb-3 text-left">
+                <h2 className="text-2xl font-black font-poppins text-[#173321] mb-3 text-left">
                   Daily Practice Challenge
                 </h2>
                 <p className="text-xs font-bold text-slate-500 leading-relaxed text-left mb-6">
@@ -193,8 +193,8 @@ export default function DailyPractice() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
                       onClick={() => setQuestType("random")}
-                      className={`p-3 rounded-xl border-2 border-navy font-bold text-xs ${questType === "random"
-                        ? "bg-sky-100 border-sky-400 text-sky-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                      className={`p-3 rounded-xl border border-[#dbe5df] font-bold text-xs ${questType === "random"
+                        ? "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d] shadow-sm"
                         : "bg-white text-slate-500"
                         }`}
                     >
@@ -202,8 +202,8 @@ export default function DailyPractice() {
                     </button>
                     <button
                       onClick={() => setQuestType("chapter")}
-                      className={`p-3 rounded-xl border-2 border-navy font-bold text-xs ${questType === "chapter"
-                        ? "bg-emerald-100 border-emerald-400 text-emerald-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                      className={`p-3 rounded-xl border border-[#dbe5df] font-bold text-xs ${questType === "chapter"
+                        ? "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b] shadow-sm"
                         : "bg-white text-slate-500"
                         }`}
                     >
@@ -213,7 +213,7 @@ export default function DailyPractice() {
 
                   <button
                     onClick={handleStart}
-                    className="w-full cartoon-btn cartoon-btn-yellow py-4 mt-2 flex items-center justify-center gap-2 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]"
+                    className="w-full cartoon-btn cartoon-btn-yellow py-4 mt-2 flex items-center justify-center gap-2 shadow-sm"
                   >
                     <span>Start Practice Quiz 🚀</span>
                   </button>
@@ -223,20 +223,20 @@ export default function DailyPractice() {
           </div>
         ) : isPlaying ? (
           // 2. ACTIVE QUIZ PLAY
-          <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] w-full">
+          <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm w-full">
             {/* Header info */}
-            <div className="flex items-center justify-between mb-4 border-b-2 border-slate-100 pb-3">
+            <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2 text-xs font-black text-slate-400">
                 <span>QUESTION {currentIdx + 1} OF 5</span>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-black text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
-                <Flame className="w-3.5 h-3.5 fill-orange-500 text-orange-500 animate-pulse" />
+              <div className="flex items-center gap-1.5 text-xs font-black text-[#f2780f] bg-[#fff7ed] px-3 py-1 rounded-full border border-[#f2780f]/30">
+                <Flame className="w-3.5 h-3.5 fill-orange-500 text-[#f2780f] animate-pulse" />
                 <span>Streak Active</span>
               </div>
             </div>
 
             {/* Progress bar */}
-            <div className="w-full bg-slate-100 h-2.5 border border-navy rounded-full mb-6 overflow-hidden">
+            <div className="w-full bg-slate-100 h-2.5 border border-[#dbe5df] rounded-full mb-6 overflow-hidden">
               <div
                 className="bg-primary h-full transition-all duration-300"
                 style={{ width: `${((currentIdx + (isAnswered ? 1 : 0)) / 5) * 100}%` }}
@@ -245,7 +245,7 @@ export default function DailyPractice() {
 
             {/* Question Text */}
             <div className="text-left space-y-6">
-              <h3 className="text-base md:text-lg font-black text-navy leading-relaxed">
+              <h3 className="text-base md:text-lg font-black text-[#173321] leading-relaxed">
                 {dailyQuestions[currentIdx].q}
               </h3>
 
@@ -254,13 +254,13 @@ export default function DailyPractice() {
                 {dailyQuestions[currentIdx].options.map((opt, idx) => {
                   const isCorrect = idx === dailyQuestions[currentIdx].correctIdx;
                   const isSelected = selectedIdx === idx;
-                  let btnStyle = "bg-white text-slate-600 border-navy hover:bg-slate-50";
+                  let btnStyle = "bg-white text-slate-600 border-[#dbe5df] hover:bg-[#f8fbf9]";
 
                   if (isAnswered) {
                     if (isCorrect) {
-                      btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-[2px_2px_0px_0px_#10b981]";
+                      btnStyle = "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b] shadow-sm";
                     } else if (isSelected) {
-                      btnStyle = "bg-rose-50 border-rose-500 text-rose-950 shadow-[2px_2px_0px_0px_#ef4444]";
+                      btnStyle = "bg-rose-50 border-rose-500 text-rose-950 shadow-sm";
                     } else {
                       btnStyle = "bg-white text-slate-300 border-slate-200 cursor-default";
                     }
@@ -274,7 +274,7 @@ export default function DailyPractice() {
                       className={`w-full text-left p-4 rounded-xl border-3 font-bold text-xs md:text-sm transition-all flex items-center justify-between ${btnStyle}`}
                     >
                       <span>{opt}</span>
-                      {isAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                      {isAnswered && isCorrect && <CheckCircle2 className="w-5 h-5 text-[#0f5d3b] shrink-0" />}
                       {isAnswered && isSelected && !isCorrect && <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />}
                     </button>
                   );
@@ -288,16 +288,16 @@ export default function DailyPractice() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 text-left p-4 bg-sky-50 border-2 border-sky-300 rounded-2xl text-xs font-bold text-sky-950/80 leading-relaxed"
+                  className="mt-6 text-left p-4 bg-[#e4f3ff] border-2 border-[#014f8d]/25 rounded-2xl text-xs font-bold text-[#014f8d]/80 leading-relaxed"
                 >
-                  <p className="font-extrabold text-sky-900 mb-1">LEARNING FACT SHEET:</p>
+                  <p className="font-extrabold text-[#014f8d] mb-1">LEARNING FACT SHEET:</p>
                   <p>{dailyQuestions[currentIdx].tip}</p>
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* Action Footer */}
-            <div className="mt-8 pt-6 border-t-2 border-slate-100 flex justify-between items-center">
+            <div className="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
               <div className="w-40">
                 <BuddyMascot
                   state={buddyState}
@@ -310,7 +310,7 @@ export default function DailyPractice() {
               {isAnswered && (
                 <button
                   onClick={handleNext}
-                  className="cartoon-btn cartoon-btn-yellow text-xs px-5 py-3 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                  className="cartoon-btn cartoon-btn-yellow text-xs px-5 py-3 shadow-sm"
                 >
                   <span>{currentIdx === 4 ? "Complete Quest 🏁" : "Next Question →"}</span>
                 </button>
@@ -320,9 +320,9 @@ export default function DailyPractice() {
           </div>
         ) : (
           // 3. COMPLETED VIEW
-          <div className="cartoon-card p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] w-full text-center flex flex-col items-center gap-6">
+          <div className="cartoon-card p-8 bg-white shadow-sm w-full text-center flex flex-col items-center gap-6">
             <span className="text-6xl animate-bounce-slow">🏆</span>
-            <h2 className="text-3xl font-black font-fredoka text-navy leading-none">
+            <h2 className="text-3xl font-black font-poppins text-[#173321] leading-none">
               Daily Mission Cleared!
             </h2>
             <p className="text-xs md:text-sm font-extrabold text-slate-500 max-w-sm">
@@ -330,21 +330,21 @@ export default function DailyPractice() {
             </p>
 
             {/* Reward badges display */}
-            <div className="grid grid-cols-3 gap-3 w-full max-w-md bg-slate-50 border-2 border-navy rounded-2xl p-4 text-xs font-black text-navy my-2">
-              <div className="flex flex-col items-center justify-center p-2 bg-white border border-navy rounded-xl shadow-sm">
+            <div className="grid grid-cols-3 gap-3 w-full max-w-md bg-[#f8fbf9] border border-[#dbe5df] rounded-2xl p-4 text-xs font-black text-[#173321] my-2">
+              <div className="flex flex-col items-center justify-center p-2 bg-white border border-[#dbe5df] rounded-xl shadow-sm">
                 <span className="text-lg">🔥</span>
                 <span className="text-slate-400 mt-1">STREAK</span>
-                <span className="text-orange-600 text-sm mt-0.5">{stats.streak} Days</span>
+                <span className="text-[#f2780f] text-sm mt-0.5">{stats.streak} Days</span>
               </div>
-              <div className="flex flex-col items-center justify-center p-2 bg-white border border-navy rounded-xl shadow-sm">
+              <div className="flex flex-col items-center justify-center p-2 bg-white border border-[#dbe5df] rounded-xl shadow-sm">
                 <span className="text-lg">⭐</span>
                 <span className="text-slate-400 mt-1">XP EARNED</span>
-                <span className="text-emerald-600 text-sm mt-0.5">+{score * 30 + 100}</span>
+                <span className="text-[#0f5d3b] text-sm mt-0.5">+{score * 30 + 100}</span>
               </div>
-              <div className="flex flex-col items-center justify-center p-2 bg-white border border-navy rounded-xl shadow-sm">
+              <div className="flex flex-col items-center justify-center p-2 bg-white border border-[#dbe5df] rounded-xl shadow-sm">
                 <span className="text-lg">🪙</span>
                 <span className="text-slate-400 mt-1">COINS</span>
-                <span className="text-amber-600 text-sm mt-0.5">+{score * 10 + 25}</span>
+                <span className="text-[#f2780f] text-sm mt-0.5">+{score * 10 + 25}</span>
               </div>
             </div>
 
@@ -366,7 +366,7 @@ export default function DailyPractice() {
               </button>
               <button
                 onClick={handleStart}
-                className="cartoon-btn cartoon-btn-yellow text-xs px-5 py-3 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                className="cartoon-btn cartoon-btn-yellow text-xs px-5 py-3 shadow-sm"
               >
                 Practice Again 🔄
               </button>

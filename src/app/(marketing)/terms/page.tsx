@@ -3,10 +3,10 @@ import { Divider } from 'antd';
 
 export default function TermsOfServicePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
+    <div className="flex flex-col min-h-screen bg-[#f8fbf9]">
       <main className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
-        <div className="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-gray-100">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Terms of Service</h1>
+        <div className="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-[#dbe5df]">
+          <h1 className="text-3xl md:text-4xl font-extrabold font-poppins text-[#173321] mb-6">Terms of Service</h1>
           <p className="text-gray-500 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
           
           <div className="prose prose-lg text-gray-700 max-w-none">

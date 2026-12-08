@@ -124,7 +124,7 @@ export default function InternshipsPage() {
   });
 
   return (
-    <div className="bg-slate-50/50 min-h-screen py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#f8fbf9] min-h-screen py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         
         {/* Header Block */}
@@ -132,24 +132,24 @@ export default function InternshipsPage() {
           <motion.div 
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 px-4 py-1.5 rounded-full text-xs font-bold text-blue-600 shadow-sm"
+            className="inline-flex items-center gap-1.5 bg-[#d4f5e3] border border-[#0f5d3b]/20 px-4 py-1.5 rounded-full text-xs font-bold text-[#0f5d3b] shadow-sm"
           >
-            <Sparkles size={13} className="text-amber-500 animate-spin-slow" />
+            <Sparkles size={13} className="text-[#f2780f]" />
             <span>Launch Your Career</span>
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900"
+            className="text-4xl md:text-5xl font-extrabold font-poppins tracking-tight text-[#173321]"
           >
-            Student Internships & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Projects</span>
+            Student Internships &amp; <span className="text-[#0f5d3b]">Projects</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-base text-slate-500 font-normal leading-relaxed"
+            className="text-base text-[#5c6f61] font-normal leading-relaxed"
           >
             Gain hands-on work experience, build your resume, and earn stipends through student-friendly micro-projects and verified corporate roles.
           </motion.p>
@@ -163,7 +163,7 @@ export default function InternshipsPage() {
                 prefix={<Search className="text-slate-400 mr-2" size={18} />}
                 placeholder="Search by role, company, or skills (e.g. React, Figma)..."
                 size="large"
-                className="h-12 rounded-xl border-slate-200 hover:border-blue-400"
+                className="h-12 rounded-xl border-[#dbe5df] hover:border-[#0f5d3b]"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -209,16 +209,16 @@ export default function InternshipsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.3 }}
-                    className="bg-white border border-slate-200 hover:border-blue-300 rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                    className="bg-white border border-[#dbe5df] hover:border-[#0f5d3b] rounded-3xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
                   >
                     <div className="space-y-4">
                       {/* Top Row: Title, Company, Type */}
                       <div className="flex justify-between items-start gap-4 flex-wrap sm:flex-nowrap">
                         <div>
-                          <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                          <h3 className="text-xl font-bold text-[#173321] group-hover:text-[#0f5d3b] transition-colors">
                             {intern.title}
                           </h3>
-                          <p className="text-sm font-semibold text-blue-600 mt-1">{intern.company}</p>
+                          <p className="text-sm font-semibold text-[#014f8d] mt-1">{intern.company}</p>
                         </div>
                         <Tag color={
                           intern.type === 'Remote' ? 'green' : 
@@ -273,10 +273,10 @@ export default function InternshipsPage() {
                         type={appliedIds.includes(intern.id) ? 'default' : 'primary'}
                         size="large"
                         onClick={() => handleApply(intern.id, intern.title)}
-                        className={`h-11 px-8 rounded-xl font-bold ${
+                        className={`h-11 px-8 rounded-full font-bold ${
                           appliedIds.includes(intern.id) 
                             ? 'bg-slate-100 text-slate-400 cursor-not-allowed border-none' 
-                            : 'bg-blue-600 hover:bg-blue-500 text-white'
+                            : 'bg-[#0f5d3b] hover:bg-[#0a4229] text-white'
                         }`}
                         disabled={appliedIds.includes(intern.id)}
                       >
@@ -302,42 +302,42 @@ export default function InternshipsPage() {
 
           {/* Sidebar / Quick Tips */}
           <aside className="space-y-6">
-            <Card className="rounded-3xl border-slate-200/85 shadow-sm p-2 bg-gradient-to-br from-blue-50/50 to-indigo-50/20 text-left">
-              <h4 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <Sparkles className="text-amber-500" size={18} />
+            <Card className="rounded-3xl border-[#dbe5df] shadow-sm p-2 bg-[#e4f3ff]/60 text-left">
+              <h4 className="text-lg font-bold text-[#173321] mb-3 flex items-center gap-2">
+                <Sparkles className="text-[#f2780f]" size={18} />
                 Vidyatraa Ecosystem
               </h4>
-              <p className="text-xs text-slate-500 leading-relaxed mb-4">
+              <p className="text-xs text-[#5c6f61] leading-relaxed mb-4">
                 We believe in learning-by-doing. Our micro-projects let secondary students gain practical experience that bridges class instruction and industrial needs.
               </p>
               <div className="space-y-3.5 pt-2">
                 <div className="flex gap-3 items-start">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                  <span className="w-6 h-6 bg-[#014f8d] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
                   <div>
-                    <h5 className="font-bold text-xs text-slate-800">Learn Concept</h5>
-                    <p className="text-[10px] text-slate-400 leading-tight">Master Math, Science & Code concepts in Courses.</p>
+                    <h5 className="font-bold text-xs text-[#173321]">Learn Concept</h5>
+                    <p className="text-[10px] text-[#5c6f61] leading-tight">Master Math, Science & Code concepts in Courses.</p>
                   </div>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                  <span className="w-6 h-6 bg-[#0f5d3b] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
                   <div>
-                    <h5 className="font-bold text-xs text-slate-800">Build Micro Project</h5>
-                    <p className="text-[10px] text-slate-400 leading-tight">Complete small projects to earn your Vidyatraa completion badge.</p>
+                    <h5 className="font-bold text-xs text-[#173321]">Build Micro Project</h5>
+                    <p className="text-[10px] text-[#5c6f61] leading-tight">Complete small projects to earn your Vidyatraa completion badge.</p>
                   </div>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                  <span className="w-6 h-6 bg-[#f2780f] text-white rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
                   <div>
-                    <h5 className="font-bold text-xs text-slate-800">Get Hired</h5>
-                    <p className="text-[10px] text-slate-400 leading-tight">Match with partner micro-gigs and earn monthly stipends.</p>
+                    <h5 className="font-bold text-xs text-[#173321]">Get Hired</h5>
+                    <p className="text-[10px] text-[#5c6f61] leading-tight">Match with partner micro-gigs and earn monthly stipends.</p>
                   </div>
                 </div>
               </div>
             </Card>
 
-            <Card className="rounded-3xl border-slate-200/85 shadow-sm p-2 text-left">
-              <h4 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-                <AlertCircle className="text-blue-500" size={16} />
+            <Card className="rounded-3xl border-[#dbe5df] shadow-sm p-2 text-left">
+              <h4 className="text-base font-bold text-[#173321] mb-3 flex items-center gap-2">
+                <AlertCircle className="text-[#014f8d]" size={16} />
                 Need Guidance?
               </h4>
               <p className="text-xs text-slate-500 leading-relaxed mb-4">

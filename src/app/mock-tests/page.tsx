@@ -214,7 +214,7 @@ export default function MockTestSimulator() {
   };
 
   return (
-    <div className={`flex flex-col min-h-screen bg-slate-50 ${isFullscreen ? "overflow-hidden" : ""}`}>
+    <div className={`flex flex-col min-h-screen bg-[#f8fbf9] ${isFullscreen ? "overflow-hidden" : ""}`}>
       {/* Hide navbar in fullscreen test mode */}
       {!isFullscreen && <Navbar />}
 
@@ -233,8 +233,8 @@ export default function MockTestSimulator() {
             </div>
 
             <div className="md:col-span-7">
-              <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
-                <h2 className="text-2xl font-black font-fredoka text-navy mb-1 flex items-center gap-1.5">
+              <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm">
+                <h2 className="text-2xl font-black font-poppins text-[#173321] mb-1 flex items-center gap-1.5">
                   <PlayCircle className="w-6 h-6 text-primary animate-pulse" />
                   <span>Launch Simulation</span>
                 </h2>
@@ -245,11 +245,11 @@ export default function MockTestSimulator() {
                 <div className="space-y-4">
                   {/* Select Subject */}
                   <div>
-                    <label className="block text-xs font-black text-navy uppercase mb-1.5">Exam Subject</label>
+                    <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Exam Subject</label>
                     <select
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full px-3 py-2.5 border-2 border-navy rounded-xl text-sm font-bold bg-white text-navy focus:outline-none"
+                      className="w-full px-3 py-2.5 border border-[#dbe5df] rounded-xl text-sm font-bold bg-white text-[#173321] focus:outline-none"
                     >
                       <option value="Mathematics">📐 Mathematics (Algebra & series)</option>
                       <option value="Science">🧪 Science (Chemical reactions)</option>
@@ -258,13 +258,13 @@ export default function MockTestSimulator() {
 
                   {/* Choose time length */}
                   <div>
-                    <label className="block text-xs font-black text-navy uppercase mb-1.5">Exam Duration</label>
+                    <label className="block text-xs font-black text-[#173321] uppercase mb-1.5">Exam Duration</label>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => setTimeConfig(120)}
-                        className={`py-2 px-3 rounded-xl border-2 border-navy font-bold text-xs ${
-                          timeConfig === 120 ? "bg-amber-100 border-amber-400 text-amber-800" : "bg-white text-slate-500"
+                        className={`py-2 px-3 rounded-xl border border-[#dbe5df] font-bold text-xs ${
+                          timeConfig === 120 ? "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f]" : "bg-white text-slate-500"
                         }`}
                       >
                         ⏱️ Quick Challenge (2 Mins)
@@ -272,8 +272,8 @@ export default function MockTestSimulator() {
                       <button
                         type="button"
                         onClick={() => setTimeConfig(1800)}
-                        className={`py-2 px-3 rounded-xl border-2 border-navy font-bold text-xs ${
-                          timeConfig === 1800 ? "bg-amber-100 border-amber-400 text-amber-800" : "bg-white text-slate-500"
+                        className={`py-2 px-3 rounded-xl border border-[#dbe5df] font-bold text-xs ${
+                          timeConfig === 1800 ? "bg-[#fff7ed] border-[#f2780f]/30 text-[#f2780f]" : "bg-white text-slate-500"
                         }`}
                       >
                         ⏱️ Semi-Mock (30 Mins)
@@ -283,7 +283,7 @@ export default function MockTestSimulator() {
 
                   <button
                     onClick={startTest}
-                    className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]"
+                    className="w-full cartoon-btn cartoon-btn-yellow py-3.5 mt-2 flex items-center justify-center gap-2 shadow-sm"
                   >
                     <span>Start Simulation 🚀</span>
                   </button>
@@ -298,7 +298,7 @@ export default function MockTestSimulator() {
             {/* Header controls bar */}
             <div className="lg:col-span-12 cartoon-card-flat bg-slate-900 text-white p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="text-xl font-bold font-fredoka">Vidyatraa Simulator</span>
+                <span className="text-xl font-bold font-poppins">Vidyatraa Simulator</span>
                 <span className="bg-slate-800 text-xs px-3 py-1 rounded-full font-black border border-slate-700">
                   {subject}
                 </span>
@@ -331,17 +331,17 @@ export default function MockTestSimulator() {
 
             {/* Left Side: Active Question layout */}
             <div className="lg:col-span-8 flex flex-col gap-4">
-              <div className="cartoon-card p-6 md:p-8 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] flex-1 flex flex-col justify-between">
+              <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm flex-1 flex flex-col justify-between">
                 
                 {/* Question Text */}
                 <div className="text-left">
-                  <div className="flex items-center justify-between mb-4 border-b-2 border-slate-100 pb-2">
+                  <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-2">
                     <span className="text-xs font-black text-slate-400">
                       QUESTION {currQIdx + 1} OF {activeQuestions.length}
                     </span>
                     <button
                       onClick={() => toggleFlag(activeQuestions[currQIdx].id)}
-                      className={`text-xs font-bold px-3 py-1.5 rounded-lg border-2 border-navy flex items-center gap-1.5 ${
+                      className={`text-xs font-bold px-3 py-1.5 rounded-lg border border-[#dbe5df] flex items-center gap-1.5 ${
                         flags.includes(activeQuestions[currQIdx].id)
                           ? "bg-rose-100 border-rose-400 text-rose-800"
                           : "bg-white text-slate-500"
@@ -351,7 +351,7 @@ export default function MockTestSimulator() {
                     </button>
                   </div>
 
-                  <h3 className="text-base md:text-lg font-extrabold text-navy leading-relaxed mb-6">
+                  <h3 className="text-base md:text-lg font-extrabold text-[#173321] leading-relaxed mb-6">
                     {activeQuestions[currQIdx].q}
                   </h3>
 
@@ -363,14 +363,14 @@ export default function MockTestSimulator() {
                         <button
                           key={oIdx}
                           onClick={() => handleSelectOption(activeQuestions[currQIdx].id, oIdx)}
-                          className={`w-full text-left p-4 rounded-xl border-3 border-navy font-bold text-xs md:text-sm transition-all flex items-center justify-between ${
+                          className={`w-full text-left p-4 rounded-xl border border-[#dbe5df] font-bold text-xs md:text-sm transition-all flex items-center justify-between ${
                             isSelected
-                              ? "bg-sky-100 border-sky-600 text-sky-900 shadow-[2px_2px_0px_0px_#0284c7]"
-                              : "bg-white hover:bg-slate-50 text-slate-600"
+                              ? "bg-[#e4f3ff] border-[#014f8d]/25 text-[#014f8d] shadow-sm"
+                              : "bg-white hover:bg-[#f8fbf9] text-slate-600"
                           }`}
                         >
                           <span>{opt}</span>
-                          <span className={`w-5 h-5 rounded-full border-2 border-navy flex items-center justify-center text-[10px] ${isSelected ? "bg-primary text-white" : ""}`}>
+                          <span className={`w-5 h-5 rounded-full border border-[#dbe5df] flex items-center justify-center text-[10px] ${isSelected ? "bg-primary text-white" : ""}`}>
                             {isSelected && "✓"}
                           </span>
                         </button>
@@ -380,7 +380,7 @@ export default function MockTestSimulator() {
                 </div>
 
                 {/* Question navigation footer */}
-                <div className="flex justify-between items-center mt-8 border-t-2 border-slate-100 pt-4">
+                <div className="flex justify-between items-center mt-8 border-t border-slate-100 pt-4">
                   <button
                     disabled={currQIdx === 0}
                     onClick={() => setCurrQIdx(currQIdx - 1)}
@@ -410,9 +410,9 @@ export default function MockTestSimulator() {
 
             {/* Right Side: Questions Matrix Grid */}
             <div className="lg:col-span-4 flex flex-col gap-6">
-              <div className="cartoon-card p-5 bg-white shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] flex-1 flex flex-col justify-between">
+              <div className="cartoon-card p-5 bg-white shadow-sm flex-1 flex flex-col justify-between">
                 <div>
-                  <h4 className="font-extrabold font-fredoka text-navy text-sm mb-4">Exam Navigation Matrix</h4>
+                  <h4 className="font-extrabold font-poppins text-[#173321] text-sm mb-4">Exam Navigation Matrix</h4>
                   <div className="grid grid-cols-4 gap-2">
                     {activeQuestions.map((q, idx) => {
                       const isAnswered = answers[q.id] !== undefined;
@@ -422,14 +422,14 @@ export default function MockTestSimulator() {
                         <button
                           key={q.id}
                           onClick={() => setCurrQIdx(idx)}
-                          className={`w-10 h-10 rounded-xl border-2 border-navy flex items-center justify-center font-bold text-xs transition-all ${
+                          className={`w-10 h-10 rounded-xl border border-[#dbe5df] flex items-center justify-center font-bold text-xs transition-all ${
                             isCurrent
                               ? "bg-slate-900 text-white"
                               : isFlagged
                               ? "bg-rose-100 text-rose-800"
                               : isAnswered
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-slate-50 text-slate-400"
+                              ? "bg-[#d4f5e3] text-[#0f5d3b]"
+                              : "bg-[#f8fbf9] text-slate-400"
                           }`}
                         >
                           {idx + 1}
@@ -440,21 +440,21 @@ export default function MockTestSimulator() {
                 </div>
 
                 {/* Status definitions */}
-                <div className="space-y-2 border-t-2 border-slate-100 pt-4 mt-6 text-[10px] font-bold text-slate-500">
+                <div className="space-y-2 border-t border-slate-100 pt-4 mt-6 text-[10px] font-bold text-slate-500">
                   <div className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 bg-slate-900 border border-navy rounded-md"></span>
+                    <span className="w-3.5 h-3.5 bg-slate-900 border border-[#dbe5df] rounded-md"></span>
                     <span>Current Active</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 bg-emerald-100 border border-navy rounded-md"></span>
+                    <span className="w-3.5 h-3.5 bg-[#d4f5e3] border border-[#dbe5df] rounded-md"></span>
                     <span>Saved & Answered</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 bg-rose-100 border border-navy rounded-md"></span>
+                    <span className="w-3.5 h-3.5 bg-rose-100 border border-[#dbe5df] rounded-md"></span>
                     <span>Flagged for Review</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 bg-slate-50 border border-navy rounded-md"></span>
+                    <span className="w-3.5 h-3.5 bg-[#f8fbf9] border border-[#dbe5df] rounded-md"></span>
                     <span>Unvisited / Unanswered</span>
                   </div>
                 </div>
@@ -466,18 +466,18 @@ export default function MockTestSimulator() {
           <div className="max-w-4xl mx-auto w-full flex flex-col gap-6">
             
             {/* Scorecard */}
-            <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] flex flex-col md:flex-row items-center gap-8 justify-between">
+            <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm flex flex-col md:flex-row items-center gap-8 justify-between">
               <div className="text-left space-y-4">
                 <span className="text-xs font-black text-rose-500 uppercase tracking-widest bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
                   Test Assessment Report
                 </span>
-                <h2 className="text-3xl font-black font-fredoka text-navy leading-none">
+                <h2 className="text-3xl font-black font-poppins text-[#173321] leading-none">
                   Instant Grading scorecard!
                 </h2>
                 
                 {/* Stats grid */}
-                <div className="grid grid-cols-3 gap-3 bg-slate-50 border-2 border-navy rounded-xl p-3 text-xs font-black text-navy max-w-sm">
-                  <div className="flex items-center gap-1.5 text-emerald-600">
+                <div className="grid grid-cols-3 gap-3 bg-[#f8fbf9] border border-[#dbe5df] rounded-xl p-3 text-xs font-black text-[#173321] max-w-sm">
+                  <div className="flex items-center gap-1.5 text-[#0f5d3b]">
                     <CheckCircle className="w-4 h-4" />
                     <span>{correctCount} Correct</span>
                   </div>
@@ -493,15 +493,15 @@ export default function MockTestSimulator() {
               </div>
 
               {/* Gauge Score percent */}
-              <div className="flex flex-col items-center justify-center w-36 h-36 border-4 border-navy rounded-full bg-slate-50 relative shrink-0 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]">
-                <span className="text-4xl font-black font-fredoka text-navy">{score}%</span>
+              <div className="flex flex-col items-center justify-center w-36 h-36 border border-[#dbe5df] rounded-full bg-[#f8fbf9] relative shrink-0 shadow-sm">
+                <span className="text-4xl font-black font-poppins text-[#173321]">{score}%</span>
                 <span className="text-[10px] font-black text-slate-400 mt-1 uppercase">FINAL SCORE</span>
               </div>
             </div>
 
             {/* Explanations Manual */}
-            <div className="cartoon-card p-6 md:p-8 bg-white shadow-[6px_6px_0px_0px_rgba(15,23,42,1)]">
-              <h3 className="text-xl font-extrabold font-fredoka text-navy mb-6 flex items-center gap-1.5">
+            <div className="cartoon-card p-6 md:p-8 bg-white shadow-sm">
+              <h3 className="text-xl font-extrabold font-poppins text-[#173321] mb-6 flex items-center gap-1.5">
                 <Award className="w-5 h-5 text-yellow" />
                 <span>Detailed Solutions Review</span>
               </h3>
@@ -511,19 +511,19 @@ export default function MockTestSimulator() {
                   const studentAnsIdx = answers[q.id];
                   const isCorrect = studentAnsIdx === q.answerIdx;
                   return (
-                    <div key={q.id} className="border-b-2 border-slate-100 pb-5 last:border-0 last:pb-0 text-left">
+                    <div key={q.id} className="border-b border-slate-100 pb-5 last:border-0 last:pb-0 text-left">
                       <div className="flex items-start gap-2 mb-2">
-                        <span className="font-extrabold text-navy text-xs md:text-sm">{idx + 1}.</span>
-                        <p className="font-bold text-xs md:text-sm text-navy">{q.q}</p>
+                        <span className="font-extrabold text-[#173321] text-xs md:text-sm">{idx + 1}.</span>
+                        <p className="font-bold text-xs md:text-sm text-[#173321]">{q.q}</p>
                       </div>
 
                       {/* Display response status */}
                       <div className="flex flex-wrap gap-2 text-xs font-bold mb-3 pl-4">
                         <span className={`py-1 px-2.5 border rounded-lg flex items-center gap-1 ${
                           isCorrect
-                            ? "bg-emerald-50 border-emerald-300 text-emerald-800"
+                            ? "bg-[#d4f5e3] border-[#0f5d3b]/25 text-[#0f5d3b]"
                             : studentAnsIdx === undefined
-                            ? "bg-slate-50 border-slate-300 text-slate-500"
+                            ? "bg-[#f8fbf9] border-slate-300 text-slate-500"
                             : "bg-rose-50 border-rose-300 text-rose-800"
                         }`}>
                           {isCorrect ? (
@@ -535,15 +535,15 @@ export default function MockTestSimulator() {
                           )}
                         </span>
                         {!isCorrect && (
-                          <span className="py-1 px-2.5 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-lg">
+                          <span className="py-1 px-2.5 bg-[#d4f5e3] border border-[#0f5d3b]/25 text-[#0f5d3b] rounded-lg">
                             Correct: {q.options[q.answerIdx]}
                           </span>
                         )}
                       </div>
 
                       {/* Explanation details */}
-                      <div className="bg-sky-50 border border-sky-200 rounded-xl p-3.5 ml-4 text-xs font-bold text-sky-950/70 leading-relaxed">
-                        <p className="font-extrabold text-sky-900 mb-1">BUDDY'S EXPLANATION CARD:</p>
+                      <div className="bg-[#e4f3ff] border border-[#014f8d]/25 rounded-xl p-3.5 ml-4 text-xs font-bold text-[#014f8d]/70 leading-relaxed">
+                        <p className="font-extrabold text-[#014f8d] mb-1">BUDDY'S EXPLANATION CARD:</p>
                         <p>{q.explanation}</p>
                       </div>
                     </div>
@@ -553,7 +553,7 @@ export default function MockTestSimulator() {
             </div>
 
             {/* Mascot advice */}
-            <div className="cartoon-card-flat p-4 bg-sky-50 border-2 border-navy flex flex-col md:flex-row items-center gap-4 justify-center">
+            <div className="cartoon-card-flat p-4 bg-[#e4f3ff] border border-[#dbe5df] flex flex-col md:flex-row items-center gap-4 justify-center">
               <BuddyMascot
                 state={buddyState}
                 message={buddyMsg}
@@ -565,7 +565,7 @@ export default function MockTestSimulator() {
                   setTestComplete(false);
                   setTestActive(false);
                 }}
-                className="cartoon-btn cartoon-btn-yellow px-5 py-3 text-xs md:text-sm shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+                className="cartoon-btn cartoon-btn-yellow px-5 py-3 text-xs md:text-sm shadow-sm"
               >
                 Attempt Another Mock 🔄
               </button>

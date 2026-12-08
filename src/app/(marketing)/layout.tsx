@@ -10,7 +10,7 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen bg-[#fafafa] text-slate-800 font-sans selection:bg-blue-500/20 selection:text-blue-900">
+    <div className="flex flex-col min-h-screen bg-white text-[#173321] font-sans selection:bg-[#0f5d3b]/15 selection:text-[#0f5d3b]">
       <Navbar />
       <main className="flex-grow flex flex-col">
         {children}
