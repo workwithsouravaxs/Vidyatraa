@@ -240,7 +240,7 @@ export default function Home() {
             </div>
 
             {/* Buddy Mascot talking */}
-            <div className="absolute -bottom-8 -left-4 md:-left-12">
+            <div className="absolute -bottom-6 left-2 sm:-left-4 md:-left-12">
               <BuddyMascot
                 state="wave"
                 message="Hey! Let's conquer these board exams together! 🚀"
@@ -264,7 +264,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {features.map((feat, idx) => {
               const Icon = feat.icon;
               const isStudyNotes = feat.title === "Study Notes";
@@ -328,7 +328,7 @@ export default function Home() {
               exit={{ scale: 0.92, y: 20, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg bg-white border border-[#dbe5df] rounded-3xl p-6 sm:p-8 shadow-2xl text-left"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white border border-[#dbe5df] rounded-3xl p-5 sm:p-8 shadow-2xl text-left"
             >
               <button
                 type="button"

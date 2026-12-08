@@ -38,9 +38,9 @@ export default function Footer() {
   return (
     <footer className="relative bg-[#0a4229] text-white pt-16 pb-8 mt-auto overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/15">
           {/* Column 1: Brand & Contact Info */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-white bg-white shadow-lg shrink-0">
                 <Image
@@ -68,9 +68,9 @@ export default function Footer() {
             <div className="space-y-2.5 text-sm text-white">
               <a
                 href="mailto:workwithsouravaxs@gmail.com"
-                className="inline-flex items-center gap-2.5 hover:text-[#f9a03c] transition-colors font-semibold"
+                className="inline-flex items-center gap-2.5 hover:text-[#f9a03c] transition-colors font-semibold break-all"
               >
-                <span className="w-8 h-8 rounded-full border border-white/35 bg-white/10 flex items-center justify-center">
+                <span className="w-8 h-8 rounded-full border border-white/35 bg-white/10 flex items-center justify-center shrink-0">
                   <Mail size={14} />
                 </span>
                 <span>workwithsouravaxs@gmail.com</span>
@@ -79,7 +79,7 @@ export default function Footer() {
                 <span className="w-8 h-8 rounded-full border border-white/35 bg-white/10 flex items-center justify-center shrink-0">
                   <MapPin size={14} />
                 </span>
-                <span>Serving Students Across 28+ Indian States</span>
+                <span>Serving Students Across India</span>
               </div>
             </div>
           </div>
@@ -133,13 +133,13 @@ export default function Footer() {
               href="/search"
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#f9a03c] hover:text-white transition-colors"
             >
-              <span>View All 32 Regions</span>
+              <span>Explore All Regions</span>
               <ArrowRight size={13} />
             </Link>
           </div>
 
           {/* Column 4: Footer Enquiry Form */}
-          <div className="lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-3">
             <div className="rounded-2xl bg-white text-[#173321] p-5 shadow-2xl">
               <h3 className="text-base font-extrabold font-poppins text-[#0f5d3b] mb-1">
                 Enquiry Form

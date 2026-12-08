@@ -96,10 +96,10 @@ const Navbar = () => {
           {/* Center Scrolling Announcement Ticker */}
           <div className="topbar-ticker overflow-hidden whitespace-nowrap lg:border-x lg:border-white/20 lg:px-4">
             <div className="topbar-ticker-track text-[12px] sm:text-[13px] font-semibold text-[#f2fff8]">
-              <span>AI Scholarship Matcher Live • Verified Grants Across 28+ States</span>
+              <span>AI Scholarship Matcher Live • Verified Grants Across India</span>
               <span>Class 10 Board Prep &amp; Diagnostic Mock Tests 100% Free</span>
               <span>Student Micro-Internships Open • Build Skills &amp; Earn Stipends</span>
-              <span>AI Scholarship Matcher Live • Verified Grants Across 28+ States</span>
+              <span>AI Scholarship Matcher Live • Verified Grants Across India</span>
               <span>Class 10 Board Prep &amp; Diagnostic Mock Tests 100% Free</span>
             </div>
           </div>
@@ -269,10 +269,10 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Trigger */}
-          <div className="lg:hidden flex items-center gap-3">
+          <div className="lg:hidden flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/search"
-              className="px-3.5 py-1.5 rounded-full bg-[#0f5d3b] text-white text-[11px] font-bold uppercase tracking-wider"
+              className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0f5d3b] text-white text-[11px] font-bold uppercase tracking-wider whitespace-nowrap"
             >
               Scholarships
             </Link>
