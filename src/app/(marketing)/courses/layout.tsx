@@ -4,11 +4,13 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Courses, Study Notes & SCERT Books",
   description:
-    "Access official Telangana SCERT Class 1 to 10 textbooks and workbooks, board study notes, formula guides, and exam prep modules on Vidyatraa.",
+    "Access official SCERT and State Board textbooks, workbooks, worksheets, and study resources across 27 Indian states from Pre-Primary to Class 12 on Vidyatraa.",
   path: "/courses",
   keywords: [
+    "SCERT textbooks",
+    "State board workbooks",
     "Telangana SCERT textbooks",
-    "SCERT Class 10 workbooks",
+    "DIKSHA official PDFs",
     "Vidyatraa Study Notes",
     "Board exam preparation",
   ],
